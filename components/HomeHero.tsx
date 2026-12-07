@@ -10,7 +10,7 @@ const I = ({ k }: { k: keyof typeof IC }) => <i aria-hidden="true"><svg viewBox=
 export default function HomeHero() {
   return (
     <section className="hero2" id="top" aria-label="Presentazione">
-      <div className="wrap">
+      <div className="wrap hero-grid">
         <div>
           <p className="eyebrow">Studio tecnico di geometri · dal 2014</p>
           <h1>Il tuo immobile, <em>misurato</em> e in regola.</h1>
