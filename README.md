@@ -16,7 +16,7 @@ Sito pubblico di [studiotecnicolombardo.com](https://www.studiotecnicolombardo.c
 
 ## Variabili d'ambiente (Vercel)
 
-Vedi `.env.example`: `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (solo server), `CRON_SECRET` (protegge il cron).
+Vedi `.env.example`: `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (chiave `sb_secret_…`, solo server), `CRON_SECRET` (protegge il cron).
 
 ## Aggiornare i contenuti
 

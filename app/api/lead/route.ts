@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { NEEDS } from "@/lib/site";
+import { supabaseUrl, supabaseKey, authHeaders } from "@/lib/supabase";
 
 // Riceve le richieste del modulo e le salva nella tabella public.leads del progetto Supabase "stl-sito" (separato dal gestionale).
-// La chiave service_role resta sul server (variabile d'ambiente su Vercel) e non arriva mai al browser.
+// La chiave segreta resta sul server (variabile d'ambiente su Vercel) e non arriva mai al browser.
 
 const hits = new Map<string, number[]>(); // limite semplice per IP (best effort su serverless)
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -42,14 +43,14 @@ export async function POST(req: Request) {
   if (!lead.telefono && !(lead.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email))) return NextResponse.json({ error: "serve un'email valida o un telefono" }, { status: 400 });
   if (b.privacy !== true) return NextResponse.json({ error: "consenso privacy mancante" }, { status: 400 });
 
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = supabaseUrl(), key = supabaseKey();
   if (!url || !key) {
-    console.error("[lead] SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY mancanti: richiesta non salvata", lead.need, lead.comune);
+    console.error("[lead] SUPABASE_URL o SUPABASE_SECRET_KEY mancanti: richiesta non salvata", lead.need, lead.comune);
     return NextResponse.json({ error: "servizio temporaneamente non configurato" }, { status: 503 });
   }
-  const r = await fetch(`${url.replace(/\/$/, "")}/rest/v1/leads`, {
+  const r = await fetch(`${url}/rest/v1/leads`, {
     method: "POST",
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    headers: { ...authHeaders(key), "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify(lead)
   });
   if (!r.ok) {
