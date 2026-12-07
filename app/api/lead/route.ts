@@ -97,8 +97,9 @@ export async function POST(req: Request) {
   }
   const saved = rows[0];
 
-  // L'email parte dopo la risposta: se fallisce la richiesta resta salvata e l'errore viene registrato sulla riga.
-  after(async () => {
+  // Notifica email facoltativa (oggi lo Studio usa la sezione "Richieste dal sito" del gestionale STUDIO).
+  // Se configurata parte dopo la risposta: se fallisce la richiesta resta salvata e l'errore viene registrato sulla riga.
+  if (process.env.RESEND_API_KEY) after(async () => {
     const res = await notifyLead({
       ref: saved.ref,
       needLabel: NEEDS.find((n) => n.id === lead.need)?.label || lead.need,
