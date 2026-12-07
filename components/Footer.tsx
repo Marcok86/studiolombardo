@@ -9,6 +9,12 @@ export default function Footer() {
       <div className="wrap">
         <div className="fg">
           <div>
+            <div className="fbrand">Studio Tecnico Lombardo</div>
+            <p style={{ margin: "0 0 14px", maxWidth: "30ch" }}>Geometri a Locate Varesino (CO). Rilievi, progetto, pratiche e cantiere con un solo referente.</p>
+            Tel. <a href={`tel:${SITE.phoneHref}`} style={{ display: "inline" }}>{SITE.phone}</a>
+            <a href={`mailto:${SITE.email}`} style={{ overflowWrap: "anywhere" }}>{SITE.email}</a>
+          </div>
+          <div>
             <b>Servizi</b>
             {SERVICES.map((s) => (
               <Link key={s.slug} href={`/${s.slug}`}>{s.label}</Link>
@@ -28,19 +34,11 @@ export default function Footer() {
             <Link href="/#faq">Domande frequenti</Link>
           </div>
           <div>
-            <b>Contatti</b>
-            Tel. <a href={`tel:${SITE.phoneHref}`} style={{ display: "inline" }}>{SITE.phone}</a>
-            <br />
-            <a href={`mailto:${SITE.email}`} style={{ overflowWrap: "anywhere" }}>{SITE.email}</a>
+            <b>Sede</b>
             {SITE.street}
             <br />
             {SITE.postalCode} {SITE.city} ({SITE.province})
           </div>
-        </div>
-        <div className="big" id="big" aria-hidden="true">
-          {"Lombardo.".split("").map((c, i) => (
-            <span key={i}>{c}</span>
-          ))}
         </div>
         <div className="legal">
           <span>

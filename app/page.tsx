@@ -5,7 +5,6 @@ import Percorsi from "@/components/Percorsi";
 import Metodo from "@/components/Metodo";
 import Lavori from "@/components/Lavori";
 import ScanViewer from "@/components/ScanViewer";
-import Split from "@/components/Split";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
@@ -32,10 +31,11 @@ export default function Home() {
       <Metodo />
       <Lavori />
 
-      <section className="band dark" id="rilievi">
+      <section className="band" id="rilievi">
         <div className="wrap rl">
           <div>
-            <Split text="Misuriamo l'esistente prima di cambiarlo." />
+            <p className="eyebrow">Rilievi 3D</p>
+            <h2>Misuriamo l&apos;esistente <em>prima di cambiarlo</em>.</h2>
             <p>Con lo scanner laser palmare CHCNAV RS7 acquisiamo interi edifici camminando e li inquadriamo con il GNSS RTK. Dalla nuvola di punti ricaviamo piante, sezioni e prospetti con il livello di dettaglio concordato per l&apos;incarico. Lavoriamo anche per altri studi tecnici, progettisti e imprese.</p>
             <ul className="dl">
               <li><b>Nuvola di punti</b>formati .LAS e .E57</li>
@@ -44,7 +44,7 @@ export default function Home() {
               <li><b>Catasto</b>tipi mappale e frazionamento PREGEO</li>
             </ul>
             <div className="cta">
-              <a className="btn gold mag" href="#contatti" data-need="rilievo">Parliamo del tuo rilievo</a>
+              <a className="btn gold" href="#contatti" data-need="rilievo">Parliamo del tuo rilievo</a>
               <Link className="btn ghost" href="/rilievi-laser-scanner">Come lavoriamo</Link>
             </div>
           </div>
@@ -54,7 +54,7 @@ export default function Home() {
 
       <section className="band" id="servizi">
         <div className="wrap">
-          <div className="ph"><Split text="Cosa possiamo risolvere per te." /><p>Ogni servizio parte da un problema concreto e arriva a un risultato verificabile. Scegli il tuo e scopri come lavoriamo.</p></div>
+          <div className="ph"><div><p className="eyebrow">Servizi</p><h2>Cosa possiamo <em>risolvere</em> per te.</h2></div><p>Ogni servizio parte da un problema concreto e arriva a un risultato verificabile. Scegli il tuo e scopri come lavoriamo.</p></div>
           <div className="rel" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>
             {SERVICES.map((s) => (
               <Link key={s.slug} href={`/${s.slug}`}>{s.promise}<span>{s.label} →</span></Link>
@@ -92,7 +92,7 @@ export default function Home() {
 
       <section className="band" id="faq" style={{ paddingTop: 0 }}>
         <div className="wrap faq">
-          <Split text="Le domande che ci fanno più spesso." />
+          <div><p className="eyebrow">Domande frequenti</p><h2>Le domande che ci fanno <em>più spesso</em>.</h2></div>
           <Faq items={FAQ} />
         </div>
       </section>

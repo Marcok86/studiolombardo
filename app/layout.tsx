@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/500-italic.css";
 import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-import Cursor from "@/components/Cursor";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
@@ -21,7 +18,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" }
 };
 
-export const viewport: Viewport = { themeColor: "#151412", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F6F7F5", width: "device-width", initialScale: 1 };
 
 const org = {
   "@context": "https://schema.org",
@@ -43,10 +40,13 @@ const org = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="it">
+      <head>
+        {/* attiva le comparse leggere solo se JavaScript è disponibile: senza JS tutto resta visibile */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('rv-on')" }} />
+      </head>
       <body>
         <JsonLd data={org} />
         <a href="#main" className="skip">Vai al contenuto</a>
-        <Cursor />
         <Nav />
         <SmoothScroll />
         <main id="main">{children}</main>

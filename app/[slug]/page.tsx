@@ -56,8 +56,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="lead">{s.lead}</p>
             <div className="area">{s.area}</div>
             <div className="cta" style={{ marginBottom: 56 }}>
-              <a className="btn gold mag" href="#contatti" data-need={s.need}>{s.promise}</a>
-              <a className="btn ghost mag" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
+              <a className="btn gold" href="#contatti" data-need={s.need}>{s.promise}</a>
+              <a className="btn ghost" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
             </div>
           </div>
           <figure>

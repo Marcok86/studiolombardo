@@ -1,7 +1,6 @@
 "use client";
 import { useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import Split from "./Split";
 
 const IC: Record<string, string> = {
   casa: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
@@ -34,7 +33,7 @@ export default function Percorsi() {
     <section className="band" id="percorsi" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <div className="ph">
-          <Split text="Di cosa hai bisogno?" />
+          <div><p className="eyebrow">Percorsi</p><h2>Di cosa <em>hai bisogno</em>?</h2></div>
           <p>Scegli la tua situazione: ti mostriamo il percorso tecnico che seguiremmo, i documenti utili per partire e cosa ottieni alla fine. Poi verifichiamo tutto sul tuo immobile.</p>
         </div>
         <div className="tool">

@@ -71,7 +71,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <img src="/img/marco.webp" alt="" />
               <p><b>Geom. Marco Lombardo</b>Titolare di Studio Tecnico Lombardo, {SITE.albo}. Questa guida ha valore informativo: ogni immobile va verificato sui suoi titoli.</p>
             </div>
-            {svc && <Link className="btn gold mag" href={`/${svc.slug}`}>{svc.promise} →</Link>}
+            {svc && <Link className="btn gold" href={`/${svc.slug}`}>{svc.promise} →</Link>}
           </article>
         </div>
       </section>
