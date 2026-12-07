@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { NEEDS, type NeedId } from "@/lib/site";
+import { NEEDS, DETAIL_FIELDS, SITE, type NeedId } from "@/lib/site";
 
-type Status = { kind: "idle" | "sending" | "done" | "error"; msg?: string };
+type Status = { kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string };
 
 export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   const path = usePathname();
@@ -13,6 +13,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const form = useRef<HTMLFormElement>(null);
   const started = useRef(Date.now());
+  const clientKey = useRef<string>("");
 
   useEffect(() => {
     const on = (e: Event) => { const id = (e as CustomEvent<string>).detail; if (NEEDS.some((n) => n.id === id)) { setNeed(id); setStep(0); } };
@@ -29,11 +30,16 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
     if (step < 2) { setStep(step + 1); return; }
     if (!val("nome")) { setErr("Scrivi nome e cognome."); return; }
     if (!val("email").includes("@") && !val("telefono")) { setErr("Lascia almeno un'email o un telefono."); return; }
-    if (!checked("privacy")) { setErr("Serve il consenso privacy per ricontattarti."); return; }
+    if (!checked("privacy")) { setErr("Conferma di aver letto l'informativa privacy."); return; }
+    if (status.kind === "sending") return;
     setStatus({ kind: "sending" });
+    if (!clientKey.current) clientKey.current = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : "";
+    const dettagli: Record<string, string> = {};
+    for (const f of DETAIL_FIELDS[need as NeedId] || []) { const v = val(`d-${f.key}`); if (v) dettagli[f.key] = v; }
     const params = new URLSearchParams(window.location.search);
     const body = {
       need, comune: val("comune"), tipo: val("tipo"), descrizione: val("descrizione"),
+      dettagli, client_key: clientKey.current || undefined,
       nome: val("nome"), telefono: val("telefono"), email: val("email"), videocall: checked("videocall"), privacy: true,
       pagina: path, referrer: document.referrer || null,
       utm_source: params.get("utm_source"), utm_medium: params.get("utm_medium"), utm_campaign: params.get("utm_campaign"),
@@ -43,17 +49,17 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
       const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Invio non riuscito");
-      setStatus({ kind: "done", msg: `${val("nome")}, abbiamo ricevuto la richiesta per "${NEEDS.find((n) => n.id === need)?.label}" a ${val("comune")}. Ti ricontatteremo entro 24-48 ore lavorative${checked("videocall") ? " per fissare la videochiamata" : ""}.` });
+      setStatus({ kind: "done", ref: j.ref, msg: `${val("nome")}, abbiamo ricevuto la richiesta per "${NEEDS.find((n) => n.id === need)?.label}" a ${val("comune")}. Ti ricontattiamo di norma entro due giorni lavorativi${checked("videocall") ? " per fissare la videochiamata" : ""}.` });
     } catch (e) {
       setStatus({ kind: "error" });
-      setErr(`Non siamo riusciti a inviare la richiesta (${(e as Error).message}). Riprova, oppure chiamaci allo 0331 363564 o scrivi a info.studiotecnicolombardo@gmail.com.`);
+      setErr(`Non siamo riusciti a inviare la richiesta (${(e as Error).message}). I dati che hai scritto restano qui: riprova, oppure chiamaci allo ${SITE.phone} o scrivi a ${SITE.email}.`);
     }
   };
 
   if (status.kind === "done")
     return (
       <div className="form" role="status">
-        <div className="done on"><h3>Richiesta inviata.</h3><p>{status.msg}</p></div>
+        <div className="done on"><h3>Richiesta inviata.</h3><p>{status.msg}</p>{status.ref && <p className="ref">Riferimento: <b>{status.ref}</b><br /><small>Citalo se ci scrivi o ci chiami.</small></p>}</div>
       </div>
     );
 
@@ -81,6 +87,22 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
             </select>
           </label>
         </div>
+        {(DETAIL_FIELDS[need as NeedId] || []).length > 0 && (
+          <div className="f2" key={need}>
+            {(DETAIL_FIELDS[need as NeedId] || []).map((f) => (
+              <label key={f.key} className="fl" htmlFor={`d-${f.key}`}>{f.label}
+                {f.options ? (
+                  <select id={`d-${f.key}`} name={`d-${f.key}`} defaultValue="">
+                    <option value="">Seleziona…</option>
+                    {f.options.map((o) => <option key={o}>{o}</option>)}
+                  </select>
+                ) : (
+                  <input id={`d-${f.key}`} name={`d-${f.key}`} maxLength={200} placeholder={f.placeholder} />
+                )}
+              </label>
+            ))}
+          </div>
+        )}
         <label className="fl" htmlFor="f-desc">Raccontaci in breve<textarea id="f-desc" name="descrizione" maxLength={3000} placeholder="Cosa vorresti fare, eventuali scadenze, link all'annuncio…" /></label>
       </fieldset>
       <fieldset className={step === 2 ? "on" : ""}>
@@ -91,6 +113,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
         </div>
         <label className="fl" htmlFor="f-mail">Email<input id="f-mail" name="email" type="email" autoComplete="email" /></label>
         <label className="chk" htmlFor="f-call"><input id="f-call" name="videocall" type="checkbox" /> Preferisco una videochiamata conoscitiva di 15 minuti</label>
+        <p className="note">L&apos;invio è una richiesta di contatto: non è un incarico né un preventivo vincolante.</p>
         <label className="chk" htmlFor="f-priv"><input id="f-priv" name="privacy" type="checkbox" /> Ho letto l&apos;<a href="/privacy">informativa privacy</a> e chiedo di essere ricontattato</label>
         {/* campo trappola per i bot: invisibile alle persone */}
         <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />

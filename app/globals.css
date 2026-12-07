@@ -201,7 +201,7 @@ details p{margin:0 0 20px;color:var(--mute);max-width:44em}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#CFC8B9}.chk input{accent-color:var(--gold);width:18px;height:18px;margin-top:3px}
 .nav2{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
 .err{color:#F0A07A;font-size:14px;min-height:1.2em;margin:12px 0 0}
-.done{display:none}.done.on{display:block;animation:rise .5s both}.done h3{font-size:36px;margin-bottom:10px}.done p{color:#CFC8B9}
+.done{display:none}.done.on{display:block;animation:rise .5s both}.done h3{font-size:36px;margin-bottom:10px}.done p{color:#CFC8B9}.done .ref{margin-top:18px;padding:14px 16px;border:1px solid rgba(201,169,78,.35);border-radius:10px;color:#EDE8DD}.done .ref b{color:var(--gold);letter-spacing:.04em}.done .ref small{color:#B3AC9D}.form .note{font-size:13px;color:#B3AC9D;margin:14px 0 4px}
 @media(max-width:900px){.ct{grid-template-columns:1fr}}@media(max-width:520px){.chips,.f2{grid-template-columns:1fr}}
 footer{background:#0F0E0C;color:#B3AC9D;padding:72px 0 28px;font-size:15px;overflow:hidden}
 .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}

@@ -23,9 +23,45 @@ export const NEEDS = [
   { id: "compravendita", label: "Comprare o vendere" },
   { id: "sanatoria", label: "Sanare una difformità" },
   { id: "ristrutturare", label: "Ristrutturare o costruire" },
-  { id: "successione", label: "Successione e catasto" },
+  { id: "rilievo", label: "Rilievo 3D o topografico" },
+  { id: "catasto", label: "Catasto e confini" },
+  { id: "successione", label: "Successione" },
+  { id: "perizia", label: "Perizia o stima" },
   { id: "impresa", label: "Impresa o investimento" },
-  { id: "rilievo", label: "Rilievo 3D o topografico" }
+  { id: "nonso", label: "Non so, aiutatemi a capire" }
 ] as const;
 
 export type NeedId = (typeof NEEDS)[number]["id"];
+
+// Versione dell'informativa privacy mostrata accanto al modulo: aggiornarla quando cambia il testo di /privacy.
+export const PRIVACY_VERSION = "2026-12-07";
+
+// Campi specifici per servizio, mostrati nel secondo passo del modulo e salvati in leads.dettagli.
+export type DetailField = { key: string; label: string; options?: string[]; placeholder?: string };
+export const DETAIL_FIELDS: Partial<Record<NeedId, DetailField[]>> = {
+  compravendita: [
+    { key: "Ruolo", label: "Stai comprando o vendendo?", options: ["Compro", "Vendo", "Altro (agenzia, notaio, banca)"] },
+    { key: "Scadenza", label: "Scadenza di preliminare o rogito, se c'è", placeholder: "Es. rogito a fine marzo" }
+  ],
+  sanatoria: [
+    { key: "Difformità", label: "Che tipo di difformità, se la conosci", placeholder: "Es. veranda chiusa, sottotetto abitato" },
+    { key: "Scadenza", label: "C'è una scadenza?", placeholder: "Es. vendita, richiesta del Comune" }
+  ],
+  ristrutturare: [
+    { key: "Intervento", label: "Che cosa ti serve", options: ["Studio distributivo degli spazi", "Stima dei costi", "Progetto e pratiche", "Direzione lavori", "Nuova costruzione", "Non so ancora"] },
+    { key: "Superficie", label: "Superficie indicativa", placeholder: "Es. 85 mq" },
+    { key: "Planimetria", label: "Hai una planimetria?", options: ["Sì", "No", "Non so"] }
+  ],
+  rilievo: [
+    { key: "Oggetto", label: "Che cosa va rilevato", options: ["Interni di un appartamento o edificio", "Facciate o coperture", "Terreno o lotto", "Edificio intero", "Altro"] },
+    { key: "Superficie", label: "Superficie o estensione indicativa", placeholder: "Es. 3 piani da 200 mq, lotto 2.000 mq" },
+    { key: "Elaborati", label: "Che cosa ti serve ricevere", options: ["Piante e sezioni DWG/PDF", "Piano quotato o rilievo planoaltimetrico", "Nuvola di punti", "Tracciamento in cantiere", "Non so, consigliatemi"] }
+  ],
+  catasto: [
+    { key: "Pratica", label: "Di che cosa si tratta", options: ["Frazionamento o tipo mappale", "Accatastamento o variazione (DOCFA)", "Confini da verificare", "Visure o planimetrie", "Non so"] }
+  ],
+  perizia: [
+    { key: "Finalità", label: "A cosa serve la perizia", options: ["Valore di mercato dell'immobile", "Difetti, infiltrazioni o danni", "Causa o accordo tra le parti", "Banca o finanziamento", "Altro"] },
+    { key: "Scadenza", label: "Entro quando ti serve", placeholder: "Es. udienza a febbraio" }
+  ]
+};
