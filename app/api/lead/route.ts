@@ -48,6 +48,10 @@ export async function POST(req: Request) {
     console.error("[lead] SUPABASE_URL o SUPABASE_SECRET_KEY mancanti: richiesta non salvata", lead.need, lead.comune);
     return NextResponse.json({ error: "servizio temporaneamente non configurato" }, { status: 503 });
   }
+  if (/[^\x21-\x7e]/.test(key)) {
+    console.error("[lead] SUPABASE_SECRET_KEY contiene caratteri non validi (spazi o puntini •): probabilmente è stata copiata la versione mascherata");
+    return NextResponse.json({ error: "servizio temporaneamente non configurato" }, { status: 503 });
+  }
   const r = await fetch(`${url}/rest/v1/leads`, {
     method: "POST",
     headers: { ...authHeaders(key), "Content-Type": "application/json", Prefer: "return=minimal" },
