@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Aree from "@/components/Aree";
+import ContactBand from "@/components/ContactBand";
+import JsonLd from "@/components/JsonLd";
+import { AREE } from "@/lib/aree";
+import { findService } from "@/lib/pages";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Servizi",
+  description: "Progettazione, pratiche e sanatorie, direzione lavori e sicurezza, computi, rilievi laser SLAM e GNSS, catasto, successioni, due diligence e stime: i servizi dello Studio Tecnico Lombardo.",
+  alternates: { canonical: "/servizi" }
+};
+
+export default function Servizi() {
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Servizi dello Studio Tecnico Lombardo",
+    itemListElement: AREE.flatMap((a) => a.slugs).map((sl, i) => ({ "@type": "ListItem", position: i + 1, name: findService(sl)!.title, url: `${SITE.url}/${sl}` }))
+  };
+  return (
+    <>
+      <JsonLd data={list} />
+      <section className="subhero st-hero">
+        <div className="wrap" style={{ display: "block" }}>
+          <p className="crumb"><Link href="/">Home</Link> / Servizi</p>
+          <h1>Servizi tecnici per l&apos;edilizia, <em>a 360°</em>.</h1>
+          <p className="lead" style={{ maxWidth: "42em" }}>Sei aree, quattordici servizi, un solo referente. Ogni scheda spiega il problema, come lavoriamo, cosa serve per partire e cosa ottieni alla fine. Le prestazioni specialistiche (strutture, impianti, energia) le coordiniamo con professionisti qualificati.</p>
+          <nav className="area-jump" aria-label="Vai all'area">
+            {AREE.map((a) => <a key={a.id} href={`#${a.id}`}>{a.title}</a>)}
+          </nav>
+        </div>
+      </section>
+      <section className="band" style={{ paddingTop: 16 }}>
+        <div className="wrap">
+          <Aree full />
+          <div className="area-help glassy">
+            <div>
+              <b>Non sai da quale servizio partire?</b>
+              <span>Descrivi l&apos;immobile e l&apos;obiettivo: ti indichiamo noi il percorso, i documenti utili e i tempi.</span>
+            </div>
+            <a className="btn green" href="#contatti" data-need="nonso">Aiutatemi a capire</a>
+          </div>
+        </div>
+      </section>
+      <ContactBand need="nonso" title="Raccontaci cosa ti serve." />
+    </>
+  );
+}

@@ -246,7 +246,7 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "due-diligence-immobiliare",
     need: "impresa",
-    label: "Due diligence e computi",
+    label: "Due diligence immobiliare",
     promise: "Mantieni il controllo del tuo investimento",
     title: "Due diligence immobiliare, computi e controllo dei cantieri",
     metaTitle: "Due diligence immobiliare e computi metrici per investitori e imprese",

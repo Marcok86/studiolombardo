@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import Esperienza from "@/components/Esperienza";
+import StickyCta from "@/components/StickyCta";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <SmoothScroll />
         <Esperienza />
+        <StickyCta />
         <main id="main">{children}</main>
         <Footer />
       </body>

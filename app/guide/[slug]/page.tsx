@@ -57,7 +57,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <section className="band">
         <div className="wrap">
           <article className="article">
-            {!g.reviewed && <p className="draft" role="note">Bozza in revisione: questa guida non è ancora indicizzata e va verificata da Marco sul testo normativo in vigore prima della pubblicazione.</p>}
+
             {g.sections.map((s) => (
               <section key={s.h}>
                 <h2>{s.h}</h2>

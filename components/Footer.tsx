@@ -1,52 +1,48 @@
 import Link from "next/link";
+import Logo from "./Logo";
+import { Ico } from "./Ico";
 import { SITE } from "@/lib/site";
-import { SERVICES, GUIDES } from "@/lib/pages";
+import { GUIDES } from "@/lib/pages";
+import { AREE } from "@/lib/aree";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const [user, domain] = SITE.email.split("@");
   return (
     <footer>
       <div className="wrap">
         <div className="fg">
-          <div>
-            <div className="fbrand">Studio Tecnico Lombardo</div>
-            <p style={{ margin: "0 0 14px", maxWidth: "30ch" }}>Geometri a Locate Varesino (CO). Rilievi, progetto, pratiche e cantiere con un solo referente.</p>
-            Tel. <a href={`tel:${SITE.phoneHref}`} style={{ display: "inline" }}>{SITE.phone}</a>
-            <a href={`mailto:${SITE.email}`}>{SITE.email.split("@")[0]}<wbr />@{SITE.email.split("@")[1]}</a>
+          <div className="f-brand">
+            <Link className="brand" href="/" aria-label="Studio Tecnico Lombardo, pagina iniziale">
+              <Logo />
+              <span><b>Studio Tecnico Lombardo</b><small>Geometri · Locate Varesino (CO)</small></span>
+            </Link>
+            <p>Progettazione, pratiche, cantiere e rilievi con un solo referente. Como e Varese in presenza, tutta Italia per i servizi a distanza.</p>
+            <a className="f-c" href={`tel:${SITE.phoneHref}`}><Ico k="tel" />{SITE.phone}</a>
+            <a className="f-c" href={`mailto:${SITE.email}`}><Ico k="mail" /><span>{user}<wbr />@{domain}</span></a>
+            <a className="f-c" href="https://maps.google.com/?q=Via+S.+Antonio+5+22070+Locate+Varesino+CO" rel="noopener" target="_blank"><Ico k="pin" /><span>{SITE.street}, {SITE.postalCode} {SITE.city} ({SITE.province})</span></a>
           </div>
           <div>
             <b>Servizi</b>
-            {SERVICES.map((s) => (
-              <Link key={s.slug} href={`/${s.slug}`}>{s.label}</Link>
-            ))}
+            {AREE.map((a) => <Link key={a.id} href={`/servizi#${a.id}`}>{a.title}</Link>)}
+            <Link href="/servizi" className="f-all">Tutti i servizi →</Link>
           </div>
           <div>
             <b>Guide</b>
-            {GUIDES.map((g) => (
-              <Link key={g.slug} href={`/guide/${g.slug}`}>{g.title}</Link>
-            ))}
+            {GUIDES.map((g) => <Link key={g.slug} href={`/guide/${g.slug}`}>{g.title}</Link>)}
           </div>
           <div>
             <b>Studio</b>
             <Link href="/studio">Lo Studio</Link>
-            <Link href="/#metodo">Metodo</Link>
             <Link href="/lavori">Progetti</Link>
+            <Link href="/rilievi-laser-scanner">Rilievi 3D</Link>
             <Link href="/#faq">Domande frequenti</Link>
-          </div>
-          <div>
-            <b>Sede</b>
-            {SITE.street}
-            <br />
-            {SITE.postalCode} {SITE.city} ({SITE.province})
+            <Link href="/#contatti">Contatti</Link>
           </div>
         </div>
         <div className="legal">
-          <span>
-            {SITE.name} · {SITE.owner} · {SITE.albo} · P.IVA {SITE.piva}
-          </span>
-          <span>
-            <Link href="/privacy">Privacy e cookie</Link> · © {year}
-          </span>
+          <span>{SITE.name} · {SITE.owner} · {SITE.albo} · P.IVA {SITE.piva}</span>
+          <span><Link href="/privacy">Privacy e cookie</Link> · © {year}</span>
         </div>
       </div>
     </footer>

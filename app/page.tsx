@@ -8,9 +8,9 @@ import ScanViewer from "@/components/ScanViewer";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import Destinatari from "@/components/Destinatari";
+import Aree from "@/components/Aree";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
-import { SERVICES } from "@/lib/pages";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -55,12 +55,9 @@ export default function Home() {
 
       <section className="band" id="servizi">
         <div className="wrap">
-          <div className="ph"><div><p className="eyebrow">Servizi</p><h2>Cosa possiamo <em>risolvere</em> per te.</h2></div><p>Ogni servizio parte da un problema concreto e arriva a un risultato verificabile. Scegli il tuo e scopri come lavoriamo.</p></div>
-          <div className="rel" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>
-            {SERVICES.map((s) => (
-              <Link key={s.slug} href={`/${s.slug}`}>{s.promise}<span>{s.label} →</span></Link>
-            ))}
-          </div>
+          <div className="ph"><div><p className="eyebrow">Servizi</p><h2>Sei aree, <em>un solo referente</em>.</h2></div><p>Ogni servizio parte da un problema concreto e arriva a un risultato verificabile. Le prestazioni specialistiche le coordiniamo noi con professionisti qualificati.</p></div>
+          <Aree />
+          <div className="cta" style={{ marginTop: 28, justifyContent: "center" }}><Link className="btn green" href="/servizi">Tutti i servizi</Link></div>
         </div>
       </section>
 
@@ -68,8 +65,9 @@ export default function Home() {
 
       <section className="band" id="studio" style={{ paddingTop: 0 }}>
         <div className="wrap">
+          <div className="ph"><div><p className="eyebrow">Lo Studio</p><h2>Persone reali, <em>responsabilità chiare</em>.</h2></div></div>
           <div className="sd">
-            <figure id="portrait">
+            <figure id="portrait" data-tilt>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/marco.webp" alt="Geom. Marco Lombardo" width={800} height={1000} loading="lazy" />
               <figcaption><b>Geom. Marco Lombardo</b>Titolare · Albo Geometri di Como n. 2793</figcaption>
@@ -77,12 +75,12 @@ export default function Home() {
             <div>
               <p className="quote">&quot;Ogni immobile porta con sé vincoli, opportunità e decisioni. Il nostro lavoro è renderle chiare, una alla volta.&quot;</p>
               <p>Marco Lombardo è abilitato dal 2008 e nel 2014 fonda lo Studio a Locate Varesino, in provincia di Como. Oggi lo Studio segue privati, imprese e investitori in tutta Italia: le pratiche e le analisi documentali si gestiscono a distanza, i sopralluoghi e i rilievi si programmano sul posto. Per strutture, impianti ed energia coordina una rete stabile di professionisti specializzati.</p>
-              <div className="team">
-                <div><b>Geom. Marco Lombardo</b>Titolare. Progettazione, direzione lavori, CSP/CSE, due diligence e rilievi</div>
-                <div><b>Geom. Jessica Lombardo</b>In attività dal 2017: pratiche edilizie e urbanistiche, catasto DOCFA e PREGEO, successioni e volture, computi e quadri economici</div>
-                <div><b>Collaboratori interni ed esterni</b>Ciascuno per la propria specifica materia: strutture, impianti, energia</div>
-              </div>
-              <div className="cta" style={{ marginTop: 28 }}><Link className="btn ghost" href="/studio">Storia, persone e metodo dello Studio</Link></div>
+              <ul className="team2">
+                <li><b>Geom. Marco Lombardo</b><span>Titolare · progettazione, direzione lavori, CSP/CSE, due diligence, rilievi</span></li>
+                <li><b>Geom. Jessica Lombardo</b><span>Dal 2017 · pratiche edilizie, catasto DOCFA e PREGEO, successioni, computi</span></li>
+                <li><b>Collaboratori interni ed esterni</b><span>Ciascuno per la propria specifica materia: strutture, impianti, energia</span></li>
+              </ul>
+              <div className="cta" style={{ marginTop: 28 }}><Link className="btn green" href="/studio">Conosci lo Studio</Link></div>
             </div>
           </div>
         </div>
