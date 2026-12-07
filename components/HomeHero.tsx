@@ -1,4 +1,5 @@
-// Apertura della home: testo a sinistra, composizione "vetro" a destra, numeri dello Studio sotto. Nessun preloader né WebGL.
+import GlassHero from "./GlassHero";
+// Apertura della home: testo a sinistra, lenti di vetro 3D a destra (GlassHero), numeri dello Studio sotto.
 const IC = {
   cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   docs: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
@@ -20,17 +21,7 @@ export default function HomeHero() {
             <a className="btn ghost" href="#percorsi">Che pratica mi serve?</a>
           </div>
         </div>
-        <div className="glass" aria-hidden="true">
-          <div className="ring" />
-          <div className="o o1 float" />
-          <div className="o o2 float d2" />
-          <div className="o o3 float d3" />
-          <div className="o o4 float" />
-          <span className="pt" style={{ left: "22%", top: "18%" }} />
-          <span className="pt" style={{ left: "84%", top: "34%" }} />
-          <span className="pt" style={{ left: "48%", top: "90%" }} />
-          <div className="note">Rilievo, progetto, pratiche: un solo referente.</div>
-        </div>
+        <GlassHero />
       </div>
       <div className="wrap">
         <div className="facts">

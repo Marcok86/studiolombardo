@@ -290,3 +290,22 @@ footer{background:transparent;color:var(--mute);padding:64px 0 28px;font-size:14
 .cbox .info h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:16px}
 .cbox .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:30px 0 0;font-size:15.5px}.cbox .info dd{margin:0}
 .links .sm{display:none}@media(max-width:540px){.links .lg{display:none}.links .sm{display:inline}}
+
+/* ---------- v2: vetro 3D in apertura, titoli più leggeri, fondali eterei ---------- */
+.hero2{position:relative;isolation:isolate}
+.hero2::before{content:"";position:absolute;inset:-120px 0 auto;height:860px;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 46% at 78% 36%,rgba(150,222,196,.30),transparent 70%),radial-gradient(34% 40% at 92% 62%,rgba(170,200,250,.26),transparent 70%),radial-gradient(30% 34% at 62% 70%,rgba(214,196,250,.22),transparent 70%)}
+.hero2 h1{font-weight:400;letter-spacing:-.045em;line-height:1.02}
+.hero2 h1 em{font-weight:450}
+h2{font-weight:450;letter-spacing:-.035em}
+.glass3d{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:end}
+.glass3d canvas,.glass3d .poster{position:absolute;inset:0;width:100%!important;height:100%!important;
+  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.glass3d .poster{object-fit:cover;transition:opacity .8s ease}
+.glass3d canvas{opacity:0;transition:opacity .8s ease}
+.glass3d.live canvas{opacity:1}.glass3d.live .poster{opacity:0}
+.glass3d .note{position:absolute;right:0;bottom:12%;width:min(200px,38%);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh);display:grid;place-items:center;text-align:center;padding:24px;font:400 14.5px/1.4 var(--head);letter-spacing:-.01em;color:var(--ink);z-index:2}
+.glass3d .note b{font-weight:600;color:var(--accent)}
+@media(max-width:900px){.glass3d{justify-self:center;max-width:520px;margin-top:-12px}.glass3d .note{right:4%;width:min(170px,40%);font-size:13.5px;padding:18px}}
+.hero2 h1{font-weight:340;letter-spacing:-.04em}.hero2 h1 em{font-weight:400}
+h2{font-weight:400}
