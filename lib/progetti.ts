@@ -1,0 +1,68 @@
+// Progetti dello Studio, dal materiale in C:\CLAUDE.AI\SITO 2026 (render di progetto, non fotografie a opera finita).
+// Niente indirizzi civici: solo comune e provincia.
+export type Progetto = {
+  id: string;
+  titolo: string;
+  luogo: string;
+  tipo: string;
+  esigenza: string;
+  ruolo: string[];
+  img: string[];
+};
+
+export const PROGETTI: Progetto[] = [
+  {
+    id: "complesso-tradate",
+    titolo: "Nuovo complesso residenziale",
+    luogo: "Tradate (VA)",
+    tipo: "Nuova costruzione plurifamiliare",
+    esigenza: "Un edificio di più unità con giardini privati, logge e spazi comuni curati, da presentare e vendere già in fase di progetto.",
+    ruolo: ["Progetto architettonico", "Titolo edilizio", "Direzione lavori", "Render di esterni e interni"],
+    img: ["tcr-24", "tcr-25", "tcr-26", "tcr-01", "tcr-05", "tcr-15", "tcr-21", "tcr-08"]
+  },
+  {
+    id: "villa-tradate",
+    titolo: "Nuova villa singola",
+    luogo: "Tradate (VA)",
+    tipo: "Nuova costruzione unifamiliare",
+    esigenza: "Una casa su un piano con pietra, legno e grandi aperture sul giardino, con zona giorno a doppia altezza.",
+    ruolo: ["Progetto architettonico e d'interni", "Pratiche edilizie", "Render di progetto"],
+    img: ["tvs-01", "tvs-02", "tvs-11", "tvs-12", "tvs-03", "tvs-15", "tvs-16", "tvs-20"]
+  },
+  {
+    id: "bifamiliare-locate",
+    titolo: "Villa bifamiliare",
+    luogo: "Locate Varesino (CO)",
+    tipo: "Progettazione e realizzazione",
+    esigenza: "Due abitazioni affiancate con portici, verde verticale e accessi indipendenti, seguite dal progetto alla realizzazione.",
+    ruolo: ["Progetto", "Titolo edilizio", "Gestione dell'intervento", "Render di progetto"],
+    img: ["bp-01", "bp-03", "bp-06", "bp-02", "bp-07"]
+  },
+  {
+    id: "bifamiliare-vendita",
+    titolo: "Bifamiliare con piscina",
+    luogo: "Locate Varesino (CO)",
+    tipo: "Realizzazione e vendita",
+    esigenza: "Un intervento pensato per la vendita: le immagini di progetto mostrano agli acquirenti la casa prima che sia finita.",
+    ruolo: ["Progetto", "Supporto alla realizzazione", "Render per la commercializzazione"],
+    img: ["bv-01", "bv-02", "bv-03", "bv-04"]
+  },
+  {
+    id: "sottotetto-azzate",
+    titolo: "Recupero del sottotetto",
+    luogo: "Azzate (VA)",
+    tipo: "Recupero ai fini abitativi",
+    esigenza: "Trasformare un sottotetto in un appartamento luminoso, sfruttando lucernari, altezze e arredi su misura.",
+    ruolo: ["Progetto di recupero", "Pratica edilizia", "Progetto e render d'interni"],
+    img: ["azz-04", "azz-05", "azz-02", "azz-06", "azz-13", "azz-07"]
+  },
+  {
+    id: "appartamento-gallarate",
+    titolo: "Appartamento ripensato per una famiglia",
+    luogo: "Gallarate (VA)",
+    tipo: "Ristrutturazione interna",
+    esigenza: "Riorganizzare gli spazi per una famiglia con figli: zona giorno aperta, camere su misura, bagni nuovi.",
+    ruolo: ["Progetto d'interni", "CILA", "Render di progetto"],
+    img: ["gal-01", "gal-02", "gal-06", "gal-10", "gal-08", "gal-11"]
+  }
+];

@@ -31,7 +31,7 @@ export default function Esperienza() {
         const to = Number(el.dataset.to); const from = to > 1000 ? to - 40 : 0; const t0 = performance.now();
         const tick = (t: number) => {
           const k = Math.min(1, (t - t0) / 1400); const e = 1 - Math.pow(1 - k, 3);
-          el.textContent = String(Math.round(from + (to - from) * e));
+          el.textContent = String(Math.round(from + (to - from) * e)) + (el.dataset.s || "");
           if (k < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);

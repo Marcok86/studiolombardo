@@ -105,7 +105,7 @@ export default function HomeHero() {
         <div className="hx-stats">
           <div><Ico k="anni" /><b data-to="18">18</b><span>anni di attività<br />professionale, dal 2008</span></div>
           <div><Ico k="strati" /><b data-to="2014">2014</b><span>Studio fondato<br />a Locate Varesino</span></div>
-          <div><Ico k="gente" /><b>1</b><span>referente unico, con collaboratori<br />per ogni materia</span></div>
+          <div><Ico k="gente" /><b data-to="100" data-s="+">100+</b><span>progetti svolti tra cantieri,<br />pratiche e consulenze</span></div>
           <div><Ico k="edifici" /><b>Italia</b><span>Como e Varese in presenza,<br />il resto a distanza</span></div>
           <div className="hx-techbox">
             <p className="hx-tech-l">Tecnologia al servizio del progetto</p>

@@ -28,7 +28,7 @@ export default function Nav() {
         <nav className="links" aria-label="Principale">
           <Link href="/#percorsi">Di cosa hai bisogno</Link>
           <Link href="/#servizi">Servizi</Link>
-          <Link href="/#lavori">Lavori</Link>
+          <Link href="/lavori">Progetti</Link>
           <Link href="/#rilievi">Rilievi 3D</Link>
           <Link href="/#studio">Lo Studio</Link>
           <Link className="btn green" href={path === "/" ? "#contatti" : "/#contatti"}><span className="lg">Richiedi una consulenza</span><span className="sm">Contattaci</span></Link>

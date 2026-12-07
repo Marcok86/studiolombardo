@@ -7,6 +7,7 @@ import Lavori from "@/components/Lavori";
 import ScanViewer from "@/components/ScanViewer";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
+import Destinatari from "@/components/Destinatari";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import { SERVICES } from "@/lib/pages";
@@ -63,6 +64,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Destinatari />
+
       <section className="band" id="studio" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sd">
@@ -75,8 +78,8 @@ export default function Home() {
               <p className="quote">&quot;Ogni immobile porta con sé vincoli, opportunità e decisioni. Il nostro lavoro è renderle chiare, una alla volta.&quot;</p>
               <p>Marco Lombardo è abilitato dal 2008 e nel 2014 fonda lo Studio a Locate Varesino, in provincia di Como. Oggi lo Studio segue privati, imprese e investitori in tutta Italia: le pratiche e le analisi documentali si gestiscono a distanza, i sopralluoghi e i rilievi si programmano sul posto. Per strutture, impianti ed energia coordina una rete stabile di professionisti specializzati.</p>
               <div className="team">
-                <div><b>Marco Lombardo</b>Progettazione, direzione lavori, CSP/CSE, due diligence e rilievi</div>
-                <div><b>Jessica Lombardo</b>Pratiche edilizie, catasto DOCFA e PREGEO, successioni, computi</div>
+                <div><b>Geom. Marco Lombardo</b>Titolare. Progettazione, direzione lavori, CSP/CSE, due diligence e rilievi</div>
+                <div><b>Geom. Jessica Lombardo</b>In attività dal 2017: pratiche edilizie e urbanistiche, catasto DOCFA e PREGEO, successioni e volture, computi e quadri economici</div>
                 <div><b>Collaboratori interni ed esterni</b>Ciascuno per la propria specifica materia: strutture, impianti, energia, geologia e sicurezza</div>
               </div>
             </div>

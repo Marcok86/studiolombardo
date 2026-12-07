@@ -1,4 +1,5 @@
 "use client";
+import Coverflow from "./Coverflow";
 
 const L = [
   { k: "complesso", t: "Complesso residenziale plurifamiliare", p: "Tradate (VA)", r: "Progetto, permesso di costruire, direzione lavori" },
@@ -15,9 +16,11 @@ export default function Lavori() {
           <div>
             <p className="eyebrow">Lavori</p>
             <h2>Dal disegno <em>al progetto</em>.</h2>
-            <p>Trascina il cursore su ogni immagine: a sinistra il disegno, a destra il render di progetto. Sotto, il ruolo dello Studio.</p>
+            <p>Sfoglia i progetti: trascina, usa le frecce o scorri. Ogni scheda apre esigenza, ruolo dello Studio e galleria.</p>
           </div>
         </div>
+        <Coverflow />
+        <h3 className="lv-sub">Dal disegno al render <span>trascina il cursore su ogni immagine</span></h3>
         <div className="pjs">
           {L.map((l) => (
             <article className="pj rv" key={l.k}>
