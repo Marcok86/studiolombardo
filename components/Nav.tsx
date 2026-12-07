@@ -28,6 +28,13 @@ export default function Nav() {
   useEffect(() => { setMega(false); setOpen(false); }, [path]);
 
   useEffect(() => {
+    if (!mega) return;
+    const out = (e: PointerEvent) => { if (!(e.target as HTMLElement).closest(".mega-w")) setMega(false); };
+    document.addEventListener("pointerdown", out);
+    return () => document.removeEventListener("pointerdown", out);
+  }, [mega]);
+
+  useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") { if (mega) megaBtn.current?.focus(); setMega(false); setOpen(false); } };
     document.addEventListener("keydown", k);
     document.documentElement.classList.toggle("menu-open", open);
