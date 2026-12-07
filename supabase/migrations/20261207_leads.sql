@@ -1,5 +1,6 @@
 -- Richieste di contatto dal sito pubblico.
--- Applicata il 07/12/2026 al progetto Supabase "stl-sito" (separato dal gestionale STUDIO).
+-- Da eseguire nel progetto Supabase "stl-sito" dell'account dello Studio (lo stesso del gestionale, progetto separato):
+-- Supabase → progetto stl-sito → SQL Editor → incolla ed esegui.
 create table if not exists public.leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -22,6 +23,7 @@ create table if not exists public.leads (
   gestionale_ref text,                -- riferimento a cliente/pratica nel gestionale STUDIO quando diventa incarico
   note text
 );
+comment on table public.leads is 'Richieste di contatto dal sito studiotecnicolombardo.com. Scrittura solo lato server (service_role).';
 create index if not exists leads_created_at_idx on public.leads (created_at desc);
 create index if not exists leads_stato_idx on public.leads (stato);
 
