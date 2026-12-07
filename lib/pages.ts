@@ -173,7 +173,7 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "rilievi-laser-scanner",
     need: "rilievo",
-    label: "Rilievi laser SLAM e GNSS",
+    label: "Rilievi laser scanner",
     promise: "Il tuo edificio misurato in 3D, pronto per il progetto",
     title: "Rilievi laser scanner SLAM e topografia GNSS RTK",
     metaTitle: "Rilievo laser scanner SLAM e nuvola di punti in Lombardia",
@@ -205,12 +205,12 @@ export const SERVICES: ServicePage[] = [
       { q: "Lavorate per altri studi tecnici?", a: "Sì. Forniamo rilievi e restituzioni a progettisti, imprese e studi tecnici, nel formato e con il livello di dettaglio concordati." },
       { q: "Che precisione ottenete?", a: "Dipende da strumento, ambiente e controllo topografico. La concordiamo per iscritto in base allo scopo del rilievo, invece di promettere un numero valido per tutti i casi." }
     ],
-    related: ["ristrutturare-casa", "costruire-casa", "due-diligence-immobiliare"]
+    related: ["rilievo-topografico-gnss", "ristrutturare-casa", "costruire-casa"]
   },
   {
     slug: "successione-immobili",
     need: "successione",
-    label: "Successioni e catasto",
+    label: "Successioni",
     promise: "Eredita un immobile in regola, senza spostarti",
     title: "Successione con immobili: dichiarazione, volture e catasto",
     metaTitle: "Successione con immobili e volture catastali, anche a distanza",
@@ -278,6 +278,189 @@ export const SERVICES: ServicePage[] = [
       { q: "Fate anche il coordinamento della sicurezza?", a: "Sì, come CSP e CSE ai sensi del D.Lgs. 81/2008, con verbali di sopralluogo e prescrizioni documentate." }
     ],
     related: ["verifica-conformita-immobile", "costruire-casa", "rilievi-laser-scanner"]
+  },
+  {
+    slug: "rilievo-topografico-gnss",
+    need: "rilievo",
+    label: "Rilievo topografico GNSS",
+    promise: "Il terreno misurato e inquadrato, pronto per progetto e pratiche",
+    title: "Rilievo topografico del terreno con GNSS RTK",
+    metaTitle: "Rilievo topografico e piano quotato con GNSS RTK – Como e Varese",
+    metaDescription:
+      "Rilievi planoaltimetrici di lotti e terreni con ricevitori GNSS RTK collegati alla rete SPIN3: piano quotato in DWG, coordinate e report di qualità punto per punto.",
+    lead:
+      "Misuriamo lotti, terreni e aree esterne con ricevitori GNSS RTK collegati alla rete di stazioni permanenti. Consegniamo il piano quotato in DWG e, per ogni punto, la precisione ottenuta.",
+    image: "/img/complesso.webp",
+    imageAlt: "Render di progetto di un complesso residenziale a Tradate",
+    area: "Province di Como, Varese e Milano",
+    problem: [
+      "Un progetto di nuova costruzione, un piano attuativo o una verifica delle distanze partono dalle quote reali del terreno. Usare la sola mappa catastale o un rilievo vecchio porta a errori su volumi, distanze e scavi.",
+      "Lo Studio rileva con ricevitori GNSS CHCNAV i89 collegati in tempo reale alla rete di stazioni permanenti SPIN3. Ogni punto viene registrato con le sue precisioni, così il rilievo resta verificabile anche a distanza di anni."
+    ],
+    steps: [
+      ["Obiettivo e sistema di riferimento", "scopo del rilievo, area, punti fissi, sistema di coordinate richiesto"],
+      ["Rilievo in campagna", "acquisizione GNSS RTK dei punti e, dove il segnale non arriva, integrazione con altri strumenti"],
+      ["Controllo qualità", "verifica delle precisioni di ogni punto e dei punti ripetuti"],
+      ["Restituzione", "piano quotato DWG, elenco coordinate, report di qualità e relazione tecnica"]
+    ],
+    docs: ["Indirizzo o estratto di mappa del lotto", "Scopo del rilievo (progetto, piano attuativo, verifica)", "Eventuali rilievi o progetti precedenti"],
+    outcome: [
+      "Un piano quotato affidabile su cui progettare",
+      "Coordinate inquadrate nel sistema di riferimento richiesto",
+      "Un report che documenta la precisione di ogni punto"
+    ],
+    faqs: [
+      { q: "Che precisione ha un rilievo GNSS RTK?", a: "Dipende da copertura del cielo, collegamento alla rete e ostacoli vicini. Per questo non promettiamo un numero valido per tutti: ogni punto consegnato riporta la precisione effettivamente misurata." },
+      { q: "Il rilievo serve anche per il catasto?", a: "Il rilievo è la base, ma frazionamenti e tipi mappali richiedono una procedura specifica verso l'Agenzia delle Entrate. Se serve la gestiamo noi: vedi frazionamenti e accatastamenti." },
+      { q: "Fate anche tracciamenti in cantiere?", a: "Sì: riportiamo sul terreno i punti di progetto, come fili fissi e quote, prima e durante gli scavi." }
+    ],
+    related: ["catasto-frazionamenti-accatastamenti", "costruire-casa", "rilievi-laser-scanner"]
+  },
+  {
+    slug: "catasto-frazionamenti-accatastamenti",
+    need: "catasto",
+    label: "Frazionamenti e accatastamenti",
+    promise: "Catasto aggiornato, senza intoppi con l'Agenzia",
+    title: "Frazionamenti, tipi mappali e accatastamenti",
+    metaTitle: "Frazionamento, tipo mappale e accatastamento DOCFA – Studio Lombardo",
+    metaDescription:
+      "Pratiche catastali con PREGEO e DOCFA: frazionamenti di terreni, tipi mappali, nuovi accatastamenti e variazioni delle planimetrie. Province di Como, Varese e Milano.",
+    lead:
+      "Dividiamo terreni, inseriamo in mappa i nuovi fabbricati e aggiorniamo planimetrie e rendite. Prima controlliamo che la situazione edilizia permetta di farlo.",
+    image: "/img/bifamiliare.webp",
+    imageAlt: "Render di progetto di una villa bifamiliare a Locate Varesino",
+    area: "Province di Como, Varese e Milano",
+    problem: [
+      "Il Catasto ha due archivi: Terreni e Fabbricati. Per dividere un terreno o inserire in mappa un nuovo edificio si presenta un atto di aggiornamento con la procedura PREGEO; per accatastare o modificare un'unità immobiliare si usa la procedura DOCFA.",
+      "Aggiornare il catasto non rende legittima un'opera. Per questo verifichiamo prima i titoli edilizi: una planimetria nuova su opere non autorizzate crea problemi alla prossima vendita."
+    ],
+    steps: [
+      ["Verifica preliminare", "visure, mappe, planimetrie e titoli edilizi dell'immobile"],
+      ["Rilievo", "rilievo topografico GNSS per terreni e fabbricati, rilievo metrico per gli interni"],
+      ["Pratica catastale", "atto PREGEO per il Catasto Terreni, dichiarazione DOCFA per il Catasto Fabbricati"],
+      ["Esito", "approvazione dell'Agenzia delle Entrate e consegna di visure e planimetrie aggiornate"]
+    ],
+    docs: ["Visura e planimetria catastale attuali", "Atto di provenienza", "Titoli edilizi, se disponibili", "Scopo della pratica (vendita, divisione, fine lavori)"],
+    outcome: [
+      "Mappa e planimetrie coerenti con lo stato reale e autorizzato",
+      "Pratica seguita fino all'approvazione",
+      "Visure aggiornate pronte per notaio o banca"
+    ],
+    faqs: [
+      { q: "Che differenza c'è tra frazionamento e tipo mappale?", a: "Il frazionamento divide una particella di terreno in più parti. Il tipo mappale inserisce in mappa un fabbricato nuovo o ampliato ed è il passaggio che precede l'accatastamento con DOCFA." },
+      { q: "Quando serve una variazione DOCFA?", a: "Quando cambiano la distribuzione interna, la consistenza o la destinazione d'uso di un'unità immobiliare, oppure quando la planimetria depositata non corrisponde allo stato reale e autorizzato." },
+      { q: "Basta aggiornare il catasto per sistemare una difformità?", a: "No. Il catasto ha fini fiscali e descrittivi; la legittimità dipende dai titoli edilizi. Se c'è una difformità si valuta prima la sanatoria." }
+    ],
+    related: ["rilievo-topografico-gnss", "sanatoria-edilizia", "successione-immobili"]
+  },
+  {
+    slug: "perizie-stime-immobiliari",
+    need: "perizia",
+    label: "Perizie e stime",
+    promise: "Un parere tecnico chiaro, da usare quando conta",
+    title: "Perizie tecniche e stime del valore degli immobili",
+    metaTitle: "Perizia di stima immobiliare e perizie tecniche – Como e Varese",
+    metaDescription:
+      "Stime del valore di mercato, perizie su difetti, infiltrazioni e danni, consulenze tecniche di parte. Relazione motivata con metodo, fonti e limiti dichiarati.",
+    lead:
+      "Ti diamo una relazione motivata: cosa abbiamo verificato, con quale metodo, che cosa ne risulta e quali sono i limiti. Prima di iniziare chiariamo a cosa servirà il documento.",
+    image: "/img/interni-tradate.webp",
+    imageAlt: "Render di progetto degli interni di una villa a Tradate",
+    area: "Province di Como, Varese e Milano",
+    problem: [
+      "Una stima per vendere, dividere un'eredità o trattare con la banca e una perizia su un'infiltrazione richiedono metodi diversi. La prima confronta l'immobile con compravendite simili della zona; la seconda ricostruisce cause e responsabilità dai rilievi in sopralluogo.",
+      "Il valore della perizia dipende dall'uso che ne farai: un parere informale, una relazione da allegare a un accordo, una consulenza di parte in un procedimento o una perizia asseverata hanno forma e responsabilità diverse."
+    ],
+    steps: [
+      ["Oggetto e finalità", "a cosa serve il documento, per chi, entro quando"],
+      ["Documenti e sopralluogo", "titoli, catasto, misure, fotografie, eventuali prove"],
+      ["Analisi", "comparabili di mercato per le stime, cause e soluzioni per i difetti"],
+      ["Relazione", "esito motivato, metodo, fonti, allegati e limiti dichiarati"]
+    ],
+    docs: ["Indirizzo e dati catastali", "Scopo della perizia e scadenze", "Documenti già disponibili: atti, contratti, foto, corrispondenza"],
+    outcome: [
+      "Un documento leggibile da chi deve decidere",
+      "Metodo e fonti dichiarati, verificabili",
+      "Indicazioni sui passi successivi"
+    ],
+    faqs: [
+      { q: "Che differenza c'è tra stima e perizia asseverata?", a: "La stima è una relazione tecnica firmata. La perizia asseverata è confermata con giuramento davanti a un ufficio giudiziario o a un notaio: serve quando lo richiede chi la riceve." },
+      { q: "Fate consulenze tecniche di parte?", a: "Sì, nell'ambito delle competenze del geometra, affiancando il tuo avvocato con rilievi, analisi e osservazioni tecniche." },
+      { q: "Quanto vale il mio immobile?", a: "Lo diciamo dopo aver visto immobile, documenti e compravendite comparabili. Una cifra data senza questi elementi non sarebbe una stima." }
+    ],
+    related: ["verifica-conformita-immobile", "successione-immobili", "due-diligence-immobiliare"]
+  },
+  {
+    slug: "progetto-distribuzione-appartamento",
+    need: "ristrutturare",
+    label: "Studio distributivo",
+    promise: "Scopri come trasformare i tuoi spazi prima di ristrutturare",
+    title: "Studio distributivo dell'appartamento",
+    metaTitle: "Studio distributivo appartamento: nuova disposizione degli spazi",
+    metaDescription:
+      "Hai appena acquistato casa o vuoi ripensare gli spazi? Studio preliminare con una o più alternative di distribuzione, vincoli da verificare e passi successivi.",
+    lead:
+      "Ti proponiamo una o più alternative di distribuzione degli spazi, con i criteri che le guidano e i vincoli da verificare. È il punto di partenza per decidere, prima di impegnarti nella ristrutturazione.",
+    image: "/img/gallarate-linee.webp",
+    imageAlt: "Disegno al tratto del progetto di un appartamento a Gallarate",
+    area: "Province di Como, Varese e Milano; a distanza con planimetria e misure affidabili",
+    problem: [
+      "Spostare una cucina, ricavare una camera o un secondo bagno sembra semplice in pianta. Poi entrano in gioco scarichi, pareti portanti, aperture, rapporti di aerazione e illuminazione e regole del regolamento edilizio del Comune.",
+      "Lo studio distributivo mette a confronto le alternative con questi vincoli in mente. Non è ancora un progetto esecutivo né una pratica: serve a scegliere la direzione giusta."
+    ],
+    steps: [
+      ["Esigenze e stato attuale", "chi abita la casa, cosa manca, planimetria e misure"],
+      ["Verifica dei vincoli", "strutture, impianti, aperture, requisiti del regolamento locale"],
+      ["Alternative", "una o più proposte di distribuzione, con pro e contro"],
+      ["Passi successivi", "titolo edilizio necessario, rilievo, stima dei costi"]
+    ],
+    docs: ["Planimetria, anche catastale", "Superficie e piano", "Le tue esigenze: stanze, bagni, cucina, luce"],
+    outcome: [
+      "Alternative concrete da confrontare",
+      "I vincoli noti e quelli da verificare",
+      "Una base per stimare costi e pratiche"
+    ],
+    faqs: [
+      { q: "Lo studio distributivo è un progetto?", a: "È una fase preliminare. Per realizzare i lavori servono rilievo, progetto e titolo edilizio; lo studio ti aiuta a capire quale soluzione sviluppare." },
+      { q: "Si può fare senza sopralluogo?", a: "Sì, partendo da una planimetria affidabile e dalle misure principali. Prima di passare al progetto verifichiamo lo stato reale con un rilievo." }
+    ],
+    related: ["stima-costi-ristrutturazione", "ristrutturare-casa", "rilievi-laser-scanner"]
+  },
+  {
+    slug: "stima-costi-ristrutturazione",
+    need: "ristrutturare",
+    label: "Stima dei costi",
+    promise: "Conosci il budget della ristrutturazione prima di chiedere preventivi",
+    title: "Stima dei costi di ristrutturazione",
+    metaTitle: "Stima costi ristrutturazione casa: quadro per categorie di lavori",
+    metaDescription:
+      "Quadro preliminare dei costi di ristrutturazione per categorie di lavori, con ipotesi dichiarate e intervallo realistico. Basato su computi di cantieri reali della zona.",
+    lead:
+      "Prima di chiedere preventivi alle imprese, ti diamo un quadro dei costi per categorie di lavori, con le ipotesi su cui si basa e un intervallo realistico.",
+    image: "/img/azzate-linee.webp",
+    imageAlt: "Disegno al tratto del progetto di un sottotetto ad Azzate",
+    area: "Province di Como, Varese e Milano",
+    problem: [
+      "Le cifre al metro quadro che si trovano online sono medie larghe: non dicono cosa comprendono né per quale zona valgono. Il rischio è scoprire a cantiere aperto che il budget non basta.",
+      "Lo Studio usa modelli di costo costruiti su computi metrici di cantieri reali della zona. La stima separa le opere da spese tecniche, oneri, IVA e imprevisti, così sai cosa stai confrontando."
+    ],
+    steps: [
+      ["Ambito dei lavori", "superficie, stato attuale, impianti, finiture desiderate"],
+      ["Quadro per categorie", "demolizioni, murature, impianti, finiture, serramenti e altre voci"],
+      ["Voci a parte", "spese tecniche, oneri e diritti, IVA, imprevisti"],
+      ["Passo successivo", "computo metrico estimativo per confrontare i preventivi delle imprese"]
+    ],
+    docs: ["Planimetria e superficie", "Foto dello stato attuale", "Elenco dei lavori che hai in mente"],
+    outcome: [
+      "Un intervallo di costo con ipotesi dichiarate",
+      "Il peso di ogni categoria di lavori",
+      "Una base per decidere priorità e finiture"
+    ],
+    faqs: [
+      { q: "Che differenza c'è con un computo metrico?", a: "La stima preliminare lavora per categorie e intervalli. Il computo metrico estimativo misura ogni lavorazione e applica prezzi unitari: serve per gare tra imprese e controllo del cantiere." },
+      { q: "La stima comprende i bonus fiscali?", a: "Indichiamo a parte IVA e possibili detrazioni, che dipendono dal tipo di intervento e dalla normativa in vigore al momento dei lavori." }
+    ],
+    related: ["progetto-distribuzione-appartamento", "ristrutturare-casa", "due-diligence-immobiliare"]
   }
 ];
 

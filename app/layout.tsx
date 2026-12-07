@@ -36,7 +36,7 @@ const org = {
   founder: { "@type": "Person", name: "Marco Lombardo", jobTitle: "Geometra", hasCredential: SITE.albo },
   address: { "@type": "PostalAddress", streetAddress: SITE.street, postalCode: SITE.postalCode, addressLocality: SITE.city, addressRegion: SITE.province, addressCountry: "IT" },
   areaServed: ["Provincia di Como", "Provincia di Varese", "Città metropolitana di Milano", "Italia"],
-  knowsAbout: ["conformità urbanistica e catastale", "sanatoria edilizia", "direzione lavori", "coordinamento della sicurezza CSP CSE", "rilievo laser scanner SLAM", "topografia GNSS RTK", "dichiarazione di successione", "due diligence immobiliare"],
+  knowsAbout: ["conformità urbanistica e catastale", "sanatoria edilizia", "direzione lavori", "coordinamento della sicurezza CSP CSE", "rilievo laser scanner SLAM", "topografia GNSS RTK", "dichiarazione di successione", "due diligence immobiliare", "frazionamenti e tipi mappali PREGEO", "accatastamenti DOCFA", "stime immobiliari", "perizie tecniche", "studio distributivo", "stima dei costi di ristrutturazione"],
   vatID: "IT" + SITE.piva
 };
 
