@@ -35,3 +35,6 @@ create index if not exists lead_eventi_lead_idx on public.lead_eventi (lead_id, 
 alter table public.lead_eventi enable row level security;
 revoke all on public.lead_eventi from anon, authenticated;
 grant select, insert on public.lead_eventi to service_role;
+
+-- 07/12/2026 16:10: richiesta "vista" nel gestionale (l'avviso scompare quando qualcuno apre il dettaglio).
+alter table public.leads add column if not exists visto_at timestamptz, add column if not exists visto_da text;
