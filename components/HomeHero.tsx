@@ -55,10 +55,15 @@ export default function HomeHero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/hero-compasso.webp" alt="" fetchPriority="high" />
       </div>
+      <div className="hx-orbs" aria-hidden="true">
+        <span className="orb o1" data-speed="0.18" />
+        <span className="orb o2" data-speed="-0.12" />
+        <span className="orb o3" data-speed="0.3" />
+      </div>
       <div className="wrap hx-main">
         <div className="hx-text">
           <p className="eyebrow line">Servizi tecnici per l&apos;edilizia</p>
-          <h1>Dalle tue idee <strong>al progetto reale.</strong></h1>
+          <h1><span className="ln"><span>Dalle tue idee</span></span> <strong className="ln"><span>al progetto reale.</span></strong></h1>
           <p className="lead">Progettazione, rilievi, pratiche edilizie, stime e consulenze. Un unico partner tecnico per dare valore al tuo immobile, con competenza, tecnologia e risultati concreti.</p>
           <div className="cta">
             <a className="btn green" href="#percorsi">Di cosa hai bisogno?</a>
@@ -98,9 +103,9 @@ export default function HomeHero() {
         </div>
 
         <div className="hx-stats">
-          <div><Ico k="anni" /><b>2014</b><span>Studio attivo<br />a Locate Varesino</span></div>
-          <div><Ico k="strati" /><b>280+</b><span>pratiche seguite<br />e archiviate</span></div>
-          <div><Ico k="gente" /><b>3</b><span>persone nello Studio,<br />un solo referente</span></div>
+          <div><Ico k="anni" /><b data-to="18">18</b><span>anni di attività<br />professionale, dal 2008</span></div>
+          <div><Ico k="strati" /><b data-to="2014">2014</b><span>Studio fondato<br />a Locate Varesino</span></div>
+          <div><Ico k="gente" /><b>1</b><span>referente unico, con collaboratori<br />per ogni materia</span></div>
           <div><Ico k="edifici" /><b>Italia</b><span>Como e Varese in presenza,<br />il resto a distanza</span></div>
           <div className="hx-techbox">
             <p className="hx-tech-l">Tecnologia al servizio del progetto</p>

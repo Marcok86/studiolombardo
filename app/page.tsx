@@ -65,12 +65,6 @@ export default function Home() {
 
       <section className="band" id="studio" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="nums">
-            <div><b data-n="yrs">18</b><span>anni di attività professionale</span></div>
-            <div><b data-n="100" data-s="+">100+</b><span>progetti e pratiche seguiti</span></div>
-            <div><b data-n="3">3</b><span>tecnici in studio</span></div>
-            <div><b data-n="1">1</b><span>referente per tutto il percorso</span></div>
-          </div>
           <div className="sd">
             <figure id="portrait">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,7 +77,7 @@ export default function Home() {
               <div className="team">
                 <div><b>Marco Lombardo</b>Progettazione, direzione lavori, CSP/CSE, due diligence e rilievi</div>
                 <div><b>Jessica Lombardo</b>Pratiche edilizie, catasto DOCFA e PREGEO, successioni, computi</div>
-                <div><b>Valentina</b>Collaboratrice tecnica dello Studio</div>
+                <div><b>Collaboratori interni ed esterni</b>Ciascuno per la propria specifica materia: strutture, impianti, energia, geologia e sicurezza</div>
               </div>
             </div>
           </div>
