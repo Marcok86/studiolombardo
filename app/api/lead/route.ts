@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { NEEDS } from "@/lib/site";
 
-// Riceve le richieste del modulo e le salva nella tabella public.leads del Supabase del gestionale STUDIO.
+// Riceve le richieste del modulo e le salva nella tabella public.leads del progetto Supabase "stl-sito" (separato dal gestionale).
 // La chiave service_role resta sul server (variabile d'ambiente su Vercel) e non arriva mai al browser.
 
 const hits = new Map<string, number[]>(); // limite semplice per IP (best effort su serverless)

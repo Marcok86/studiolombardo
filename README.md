@@ -1,6 +1,6 @@
 # Studio Tecnico Lombardo · sito 2026
 
-Sito pubblico di [studiotecnicolombardo.com](https://www.studiotecnicolombardo.com): Next.js (App Router) su Vercel, modulo contatti collegato al gestionale STUDIO (Supabase).
+Sito pubblico di [studiotecnicolombardo.com](https://www.studiotecnicolombardo.com): Next.js (App Router) su Vercel, modulo contatti salvato su un progetto Supabase dedicato (`stl-sito`), separato dal gestionale STUDIO.
 
 ## Struttura
 
@@ -9,13 +9,14 @@ Sito pubblico di [studiotecnicolombardo.com](https://www.studiotecnicolombardo.c
 | `app/page.tsx` | Home: hero WebGL (nuvola di punti → render), percorsi, metodo a strati, lavori, rilievi 3D, studio, FAQ, contatti |
 | `app/[slug]` | Pagine servizio, testi in `lib/pages.ts` (`SERVICES`) |
 | `app/guide/[slug]` | Guide firmate; `reviewed: false` = bozza non indicizzata |
-| `app/api/lead` | Salva le richieste in `public.leads` (Supabase del gestionale) |
+| `app/api/lead` | Salva le richieste in `public.leads` (Supabase `stl-sito`) |
+| `app/api/keepalive` | Lettura giornaliera (cron Vercel) che evita la pausa del Supabase gratuito |
 | `lib/site.ts` | Dati ufficiali dello Studio (unica fonte) |
-| `supabase/migrations` | Tabella `leads` da applicare al progetto del gestionale |
+| `supabase/migrations` | Tabella `leads` del progetto `stl-sito` |
 
 ## Variabili d'ambiente (Vercel)
 
-Vedi `.env.example`: `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (solo server).
+Vedi `.env.example`: `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (solo server), `CRON_SECRET` (protegge il cron).
 
 ## Aggiornare i contenuti
 

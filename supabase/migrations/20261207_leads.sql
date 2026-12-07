@@ -1,5 +1,5 @@
--- Richieste di contatto dal sito pubblico → gestionale STUDIO
--- Da applicare al progetto Supabase "stl-gestionale" solo dopo conferma di Marco.
+-- Richieste di contatto dal sito pubblico.
+-- Applicata il 07/12/2026 al progetto Supabase "stl-sito" (separato dal gestionale STUDIO).
 create table if not exists public.leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -19,7 +19,7 @@ create table if not exists public.leads (
   utm_medium text,
   utm_campaign text,
   user_agent text,
-  cliente_id uuid,                    -- collegamento al cliente del gestionale quando la richiesta diventa incarico
+  gestionale_ref text,                -- riferimento a cliente/pratica nel gestionale STUDIO quando diventa incarico
   note text
 );
 create index if not exists leads_created_at_idx on public.leads (created_at desc);

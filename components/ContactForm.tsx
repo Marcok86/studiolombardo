@@ -46,7 +46,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
       setStatus({ kind: "done", msg: `${val("nome")}, abbiamo ricevuto la richiesta per "${NEEDS.find((n) => n.id === need)?.label}" a ${val("comune")}. Ti ricontatteremo entro 24-48 ore lavorative${checked("videocall") ? " per fissare la videochiamata" : ""}.` });
     } catch (e) {
       setStatus({ kind: "error" });
-      setErr(`Non siamo riusciti a inviare la richiesta (${(e as Error).message}). Riprova, oppure chiamaci allo 0331 363564.`);
+      setErr(`Non siamo riusciti a inviare la richiesta (${(e as Error).message}). Riprova, oppure chiamaci allo 0331 363564 o scrivi a info.studiotecnicolombardo@gmail.com.`);
     }
   };
 
