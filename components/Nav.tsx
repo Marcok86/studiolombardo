@@ -31,7 +31,7 @@ export default function Nav() {
           <Link href="/#lavori">Lavori</Link>
           <Link href="/#rilievi">Rilievi 3D</Link>
           <Link href="/#studio">Lo Studio</Link>
-          <Link className="btn gold" href={path === "/" ? "#contatti" : "/#contatti"}><span className="lg">Parliamo del tuo immobile</span><span className="sm">Contattaci</span></Link>
+          <Link className="btn green" href={path === "/" ? "#contatti" : "/#contatti"}><span className="lg">Richiedi una consulenza</span><span className="sm">Contattaci</span></Link>
         </nav>
       </div>
     </header>
