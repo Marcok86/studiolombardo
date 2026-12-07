@@ -51,7 +51,7 @@ export default function Nav() {
         <nav className="links" aria-label="Principale">
           <Link href="/#percorsi">Di cosa hai bisogno</Link>
           <div className="mega-w" onMouseEnter={enter} onMouseLeave={leave}>
-            <button ref={megaBtn} className="mega-b" aria-expanded={mega} aria-controls="mega" onClick={() => setMega((m) => !m)}>
+            <button ref={megaBtn} className="mega-b" aria-expanded={mega} aria-controls="mega" onClick={(e) => (e.detail === 0 ? setMega((m) => !m) : setMega(true))}>
               Servizi <Ico k="chev" />
             </button>
             <div className="mega" id="mega" hidden={!mega}>
