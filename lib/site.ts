@@ -16,7 +16,7 @@ export const SITE = {
   province: "CO",
   area: "Lombardia in presenza, tutta Italia per i servizi a distanza",
   description:
-    "Studio tecnico di geometri a Locate Varesino (CO): verifiche di conformità, sanatorie, progettazione, direzione lavori, sicurezza, catasto, successioni e rilievi laser SLAM. Incarichi in Lombardia e servizi a distanza in tutta Italia."
+    "Geometri a Locate Varesino (CO) dal 2014: progettazione, pratiche e sanatorie, direzione lavori e sicurezza, catasto, rilievi laser SLAM. Como, Varese e tutta Italia."
 };
 
 export const NEEDS = [

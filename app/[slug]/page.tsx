@@ -55,12 +55,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <Split as="h1" text={s.title} />
             <p className="lead">{s.lead}</p>
             <div className="area">{s.area}</div>
-            <div className="cta" style={{ marginBottom: 56 }}>
+            <div className="cta">
               <a className="btn gold" href="#contatti" data-need={s.need}>{s.promise}</a>
               <a className="btn ghost" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
             </div>
           </div>
-          <figure>
+          <figure data-tilt>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.image} alt={s.imageAlt} />
             <figcaption>Render di progetto</figcaption>

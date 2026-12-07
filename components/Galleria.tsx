@@ -25,7 +25,7 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
           <article className="case rv" id={p.id} key={p.id}>
             <button className="case-main" data-tilt onClick={() => setOpen({ p: pi, i: cur[pi] })} aria-label={`Apri la galleria: ${p.titolo}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/img/lavori/${p.img[cur[pi]]}.webp`} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} loading={pi < 2 ? "eager" : "lazy"} />
+              <img src={`/img/lavori/${p.img[cur[pi]]}-m.webp`} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} width={1100} height={620} loading={pi < 1 ? "eager" : "lazy"} fetchPriority={pi < 1 ? "high" : "auto"} />
               <span className="case-n">{String(pi + 1).padStart(2, "0")}</span>
               <span className="case-zoom">Apri la galleria · {p.img.length} immagini</span>
             </button>
@@ -35,9 +35,9 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
               <p className="case-need"><b>L&apos;esigenza.</b> {p.esigenza}</p>
               <p className="case-rl"><b>Il ruolo dello Studio</b></p>
               <ul className="case-roles">{p.ruolo.map((r) => <li key={r}>{r}</li>)}</ul>
-              <div className="case-th" role="list">
+              <div className="case-th">
                 {p.img.map((src, i) => (
-                  <button key={src} role="listitem" className={i === cur[pi] ? "on" : ""} aria-label={`Immagine ${i + 1} di ${p.img.length}`}
+                  <button key={src} className={i === cur[pi] ? "on" : ""} aria-label={`Immagine ${i + 1} di ${p.img.length}`}
                     onMouseEnter={() => setCur((c) => c.map((v, j) => (j === pi ? i : v)))}
                     onFocus={() => setCur((c) => c.map((v, j) => (j === pi ? i : v)))}
                     onClick={() => setOpen({ p: pi, i })}>

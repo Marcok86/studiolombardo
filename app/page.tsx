@@ -71,7 +71,7 @@ export default function Home() {
           <div className="sd">
             <figure id="portrait">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/marco.webp" alt="Geom. Marco Lombardo" loading="lazy" />
+              <img src="/img/marco.webp" alt="Geom. Marco Lombardo" width={800} height={1000} loading="lazy" />
               <figcaption><b>Geom. Marco Lombardo</b>Titolare · Albo Geometri di Como n. 2793</figcaption>
             </figure>
             <div>
@@ -82,6 +82,7 @@ export default function Home() {
                 <div><b>Geom. Jessica Lombardo</b>In attività dal 2017: pratiche edilizie e urbanistiche, catasto DOCFA e PREGEO, successioni e volture, computi e quadri economici</div>
                 <div><b>Collaboratori interni ed esterni</b>Ciascuno per la propria specifica materia: strutture, impianti, energia</div>
               </div>
+              <div className="cta" style={{ marginTop: 28 }}><Link className="btn ghost" href="/studio">Storia, persone e metodo dello Studio</Link></div>
             </div>
           </div>
         </div>

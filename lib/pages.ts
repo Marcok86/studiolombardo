@@ -322,7 +322,7 @@ export const SERVICES: ServicePage[] = [
     label: "Frazionamenti e accatastamenti",
     promise: "Catasto aggiornato, senza intoppi con l'Agenzia",
     title: "Frazionamenti, tipi mappali e accatastamenti",
-    metaTitle: "Frazionamento, tipo mappale e accatastamento DOCFA – Studio Lombardo",
+    metaTitle: "Frazionamento, tipo mappale e accatastamento DOCFA",
     metaDescription:
       "Pratiche catastali con PREGEO e DOCFA: frazionamenti di terreni, tipi mappali, nuovi accatastamenti e variazioni delle planimetrie. Province di Como, Varese e Milano.",
     lead:
@@ -461,6 +461,84 @@ export const SERVICES: ServicePage[] = [
       { q: "La stima comprende i bonus fiscali?", a: "Indichiamo a parte IVA e possibili detrazioni, che dipendono dal tipo di intervento e dalla normativa in vigore al momento dei lavori." }
     ],
     related: ["progetto-distribuzione-appartamento", "ristrutturare-casa", "due-diligence-immobiliare"]
+  },
+  {
+    slug: "direzione-lavori-sicurezza-cantieri",
+    need: "impresa",
+    label: "Direzione lavori e sicurezza",
+    promise: "Un cantiere controllato, in regola e documentato",
+    title: "Direzione lavori e coordinamento della sicurezza CSP/CSE",
+    metaTitle: "Direzione lavori e coordinatore sicurezza CSP/CSE a Como e Varese",
+    metaDescription:
+      "Direzione lavori e coordinamento della sicurezza in progettazione ed esecuzione (D.Lgs. 81/2008) per privati, imprese e società immobiliari. Incarichi congiunti o separati.",
+    lead:
+      "Seguiamo il cantiere con due incarichi distinti, affidabili insieme o separatamente: la direzione lavori, che controlla che le opere siano eseguite come da progetto, e il coordinamento della sicurezza, che organizza il lavoro di più imprese nello stesso cantiere.",
+    image: "/img/lavori/tcr-25.webp",
+    imageAlt: "Render di progetto di un complesso residenziale a Tradate",
+    area: "Province di Como, Varese e Milano",
+    problem: [
+      "Direzione lavori e sicurezza non sono la stessa prestazione. Il direttore dei lavori verifica che le opere corrispondano al progetto, ai titoli edilizi e al contratto; il coordinatore per la sicurezza organizza e controlla le condizioni di lavoro quando nel cantiere operano più imprese, anche non contemporaneamente.",
+      "Il D.Lgs. 81/2008 pone obblighi precisi in capo al committente: nominare i coordinatori quando ne ricorrono i presupposti e verificare l'idoneità delle imprese. Un incarico scritto chiaro, con ruoli e responsabilità definiti, è il primo strumento di tutela."
+    ],
+    steps: [
+      ["Inquadramento dell'intervento", "titolo edilizio, imprese previste, durata e fasi, per capire quali incarichi servono"],
+      ["Coordinamento in progettazione (CSP)", "piano di sicurezza e coordinamento e fascicolo dell'opera, nei casi previsti"],
+      ["Avvio del cantiere", "verifica dei piani operativi delle imprese, riunione di coordinamento, programma dei sopralluoghi"],
+      ["Esecuzione (DL e CSE)", "sopralluoghi documentati, verbali, gestione delle varianti, stati di avanzamento se affidati"],
+      ["Fine lavori", "documentazione finale di competenza, supporto ad accatastamento e agibilità"]
+    ],
+    docs: ["Progetto o descrizione dei lavori", "Titolo edilizio, se già rilasciato", "Imprese coinvolte o da selezionare", "Tempi previsti per l'avvio e la durata"],
+    outcome: [
+      "Un incarico scritto con prestazioni, responsabilità e calendario dei sopralluoghi",
+      "Verbali di sopralluogo e di coordinamento sempre disponibili per committente e imprese",
+      "Un unico riferimento tecnico in cantiere, anche se il progetto è di un altro professionista"
+    ],
+    faqs: [
+      { q: "Quando serve il coordinatore per la sicurezza?", a: "In generale quando nel cantiere è prevista la presenza, anche non contemporanea, di più imprese esecutrici. Verifichiamo il tuo caso prima dell'avvio dei lavori, perché la nomina va fatta per tempo." },
+      { q: "Potete seguire solo la sicurezza, o solo la direzione lavori?", a: "Sì. I due incarichi possono essere affidati insieme o separatamente, anche quando il progetto è di un altro professionista." },
+      { q: "Lavorate anche per le imprese?", a: "Sì: affianchiamo imprese e società immobiliari con incarichi, responsabilità e fasi definiti per iscritto, comprese contabilità lavori e stati di avanzamento." },
+      { q: "Ogni quanto venite in cantiere?", a: "La frequenza dei sopralluoghi si concorda nell'incarico in base alle fasi più delicate del lavoro. Ogni sopralluogo è documentato con un verbale." }
+    ],
+    related: ["computo-metrico-contabilita-lavori", "costruire-casa", "ristrutturare-casa"]
+  },
+  {
+    slug: "computo-metrico-contabilita-lavori",
+    need: "impresa",
+    label: "Computi e gestione economica",
+    promise: "Sai quanto costa, quanto hai speso e quanto manca",
+    title: "Computo metrico, quadro economico e contabilità lavori",
+    metaTitle: "Computo metrico estimativo, contabilità lavori e business plan immobiliare",
+    metaDescription:
+      "Computi metrici estimativi, confronto dei preventivi, quadro economico, business plan immobiliari e controllo dei costi in cantiere. Anche a distanza, in tutta Italia.",
+    lead:
+      "Prima di affidare i lavori ti aiutiamo a capire quanto spendere e a confrontare le offerte. A cantiere aperto verifichiamo quanto è stato speso, quanto resta da pagare e quanto costerà finire.",
+    image: "/img/lavori/tvs-12.webp",
+    imageAlt: "Render di progetto di una villa singola a Tradate, vista dall'alto",
+    area: "Tutta Italia, partendo dagli elaborati di progetto",
+    problem: [
+      "Due preventivi con lo stesso totale possono comprendere lavori diversi: uno include demolizioni, smaltimenti e assistenze murarie, l'altro no. Senza un computo che misuri le quantità e descriva ogni voce, il confronto tra imprese è solo apparente.",
+      "Durante il cantiere varianti e lavorazioni impreviste spostano il totale. Tenere distinti gli importi già spesi, gli impegni presi e i lavori ancora da affidare è l'unico modo per sapere in tempo se il budget regge."
+    ],
+    steps: [
+      ["Analisi preliminare", "immobile, documenti disponibili e decisione da prendere"],
+      ["Computo metrico estimativo", "quantità misurate sulle tavole e prezzi da prezzario o da analisi specifica"],
+      ["Quadro economico", "opere, spese tecniche, oneri, IVA e riserva per imprevisti, con importi certi distinti dalle stime"],
+      ["Confronto delle offerte", "quantità, prezzi e voci escluse nei preventivi delle imprese, voce per voce"],
+      ["Controllo in cantiere", "SAL confrontati con il computo, effetto delle varianti, consuntivo finale"]
+    ],
+    docs: ["Planimetrie quotate o elaborati di progetto", "Capitolato o descrizione delle finiture", "Preventivi già ricevuti", "Contratti e ultimi SAL, se il cantiere è avviato"],
+    outcome: [
+      "Un computo leggibile da usare per chiedere offerte confrontabili",
+      "Un quadro economico che separa costi certi, stime e imprevisti",
+      "Per gli investitori, un business plan con scenari prudente, intermedio e favorevole"
+    ],
+    faqs: [
+      { q: "Mi serve un computo o un business plan?", a: "Il computo stima il costo delle lavorazioni e serve a chiedere offerte alle imprese. Il business plan valuta l'intera operazione, dal prezzo di acquisto ai ricavi attesi, tenendo conto di tempi e capitale necessario." },
+      { q: "Posso chiedere un computo per un immobile in un'altra regione?", a: "Sì. Nel primo messaggio indica il comune, i lavori previsti e gli elaborati disponibili: ti diciamo quali file condividere e se servono misure sul posto." },
+      { q: "Potete intervenire a cantiere già avviato?", a: "Sì, se possiamo ricostruire le opere eseguite e gli impegni già assunti. Partiamo da contratti, preventivi approvati e ultimi SAL per stimare quanto resta da spendere." },
+      { q: "Affiancate anche le imprese che preparano un'offerta?", a: "Sì: verifichiamo le quantità e analizziamo i prezzi in base a materiali, manodopera e mezzi. Acquisita la commessa, le stesse voci servono a seguirne i costi e valutare le varianti." }
+    ],
+    related: ["stima-costi-ristrutturazione", "direzione-lavori-sicurezza-cantieri", "due-diligence-immobiliare"]
   }
 ];
 

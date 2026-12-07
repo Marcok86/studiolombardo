@@ -4,7 +4,7 @@ import { Ico } from "./HomeHero";
 // "A chi ci rivolgiamo": dal brief strategico e dal piano testi in C:\CLAUDE.AI\SITO 2026.
 const D: [string, string, string, string, string][] = [
   ["casa", "Privati e proprietari", "Ristrutturare, costruire, regolarizzare, vendere o ereditare: un unico referente tecnico per tutto l'iter, anche se l'immobile è in un'altra regione.", "Parlaci del tuo immobile", "/#percorsi"],
-  ["casco", "Imprese e general contractor", "Coordinamento della sicurezza CSP/CSE, PSC, computi metrici e contabilità lavori, per concentrarti sul costruire.", "Supporto per la tua impresa", "/#contatti"],
+  ["casco", "Imprese e general contractor", "Coordinamento della sicurezza CSP/CSE, PSC, computi metrici e contabilità lavori, per concentrarti sul costruire.", "Supporto per la tua impresa", "/direzione-lavori-sicurezza-cantieri"],
   ["lente", "Investitori e società immobiliari", "Due diligence urbanistico-catastale, fattibilità e controllo dei costi prima dell'acquisto, ovunque si trovi l'immobile.", "Valuta un'operazione", "/due-diligence-immobiliare"],
   ["cubo", "Studi tecnici e progettisti", "Rilievi laser SLAM e GNSS RTK come base metrica per i tuoi progetti: nuvola di punti, piante, sezioni e prospetti in DWG.", "Parliamo del tuo rilievo", "/rilievi-laser-scanner"]
 ];

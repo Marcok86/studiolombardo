@@ -30,7 +30,7 @@ export default function Nav() {
           <Link href="/#servizi">Servizi</Link>
           <Link href="/lavori">Progetti</Link>
           <Link href="/#rilievi">Rilievi 3D</Link>
-          <Link href="/#studio">Lo Studio</Link>
+          <Link href="/studio">Lo Studio</Link>
           <Link className="btn green" href={path === "/" ? "#contatti" : "/#contatti"}><span className="lg">Richiedi una consulenza</span><span className="sm">Contattaci</span></Link>
         </nav>
       </div>

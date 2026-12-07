@@ -33,7 +33,7 @@ export const Ico = ({ k, className }: { k: string; className?: string }) => (
 
 const SERVIZI: [string, string, string][] = [
   ["pianta", "Progettazione e ristrutturazioni", "/ristrutturare-casa"],
-  ["casco", "Direzione lavori e sicurezza", "/costruire-casa"],
+  ["casco", "Direzione lavori e sicurezza", "/direzione-lavori-sicurezza-cantieri"],
   ["doc", "Pratiche edilizie e sanatorie", "/sanatoria-edilizia"],
   ["cubo", "Rilievi 3D e SLAM", "/rilievi-laser-scanner"],
   ["gnss", "Rilievi topografici GNSS", "/rilievo-topografico-gnss"],
@@ -67,7 +67,7 @@ export default function HomeHero() {
           <p className="lead">Progettazione, rilievi, pratiche edilizie, stime e consulenze. Un unico partner tecnico per dare valore al tuo immobile, con competenza, tecnologia e risultati concreti.</p>
           <div className="cta">
             <a className="btn green" href="#percorsi">Di cosa hai bisogno?</a>
-            <a className="btn glass" href="#studio"><Ico k="play" />Scopri lo Studio</a>
+            <Link className="btn glass" href="/studio"><Ico k="play" />Scopri lo Studio</Link>
           </div>
           <ul className="hx-meta">
             <li><Ico k="pin" />Como · Varese · tutta Italia</li>

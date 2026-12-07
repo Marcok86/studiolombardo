@@ -46,7 +46,7 @@ export default function Coverflow() {
         {PROGETTI.map((p) => (
           <Link className="cf-card" key={p.id} href={`/lavori#${p.id}`} draggable={false}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/img/lavori/${p.img[0]}.webp`} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} loading="lazy" draggable={false} />
+            <img src={`/img/lavori/${p.img[0]}-m.webp`} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} loading="lazy" draggable={false} />
             <span className="cf-cap"><small>{p.tipo} · {p.luogo}</small><b>{p.titolo}</b><i>Vedi il progetto →</i></span>
           </Link>
         ))}

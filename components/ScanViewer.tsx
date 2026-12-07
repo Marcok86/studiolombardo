@@ -100,7 +100,7 @@ export default function ScanViewer() {
       <div className="modes" role="group" aria-label="Visualizzazione">
         {MODES.map((m, i) => <button key={m} type="button" aria-pressed={mode === i} onClick={() => pick(i)}>{m}</button>)}
       </div>
-      <div className="lbl b"><span className="legend"><i />quota</span><span>Modello illustrativo · qui andrà una scansione RS7 reale</span></div>
+      <div className="lbl b"><span className="legend"><i />quota</span><span>Modello dimostrativo di nuvola di punti</span></div>
     </div>
   );
 }

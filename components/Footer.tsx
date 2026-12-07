@@ -12,7 +12,7 @@ export default function Footer() {
             <div className="fbrand">Studio Tecnico Lombardo</div>
             <p style={{ margin: "0 0 14px", maxWidth: "30ch" }}>Geometri a Locate Varesino (CO). Rilievi, progetto, pratiche e cantiere con un solo referente.</p>
             Tel. <a href={`tel:${SITE.phoneHref}`} style={{ display: "inline" }}>{SITE.phone}</a>
-            <a href={`mailto:${SITE.email}`} style={{ overflowWrap: "anywhere" }}>{SITE.email}</a>
+            <a href={`mailto:${SITE.email}`}>{SITE.email.split("@")[0]}<wbr />@{SITE.email.split("@")[1]}</a>
           </div>
           <div>
             <b>Servizi</b>
@@ -28,9 +28,9 @@ export default function Footer() {
           </div>
           <div>
             <b>Studio</b>
-            <Link href="/#studio">Chi siamo</Link>
+            <Link href="/studio">Lo Studio</Link>
             <Link href="/#metodo">Metodo</Link>
-            <Link href="/#lavori">Lavori</Link>
+            <Link href="/lavori">Progetti</Link>
             <Link href="/#faq">Domande frequenti</Link>
           </div>
           <div>
