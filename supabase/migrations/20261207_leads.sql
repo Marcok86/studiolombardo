@@ -1,6 +1,5 @@
 -- Richieste di contatto dal sito pubblico.
--- Da eseguire nel progetto Supabase "stl-sito" dell'account dello Studio (lo stesso del gestionale, progetto separato):
--- Supabase → progetto stl-sito → SQL Editor → incolla ed esegui.
+-- Eseguita il 07/12/2026 nel progetto Supabase "stl-sito" (ref ahfeylzeuiyuiddjvyyo), organizzazione "Studio Tecnico Lombardo".
 create table if not exists public.leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -29,4 +28,6 @@ create index if not exists leads_stato_idx on public.leads (stato);
 
 -- Il sito scrive solo dal server con la chiave service_role: nessun accesso per anon.
 alter table public.leads enable row level security;
+revoke all on public.leads from anon, authenticated;
+grant select, insert, update on public.leads to service_role;
 -- Le policy di lettura/modifica per lo staff vanno allineate al modello di autenticazione del gestionale.

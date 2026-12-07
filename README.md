@@ -14,6 +14,10 @@ Sito pubblico di [studiotecnicolombardo.com](https://www.studiotecnicolombardo.c
 | `lib/site.ts` | Dati ufficiali dello Studio (unica fonte) |
 | `supabase/migrations` | Tabella `leads` del progetto `stl-sito` |
 
+## Database
+
+Progetto Supabase `stl-sito` (ref `ahfeylzeuiyuiddjvyyo`, Francoforte) nell'organizzazione "Studio Tecnico Lombardo", separato dal gestionale `stl-gestionale`. Tabella `public.leads` con RLS attiva e nessun accesso pubblico: scrive solo il server del sito.
+
 ## Variabili d'ambiente (Vercel)
 
 Vedi `.env.example`: `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (chiave `sb_secret_…`, solo server), `CRON_SECRET` (protegge il cron).
