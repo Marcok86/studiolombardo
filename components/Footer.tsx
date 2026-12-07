@@ -1,58 +1,54 @@
-import { NAV, SITE, CONTACT } from "@/lib/content";
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { SERVICES, GUIDES } from "@/lib/pages";
 
 export default function Footer() {
-  const year = 2026;
+  const year = new Date().getFullYear();
   return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer__top">
-          <div className="footer__brand">
-            <a href="#top" className="brand">
-              <span>
-                Studio&nbsp;<b>Lombardo</b>
-              </span>
-              <small>Tecnico</small>
-            </a>
-            <p>{SITE.positioning}</p>
+    <footer>
+      <div className="wrap">
+        <div className="fg">
+          <div>
+            <b>Servizi</b>
+            {SERVICES.map((s) => (
+              <Link key={s.slug} href={`/${s.slug}`}>{s.label}</Link>
+            ))}
           </div>
-
-          <div className="footer__cols">
-            <div className="footer__col">
-              <h4>Naviga</h4>
-              {NAV.map((n) => (
-                <a key={n.href} href={n.href}>
-                  {n.label}
-                </a>
-              ))}
-            </div>
-            <div className="footer__col">
-              <h4>Contatti</h4>
-              {CONTACT.phones.map((p) => (
-                <a key={p.href} href={p.href}>
-                  {p.label}
-                </a>
-              ))}
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              {CONTACT.address.map((line) => (
-                <span key={line} style={{ color: "var(--ink-faint)" }}>
-                  {line}
-                </span>
-              ))}
-            </div>
-            <div className="footer__col">
-              <h4>Studio</h4>
-              {CONTACT.studio.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </div>
+          <div>
+            <b>Guide</b>
+            {GUIDES.map((g) => (
+              <Link key={g.slug} href={`/guide/${g.slug}`}>{g.title}</Link>
+            ))}
+          </div>
+          <div>
+            <b>Studio</b>
+            <Link href="/#studio">Chi siamo</Link>
+            <Link href="/#metodo">Metodo</Link>
+            <Link href="/#lavori">Lavori</Link>
+            <Link href="/#faq">Domande frequenti</Link>
+          </div>
+          <div>
+            <b>Contatti</b>
+            Tel. <a href={`tel:${SITE.phoneHref}`} style={{ display: "inline" }}>{SITE.phone}</a>
+            <br />
+            <a href={`mailto:${SITE.email}`} style={{ overflowWrap: "anywhere" }}>{SITE.email}</a>
+            {SITE.street}
+            <br />
+            {SITE.postalCode} {SITE.city} ({SITE.province})
           </div>
         </div>
-
-        <div className="footer__bottom">
+        <div className="big" id="big" aria-hidden="true">
+          {"Lombardo.".split("").map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </div>
+        <div className="legal">
           <span>
-            © {year} {SITE.legalName}. Tutti i diritti riservati.
+            {SITE.name} · {SITE.owner} · {SITE.albo} · P.IVA {SITE.piva}
           </span>
-          <span>P.IVA 03090650130</span>
+          <span>
+            <Link href="/privacy">Privacy e cookie</Link> · © {year}
+          </span>
         </div>
       </div>
     </footer>

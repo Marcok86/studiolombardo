@@ -1,18 +1,40 @@
 import type { NextConfig } from "next";
-import path from "node:path";
 
 const nextConfig: NextConfig = {
-  // Ancora la root del workspace a questa cartella: evita che Next scelga
-  // la directory padre come root per via di altri lockfile presenti.
-  turbopack: {
-    root: path.resolve(__dirname),
+  reactStrictMode: true,
+  poweredByHeader: false,
+  images: { formats: ["image/avif", "image/webp"] },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
+        ]
+      }
+    ];
   },
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  async redirects() {
+    // Vecchi indirizzi del sito su Aruba → nuove pagine (evita 404 e conserva il posizionamento)
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/pratiche-edilizie-sanatorie.html", destination: "/sanatoria-edilizia", permanent: true },
+      { source: "/progettazione-edilizia.html", destination: "/ristrutturare-casa", permanent: true },
+      { source: "/direzione-lavori-sicurezza.html", destination: "/ristrutturare-casa", permanent: true },
+      { source: "/gestione-economica-cantieri.html", destination: "/due-diligence-immobiliare", permanent: true },
+      { source: "/rilievi-laser-slam-gnss.html", destination: "/rilievi-laser-scanner", permanent: true },
+      { source: "/verifiche-immobiliari.html", destination: "/verifica-conformita-immobile", permanent: true },
+      { source: "/catasto-ape-successioni.html", destination: "/successione-immobili", permanent: true },
+      { source: "/due-diligence-immobiliare-investitori", destination: "/due-diligence-immobiliare", permanent: true },
+      { source: "/computi-metrici-catasto-successioni-online", destination: "/successione-immobili", permanent: true },
+      { source: "/privacy.html", destination: "/privacy", permanent: true },
+      { source: "/contatti.php", destination: "/#contatti", permanent: true },
+      { source: "/grazie.html", destination: "/", permanent: true }
+    ];
+  }
 };
 
 export default nextConfig;

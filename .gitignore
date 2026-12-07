@@ -1,13 +1,9 @@
-/node_modules
-/.next
-/out
-.DS_Store
-*.log
+node_modules
+.next
+out
+.env
+.env.local
 .env*.local
 .vercel
+*.tsbuildinfo
 next-env.d.ts
-
-# build / tooling artifacts
-tsconfig.tsbuildinfo
-# screenshot tooling locale (puppeteer + immagini di anteprima)
-/.shots

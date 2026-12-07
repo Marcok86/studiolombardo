@@ -1,58 +1,103 @@
-import Navbar from "@/components/Navbar";
-import ScrollProgress from "@/components/ScrollProgress";
-import Hero from "@/components/Hero";
-import Principles from "@/components/Principles";
-import Problem from "@/components/Problem";
-import CinematicBand from "@/components/CinematicBand";
-import MethodScene from "@/components/MethodScene";
-import Services from "@/components/Services";
-import Gallery from "@/components/Gallery";
-import Audience from "@/components/Audience";
-import Profile from "@/components/Profile";
-import FinalCta from "@/components/FinalCta";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import MobileCta from "@/components/MobileCta";
+import type { Metadata } from "next";
+import HomeHero from "@/components/HomeHero";
+import Manifesto from "@/components/Manifesto";
+import Percorsi from "@/components/Percorsi";
+import Metodo from "@/components/Metodo";
+import Lavori from "@/components/Lavori";
+import ScanViewer from "@/components/ScanViewer";
+import Split from "@/components/Split";
+import Faq, { faqJsonLd } from "@/components/Faq";
+import ContactBand from "@/components/ContactBand";
+import JsonLd from "@/components/JsonLd";
+import Link from "next/link";
+import { SERVICES } from "@/lib/pages";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const FAQ = [
+  { q: "Lavorate anche fuori dalla Lombardia?", a: "Sì. Successioni, pratiche catastali, due diligence documentali, computi e consulenze si gestiscono a distanza tramite i portali telematici nazionali. Quando serve la presenza, per rilievi o sopralluoghi, programmiamo un'uscita dedicata." },
+  { q: "Come ci scambiamo i documenti se sono lontano?", a: "Con canali digitali sicuri per atti, visure, planimetrie, foto e video, più videochiamate di avvio e di aggiornamento. Ti diciamo noi quali documenti servono, uno per uno." },
+  { q: "Quanto tempo serve per avere un preventivo?", a: "Con comune, tipo di immobile e obiettivo inviamo di norma una proposta entro 24-48 ore lavorative, con documenti necessari, fasi e costi. Per incarichi complessi può servire prima un sopralluogo." },
+  { q: "Posso fare una prima chiamata prima di affidare l'incarico?", a: "Sì, una videochiamata conoscitiva di 15 minuti per inquadrare l'esigenza e capire insieme la strada migliore." },
+  { q: "Fate solo la pratica o seguite anche i lavori?", a: "Entrambe. Possiamo occuparci di una singola prestazione o accompagnarti dal progetto al cantiere, fino a fine lavori, aggiornamento catastale e agibilità." }
+];
 
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Hero />
-        <Principles />
-        <Problem />
-        <CinematicBand
-          src="/assets/cinematic/cantiere.png"
-          align="left"
-          eyebrow="Il punto"
-          title={
-            <>
-              Prima si verifica.
-              <br />
-              Poi si decide. Poi si interviene.
-            </>
-          }
-          text="Ogni intervento parte da un controllo tecnico: documenti, stato di fatto, vincoli. È lì che si evitano ritardi, costi e responsabilità."
-        />
-        <MethodScene />
-        <CinematicBand
-          src="/assets/cinematic/rilievo.png"
-          align="left"
-          eyebrow="Strumenti"
-          title="Misure prima delle decisioni."
-          text="Rilievi GNSS/RTK e restituzioni precise: la base affidabile su cui poggia ogni progetto, pratica o cantiere."
-        />
-        <Services />
-        <Gallery />
-        <Audience />
-        <Profile />
-        <FinalCta />
-        <Contact />
-      </main>
-      <Footer />
-      <MobileCta />
+      <JsonLd data={faqJsonLd(FAQ)} />
+      <HomeHero />
+      <Manifesto />
+      <Percorsi />
+      <Metodo />
+      <Lavori />
+
+      <section className="band dark" id="rilievi">
+        <div className="wrap rl">
+          <div>
+            <Split text="Misuriamo l'esistente prima di cambiarlo." />
+            <p>Con lo scanner laser palmare CHCNAV RS7 acquisiamo interi edifici camminando e li inquadriamo con il GNSS RTK. Dalla nuvola di punti ricaviamo piante, sezioni e prospetti con il livello di dettaglio concordato per l&apos;incarico. Lavoriamo anche per altri studi tecnici, progettisti e imprese.</p>
+            <ul className="dl">
+              <li><b>Nuvola di punti</b>formati .LAS e .E57</li>
+              <li><b>Restituzione CAD</b>piante, sezioni, prospetti in DWG</li>
+              <li><b>Topografia GNSS RTK</b>piani quotati, confini, picchettamenti</li>
+              <li><b>Catasto</b>tipi mappale e frazionamento PREGEO</li>
+            </ul>
+            <div className="cta">
+              <a className="btn gold mag" href="#contatti" data-need="rilievo">Parliamo del tuo rilievo</a>
+              <Link className="btn ghost" href="/rilievi-laser-scanner">Come lavoriamo</Link>
+            </div>
+          </div>
+          <ScanViewer />
+        </div>
+      </section>
+
+      <section className="band" id="servizi">
+        <div className="wrap">
+          <div className="ph"><Split text="Cosa possiamo risolvere per te." /><p>Ogni servizio parte da un problema concreto e arriva a un risultato verificabile. Scegli il tuo e scopri come lavoriamo.</p></div>
+          <div className="rel" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>
+            {SERVICES.map((s) => (
+              <Link key={s.slug} href={`/${s.slug}`}>{s.promise}<span>{s.label} →</span></Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band" id="studio" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="nums">
+            <div><b data-n="yrs">18</b><span>anni di attività professionale</span></div>
+            <div><b data-n="100" data-s="+">100+</b><span>progetti e pratiche seguiti</span></div>
+            <div><b data-n="3">3</b><span>tecnici in studio</span></div>
+            <div><b data-n="1">1</b><span>referente per tutto il percorso</span></div>
+          </div>
+          <div className="sd">
+            <figure id="portrait">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/marco.webp" alt="Geom. Marco Lombardo" loading="lazy" />
+              <figcaption><b>Geom. Marco Lombardo</b>Titolare · Albo Geometri di Como n. 2793</figcaption>
+            </figure>
+            <div>
+              <p className="quote">&quot;Ogni immobile porta con sé vincoli, opportunità e decisioni. Il nostro lavoro è renderle chiare, una alla volta.&quot;</p>
+              <p>Marco Lombardo è abilitato dal 2008 e nel 2014 fonda lo Studio a Locate Varesino, in provincia di Como. Oggi lo Studio segue privati, imprese e investitori in tutta Italia: le pratiche e le analisi documentali si gestiscono a distanza, i sopralluoghi e i rilievi si programmano sul posto. Per strutture, impianti ed energia coordina una rete stabile di professionisti specializzati.</p>
+              <div className="team">
+                <div><b>Marco Lombardo</b>Progettazione, direzione lavori, CSP/CSE, due diligence e rilievi</div>
+                <div><b>Jessica Lombardo</b>Pratiche edilizie, catasto DOCFA e PREGEO, successioni, computi</div>
+                <div><b>Valentina</b>Collaboratrice tecnica dello Studio</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band" id="faq" style={{ paddingTop: 0 }}>
+        <div className="wrap faq">
+          <Split text="Le domande che ci fanno più spesso." />
+          <Faq items={FAQ} />
+        </div>
+      </section>
+
+      <ContactBand />
     </>
   );
 }
