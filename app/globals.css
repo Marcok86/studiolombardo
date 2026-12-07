@@ -241,7 +241,7 @@ footer{background:#0F0E0C;color:#B3AC9D;padding:72px 0 28px;font-size:15px;overf
 .author{display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:48px 0}
 .author img{width:72px;height:72px;border-radius:50%;object-fit:cover}
 .author p{margin:0;font-size:15px;color:var(--mute)}.author b{display:block;color:var(--ink);font:600 20px "Cormorant Garamond",serif}
-.legal-text{max-width:760px}.legal-text h2{font-size:30px;margin:36px 0 12px}.legal-text p,.legal-text li{color:var(--mute)}
+.legal-text{max-width:760px}.legal-text h2{font-size:30px;margin:36px 0 12px}.legal-text p,.legal-text li{color:var(--mute)}.legal-text ul{padding-left:1.2em;margin:0 0 1em}.legal-text li{margin:.4em 0}.legal-text a{color:inherit;text-decoration:underline;text-underline-offset:3px}.legal-text b{color:var(--ink,inherit)}
 @media(max-width:900px){.subhero .wrap,.svc{grid-template-columns:1fr}.rel{grid-template-columns:1fr}.subhero{padding-top:120px}}
 .panel .cta{display:flex;flex-wrap:wrap;gap:10px}
 .panel .btn.ghost{background:transparent;color:inherit;border-color:var(--line)}

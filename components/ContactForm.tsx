@@ -91,7 +91,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
         </div>
         <label className="fl" htmlFor="f-mail">Email<input id="f-mail" name="email" type="email" autoComplete="email" /></label>
         <label className="chk" htmlFor="f-call"><input id="f-call" name="videocall" type="checkbox" /> Preferisco una videochiamata conoscitiva di 15 minuti</label>
-        <label className="chk" htmlFor="f-priv"><input id="f-priv" name="privacy" type="checkbox" /> Ho letto l&apos;<a href="/privacy">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato</label>
+        <label className="chk" htmlFor="f-priv"><input id="f-priv" name="privacy" type="checkbox" /> Ho letto l&apos;<a href="/privacy">informativa privacy</a> e chiedo di essere ricontattato</label>
         {/* campo trappola per i bot: invisibile alle persone */}
         <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />
       </fieldset>
