@@ -80,7 +80,7 @@ export default function Home() {
               <div className="team">
                 <div><b>Geom. Marco Lombardo</b>Titolare. Progettazione, direzione lavori, CSP/CSE, due diligence e rilievi</div>
                 <div><b>Geom. Jessica Lombardo</b>In attività dal 2017: pratiche edilizie e urbanistiche, catasto DOCFA e PREGEO, successioni e volture, computi e quadri economici</div>
-                <div><b>Collaboratori interni ed esterni</b>Ciascuno per la propria specifica materia: strutture, impianti, energia, geologia e sicurezza</div>
+                <div><b>Collaboratori interni ed esterni</b>Ciascuno per la propria specifica materia: strutture, impianti, energia</div>
               </div>
             </div>
           </div>
