@@ -309,3 +309,9 @@ h2{font-weight:450;letter-spacing:-.035em}
 @media(max-width:900px){.glass3d{justify-self:center;max-width:520px;margin-top:-12px}.glass3d .note{right:4%;width:min(170px,40%);font-size:13.5px;padding:18px}}
 .hero2 h1{font-weight:340;letter-spacing:-.04em}.hero2 h1 em{font-weight:400}
 h2{font-weight:400}
+.cbox .side{background:linear-gradient(135deg,#F3FBF8 0%,#E2F3EC 40%,#DCE8FA 75%,#EEE6FB 100%)}
+.cbox .side::before{width:560px;height:560px;right:-180px;top:-160px;border:0;border-radius:0;filter:none;opacity:.9;
+  background:url(/img/hero-glass.webp) center/cover no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.cbox .side::after{display:none}
+.links,.links .btn{flex:none;white-space:nowrap}
+@media(max-width:540px){.links .btn{padding:0 6px 0 14px;gap:8px}.brand b{font-size:16px}}

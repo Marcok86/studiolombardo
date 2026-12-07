@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Oggetto 3D dell'apertura: quattro lenti di vetro sovrapposte (rilievo, progetto, pratiche, cantiere)
-// attraversate da un anello di punti di rilievo. three.js viene caricato solo qui e solo se il browser lo supporta;
+// attraversate da un anello di punti di rilievo. Il vetro è uno shader leggero (bordo iridescente, centro limpido). three.js viene caricato solo qui e solo se il browser lo supporta;
 // finché non c'è il primo fotogramma (o se WebGL non è disponibile) si vede l'immagine statica dello stesso oggetto.
 const BG = "#F6F7F5";
 
@@ -21,7 +21,6 @@ export default function GlassHero() {
 
     (async () => {
       const THREE = await import("three");
-      const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
       if (disposed) return;
 
       let renderer: import("three").WebGLRenderer;
@@ -38,26 +37,6 @@ export default function GlassHero() {
       el.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      // ambiente colorato (non la stanza grigia standard): i riflessi del vetro diventano verde, azzurro, lilla e pesca
-      const envScene = new THREE.Scene();
-      const ec = document.createElement("canvas"); ec.width = 512; ec.height = 256;
-      const eg = ec.getContext("2d")!;
-      const lin = eg.createLinearGradient(0, 0, 512, 0);
-      [["#9EF0D2", 0], ["#7FB6FF", 0.25], ["#C9A6FF", 0.5], ["#FFC6A8", 0.7], ["#9EF0D2", 1]].forEach(([c2, o]) => lin.addColorStop(o as number, c2 as string));
-      eg.fillStyle = lin; eg.fillRect(0, 0, 512, 256);
-      const vert = eg.createLinearGradient(0, 0, 0, 256);
-      vert.addColorStop(0, "rgba(255,255,255,.85)"); vert.addColorStop(0.45, "rgba(255,255,255,0)"); vert.addColorStop(1, "rgba(240,248,245,.7)");
-      eg.fillStyle = vert; eg.fillRect(0, 0, 512, 256);
-      const envTex = new THREE.CanvasTexture(ec); envTex.colorSpace = THREE.SRGBColorSpace;
-      envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), new THREE.MeshBasicMaterial({ map: envTex, side: THREE.BackSide })));
-      const panel = (x: number, y: number, z: number, w: number, h: number, k = 6) => {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k) }));
-        m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
-      };
-      panel(4, 5, 4, 3, 1.4); panel(-5, 2, 3, 1.2, 4, 3); panel(2, -4, 5, 4, 0.6, 2.5);
-      scene.environment = pmrem.fromScene(envScene, 0.02).texture;
-      void RoomEnvironment;
       const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
       camera.position.set(0, 0, 9.2);
 
@@ -88,29 +67,34 @@ export default function GlassHero() {
       const group = new THREE.Group();
       scene.add(group);
       const lensGeo = new THREE.SphereGeometry(1, 96, 64);
-      lensGeo.scale(1.3, 1.3, 0.16);
-      const tints = ["#ffffff", "#d9f4ea", "#dde9ff", "#efe4ff"];
+      lensGeo.scale(1.35, 1.35, 0.4);
+      const tints = ["#f4fffb", "#dff6ee", "#e1ecff", "#efe6ff"];
+      // vetro stilizzato come negli esempi: centro limpido, bordo iridescente (verde, azzurro, lilla, pesca), riflessi bianchi
+      const VS = `varying vec3 vN; varying vec3 vV; varying vec3 vP;
+        void main(){ vec4 wp = modelMatrix*vec4(position,1.); vP = position; vN = normalize(mat3(modelMatrix)*normal);
+          vV = normalize(cameraPosition - wp.xyz); gl_Position = projectionMatrix*viewMatrix*wp; }`;
+      const FS = `uniform vec3 uTint; uniform float uT; uniform float uSeed; varying vec3 vN; varying vec3 vV; varying vec3 vP;
+        vec3 pal(float t){ return .55 + .45*cos(6.2831*(vec3(.95,1.,1.05)*t + vec3(.0,.33,.67))); }
+        void main(){ vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n;
+          float f = pow(1. - abs(dot(n, vV)), 1.7);
+          vec3 iri = mix(pal(f*1.6 + vP.y*.45 + vP.x*.2 + uSeed + uT*.03), vec3(.45,.9,.76), .18);
+          vec3 L1 = normalize(vec3(.5,.8,.6)), L2 = normalize(vec3(-.7,-.2,.5));
+          float s1 = pow(max(dot(reflect(-L1,n), vV), 0.), 70.), s2 = pow(max(dot(reflect(-L2,n), vV), 0.), 24.);
+          vec3 col = mix(uTint, iri, clamp(f*1.5, 0., 1.)) + vec3(1.)*(s1*1.6 + s2*.45);
+          float a = clamp(.1 + f*1.05 + s1*.9 + s2*.3, 0., .96);
+          gl_FragColor = vec4(col, a); }`;
       const lenses = tints.map((t, i) => {
-        const m = new THREE.MeshPhysicalMaterial({
-          color: "#ffffff", transmission: 1, thickness: 0.4, roughness: 0.02, ior: 1.42,
-          iridescence: 1, iridescenceIOR: 1.3, iridescenceThicknessMinimum: 80, iridescenceThicknessMaximum: 900,
-          dispersion: 8, clearcoat: 1, clearcoatRoughness: 0.03,
-          attenuationColor: new THREE.Color(t), attenuationDistance: 6, envMapIntensity: 1.05, specularIntensity: 1
+        const m = new THREE.ShaderMaterial({
+          vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+          uniforms: { uTint: { value: new THREE.Color(t) }, uT: { value: 0 }, uSeed: { value: i * 0.17 } }
         });
         const mesh = new THREE.Mesh(lensGeo, m);
+        mesh.renderOrder = 10 - i;
         mesh.position.set(-0.9 + i * 0.62, 0.5 - i * 0.32, -i * 0.3);
-        mesh.rotation.set(0.1, -0.42 + i * 0.09, -0.42 + i * 0.1);
+        mesh.rotation.set(0.15, -0.88 + i * 0.14, -0.5 + i * 0.12);
         group.add(mesh);
         return mesh;
       });
-
-      // nucleo: una piccola sfera verde lucida, il "punto" di partenza del rilievo
-      const core = new THREE.Mesh(
-        new THREE.SphereGeometry(0.3, 64, 48),
-        new THREE.MeshPhysicalMaterial({ color: "#2A9A7C", roughness: 0.1, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.1, sheen: 0.6, sheenColor: new THREE.Color("#BFF5E3") })
-      );
-      core.position.set(0.15, 0.05, -1.4);
-      group.add(core);
 
       // anello di punti di rilievo
       const N = 220, pos = new Float32Array(N * 3);
@@ -124,8 +108,6 @@ export default function GlassHero() {
       ring.rotation.set(0.35, 0, -0.18);
       group.add(ring);
 
-      const key = new THREE.DirectionalLight("#ffffff", 1.4); key.position.set(3, 4, 5); scene.add(key);
-      const rim = new THREE.DirectionalLight("#bfe9ff", 0.8); rim.position.set(-4, -2, 3); scene.add(rim);
 
       const size = () => {
         const w = el.clientWidth, h = el.clientHeight;
@@ -157,6 +139,7 @@ export default function GlassHero() {
         group.rotation.x = Math.cos(s * 0.14) * 0.08 + mouse.y * 0.1;
         lenses.forEach((l, i) => { l.position.y = 0.5 - i * 0.32 + Math.sin(s * 0.6 + i * 1.3) * 0.05; });
         ring.rotation.z = -0.18 + s * 0.05;
+        lenses.forEach((l) => { ((l.material as import("three").ShaderMaterial).uniforms.uT.value = s); });
         renderer.render(scene, camera);
         if (first) { first = false; setLive(true); }
       }
@@ -174,7 +157,7 @@ export default function GlassHero() {
         cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
         removeEventListener("pointermove", onMove); document.removeEventListener("visibilitychange", onVis);
         scene.traverse((o) => { const m = o as import("three").Mesh; m.geometry?.dispose?.(); (m.material as import("three").Material | undefined)?.dispose?.(); });
-        tex.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
+        tex.dispose(); renderer.dispose(); renderer.domElement.remove();
       };
     })();
 
