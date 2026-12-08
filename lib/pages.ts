@@ -30,7 +30,7 @@ export const SERVICES: ServicePage[] = [
     title: "Verifica di conformità prima di comprare o vendere casa",
     metaTitle: "Verifica conformità urbanistica e catastale prima del rogito",
     metaDescription:
-      "Controlliamo titoli edilizi, planimetria catastale e stato reale dell'immobile prima del rogito. Como, Varese, Milano e analisi documentali in tutta Italia.",
+      "Controlliamo titoli edilizi, planimetria catastale e stato reale dell'immobile prima del rogito. Analisi documentali anche a distanza, in tutta Italia.",
     lead:
       "Una difformità scoperta dopo il preliminare costa tempo, soldi e a volte la vendita. Confrontiamo titoli edilizi, catasto e stato reale e ti diciamo, per iscritto, cosa è in regola e cosa no.",
     image: "/img/bifamiliare.webp",
@@ -66,7 +66,7 @@ export const SERVICES: ServicePage[] = [
     label: "Sanatorie e difformità",
     promise: "Risolvi le irregolarità del tuo immobile",
     title: "Sanatoria edilizia e regolarizzazione delle difformità",
-    metaTitle: "Sanatoria edilizia e difformità: geometra a Como e Varese",
+    metaTitle: "Sanatoria edilizia e difformità: come regolarizzare un immobile",
     metaDescription:
       "Ricostruiamo lo stato legittimo, classifichiamo le difformità e scegliamo la procedura percorribile: tolleranze, accertamento di conformità, aggiornamento catastale.",
     lead:
@@ -142,7 +142,7 @@ export const SERVICES: ServicePage[] = [
     title: "Costruire una casa o una villa, dal lotto alle chiavi",
     metaTitle: "Costruire casa o villa: progetto, permessi, costi e cantiere",
     metaDescription:
-      "Verifica del lotto, progetto, permesso di costruire, stima dei costi da computi reali, direzione lavori e sicurezza. Studio Tecnico Lombardo, Como e Varese.",
+      "Verifica del lotto, progetto, permesso di costruire, stima dei costi da computi reali, direzione lavori e sicurezza. Un solo referente, dal lotto alle chiavi.",
     lead:
       "Prima di comprare il terreno o firmare con un'impresa, capiamo cosa si può costruire e quanto costa davvero. Poi progettiamo, otteniamo i permessi e seguiamo il cantiere.",
     image: "/img/hero.webp",
@@ -176,7 +176,7 @@ export const SERVICES: ServicePage[] = [
     label: "Rilievi laser scanner",
     promise: "Il tuo edificio misurato in 3D, pronto per il progetto",
     title: "Rilievi laser scanner SLAM e topografia GNSS RTK",
-    metaTitle: "Rilievo laser scanner SLAM e nuvola di punti in Lombardia",
+    metaTitle: "Rilievo laser scanner SLAM e nuvola di punti",
     metaDescription:
       "Rilievi di edifici con scanner laser palmare SLAM e topografia GNSS RTK: nuvola di punti, piante, sezioni, prospetti DWG. Anche per studi tecnici e imprese.",
     lead:
@@ -285,7 +285,7 @@ export const SERVICES: ServicePage[] = [
     label: "Rilievo topografico GNSS",
     promise: "Il terreno misurato e inquadrato, pronto per progetto e pratiche",
     title: "Rilievo topografico del terreno con GNSS RTK",
-    metaTitle: "Rilievo topografico e piano quotato con GNSS RTK – Como e Varese",
+    metaTitle: "Rilievo topografico e piano quotato con GNSS RTK",
     metaDescription:
       "Rilievi planoaltimetrici di lotti e terreni con ricevitori GNSS RTK collegati alla rete SPIN3: piano quotato in DWG, coordinate e report di qualità punto per punto.",
     lead:
@@ -324,7 +324,7 @@ export const SERVICES: ServicePage[] = [
     title: "Frazionamenti, tipi mappali e accatastamenti",
     metaTitle: "Frazionamento, tipo mappale e accatastamento DOCFA",
     metaDescription:
-      "Pratiche catastali con PREGEO e DOCFA: frazionamenti di terreni, tipi mappali, nuovi accatastamenti e variazioni delle planimetrie. Province di Como, Varese e Milano.",
+      "Pratiche catastali con PREGEO e DOCFA: frazionamenti di terreni, tipi mappali, nuovi accatastamenti e variazioni delle planimetrie.",
     lead:
       "Dividiamo terreni, inseriamo in mappa i nuovi fabbricati e aggiorniamo planimetrie e rendite. Prima controlliamo che la situazione edilizia permetta di farlo.",
     image: "/img/bifamiliare.webp",
@@ -359,7 +359,7 @@ export const SERVICES: ServicePage[] = [
     label: "Perizie e stime",
     promise: "Un parere tecnico chiaro, da usare quando conta",
     title: "Perizie tecniche e stime del valore degli immobili",
-    metaTitle: "Perizia di stima immobiliare e perizie tecniche – Como e Varese",
+    metaTitle: "Perizia di stima immobiliare e perizie tecniche",
     metaDescription:
       "Stime del valore di mercato, perizie su difetti, infiltrazioni e danni, consulenze tecniche di parte. Relazione motivata con metodo, fonti e limiti dichiarati.",
     lead:
@@ -468,7 +468,7 @@ export const SERVICES: ServicePage[] = [
     label: "Direzione lavori e sicurezza",
     promise: "Un cantiere controllato, in regola e documentato",
     title: "Direzione lavori e coordinamento della sicurezza CSP/CSE",
-    metaTitle: "Direzione lavori e coordinatore sicurezza CSP/CSE a Como e Varese",
+    metaTitle: "Direzione lavori e coordinatore della sicurezza CSP/CSE",
     metaDescription:
       "Direzione lavori e coordinamento della sicurezza in progettazione ed esecuzione (D.Lgs. 81/2008) per privati, imprese e società immobiliari. Incarichi congiunti o separati.",
     lead:

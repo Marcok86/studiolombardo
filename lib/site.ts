@@ -16,7 +16,7 @@ export const SITE = {
   province: "CO",
   area: "Lombardia in presenza, tutta Italia per i servizi a distanza",
   description:
-    "Geometri a Locate Varesino (CO) dal 2014: progettazione, pratiche e sanatorie, direzione lavori e sicurezza, catasto, rilievi laser SLAM. Como, Varese e tutta Italia."
+    "Geometri a Locate Varesino (CO) dal 2014: progettazione, pratiche e sanatorie, direzione lavori e sicurezza, catasto, rilievi laser SLAM e GNSS."
 };
 
 export const NEEDS = [

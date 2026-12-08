@@ -69,7 +69,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="crumb"><Link href="/">Home</Link> / <Link href={area ? `/servizi#${area.id}` : "/servizi"}>{area ? area.title : "Servizi"}</Link> / {s.label}</p>
             <h1>{s.title}</h1>
             <p className="lead">{s.lead}</p>
-            <div className="area">{s.area}</div>
             <div className="cta" style={{ alignItems: "center", gap: 28 }}>
               <a className="btn gold" href="#contatti" data-need={s.need}>Richiedi una valutazione</a>
               <a className="tl-link" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>

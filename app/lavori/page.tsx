@@ -6,7 +6,7 @@ import { PROGETTI } from "@/lib/progetti";
 
 export const metadata: Metadata = {
   title: "Progetti e interventi",
-  description: "Nuove costruzioni, ville, recuperi di sottotetti e ristrutturazioni progettati dallo Studio Tecnico Lombardo tra Como e Varese: esigenza, ruolo dello Studio e render di progetto.",
+  description: "Nuove costruzioni, ville, recuperi di sottotetti e ristrutturazioni progettati dallo Studio Tecnico Lombardo: esigenza, ruolo dello Studio e render di progetto.",
   alternates: { canonical: "/lavori" }
 };
 

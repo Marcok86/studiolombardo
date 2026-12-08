@@ -54,7 +54,7 @@ export default function EdHero() {
           <div><b>2008</b><span>Abilitazione e iscrizione all&apos;Albo dei Geometri di Como, n. 2793</span></div>
           <div><b>2014</b><span>Nasce lo Studio a Locate Varesino (CO)</span></div>
           <div><b>100+</b><span>Progetti svolti tra cantieri, pratiche e consulenze</span></div>
-          <div><b>CO · VA</b><span>In presenza tra Como e Varese, a distanza in tutta Italia</span></div>
+          <div><b>3D</b><span>Rilievi laser SLAM e GNSS RTK con strumentazione propria</span></div>
         </div>
       </div>
     </section>

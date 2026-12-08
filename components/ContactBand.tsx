@@ -14,7 +14,6 @@ export default function ContactBand({ need, title = "Raccontaci il tuo immobile.
               <dt>Telefono</dt><dd><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></dd>
               <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email.split("@")[0]}<wbr />@{SITE.email.split("@")[1]}</a></dd>
               <dt>Sede</dt><dd>{SITE.street}, {SITE.postalCode} {SITE.city} ({SITE.province})</dd>
-              <dt>Operatività</dt><dd>{SITE.area}</dd>
             </dl>
           </div>
           <div className="side">

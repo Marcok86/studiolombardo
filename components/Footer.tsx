@@ -20,7 +20,7 @@ export default function Footer() {
             <Link className="brand" href="/" aria-label="Studio Tecnico Lombardo, pagina iniziale">
               <span><b>Studio Tecnico Lombardo</b><small>Geometri · Locate Varesino (CO)</small></span>
             </Link>
-            <p>Progettazione, pratiche, cantiere e rilievi con un solo referente. Como e Varese in presenza, tutta Italia per i servizi a distanza.</p>
+            <p>Progettazione, pratiche, cantiere e rilievi con un solo referente, dalla prima verifica alla fine dei lavori.</p>
             <a className="f-c" href={`tel:${SITE.phoneHref}`}><Ico k="tel" />{SITE.phone}</a>
             <a className="f-c" href={`mailto:${SITE.email}`}><Ico k="mail" /><span>{user}<wbr />@{domain}</span></a>
             <a className="f-c" href="https://maps.google.com/?q=Via+S.+Antonio+5+22070+Locate+Varesino+CO" rel="noopener" target="_blank"><Ico k="pin" /><span>{SITE.street}, {SITE.postalCode} {SITE.city} ({SITE.province})</span></a>

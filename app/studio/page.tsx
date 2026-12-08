@@ -127,9 +127,8 @@ export default function Studio() {
             <div className="cta"><Link className="btn green" href="/rilievi-laser-scanner">I rilievi 3D</Link><Link className="btn ghost" href="/rilievo-topografico-gnss" style={{ color: "#EEF3F0" }}>Topografia GNSS</Link></div>
           </div>
           <div className="st-where">
-            <p className="eyebrow">Dove lavoriamo</p>
+            <p className="eyebrow">Dove siamo</p>
             <p><b>Sede</b>{SITE.street}, {SITE.postalCode} {SITE.city} ({SITE.province})</p>
-            <p><b>In presenza</b>Province di Como e Varese, Milano su programmazione</p>
             <p><b>A distanza, in tutta Italia</b>Pratiche telematiche, catasto, successioni, due diligence documentali, computi e consulenze</p>
           </div>
         </div>
