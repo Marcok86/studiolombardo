@@ -80,7 +80,7 @@ try {
   ok("Sicurezza", "Nessuna intestazione X-Powered-By", !h.get("x-powered-by"));
   ok("Versione", "Il sito dichiara il commit servito (X-Sito-Versione)", !!h.get("x-sito-versione"));
   ok("Cache", "Font in cache per un anno", /immutable/.test((await fetch(BASE + "/fonts/geist.woff2")).headers.get("cache-control") || ""));
-  ok("Cache", "Immagini in cache con rinnovo", /max-age=86400/.test((await fetch(BASE + "/img/marco.webp")).headers.get("cache-control") || ""));
+  ok("Cache", "Immagini in cache per 30 giorni", /max-age=2592000/.test((await fetch(BASE + "/img/marco.webp")).headers.get("cache-control") || ""));
   const api = await fetch(BASE + "/api/lead");
   ok("Sicurezza", "L'API del modulo accetta solo POST", api.status === 405, api.status);
 

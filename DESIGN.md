@@ -61,9 +61,11 @@ Regole: un solo accento; niente altri colori pieni. Il testo su `--acc` è `#141
 
 ## Immagini
 
-- Formato WebP. Ogni immagine ha le versioni `-m` (1100 px), `-t` (720 px) e, per i lavori, `-s` (320 px): si creano con `npm run immagini`, che aggiorna anche `lib/immagini.ts`.
+- Formato WebP. Le versioni ridotte si creano con `npm run immagini`, che aggiorna anche `lib/immagini.ts`.
 - Nei componenti usare `resp(src, sizes)` per avere `srcset` e `sizes`.
 - Didascalie oneste: «Render di progetto» per i lavori, «Immagine illustrativa» per le immagini generate in `/img/ctx`.
+- Le immagini restano in cache 30 giorni: per sostituirne una si usa un nome nuovo, non lo stesso file.
+- Versioni: `-m` 1100 px, `-t` 720 px, `-s` 400 px per tutte; `-q` 240×240 (ritaglio centrale) per le miniature della galleria.
 
 ## Movimento
 

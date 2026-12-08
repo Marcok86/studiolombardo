@@ -4,8 +4,9 @@ const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://verce
 
 // Commit servito, leggibile dalle intestazioni di ogni risposta (verifica deployment = commit approvato).
 const VERSIONE = (process.env.VERCEL_GIT_COMMIT_SHA || process.env.GIT_COMMIT || "locale").slice(0, 7);
-// File statici senza impronta nel nome: cache lunga ma con rinnovo in background, così un'immagine sostituita arriva entro un giorno.
-const CACHE_STATICI = "public, max-age=86400, stale-while-revalidate=2592000";
+// Immagini e logo: 30 giorni in cache. Regola: un'immagine si sostituisce con un nome nuovo (DESIGN.md),
+// altrimenti chi è già passato dal sito può vedere la vecchia fino alla scadenza.
+const CACHE_STATICI = "public, max-age=2592000, stale-while-revalidate=86400";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
