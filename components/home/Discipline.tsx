@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { AREE } from "@/lib/aree";
+import { findService } from "@/lib/pages";
+
+// Le quattro discipline come schede: immagine, numero, titolo, frase e le voci principali.
+export default function Discipline() {
+  return (
+    <div className="dsc">
+      {AREE.map((a, i) => (
+        <div key={a.id} className="rv" style={{ transitionDelay: `${i * 80}ms` }}>
+          <div className="im">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={a.img} alt={a.alt} loading="lazy" width={1100} height={740} />
+          </div>
+          <div className="bd">
+            <span className="n">{String(i + 1).padStart(2, "0")}</span>
+            <h3><Link href={`/servizi#${a.id}`}>{a.title}</Link></h3>
+            <p>{a.motto}</p>
+            <ul>
+              {a.menu.map((sl) => <li key={sl}><Link href={`/${sl}`}>{findService(sl)!.label}</Link></li>)}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

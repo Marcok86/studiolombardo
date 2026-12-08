@@ -49,7 +49,7 @@ export default function Nav() {
     <header className={`nav${solid ? " solid" : ""}${mega ? " mega-on" : ""}`} id="nav">
       <div className="wrap">
         <Link className="brand" href="/" aria-label="Studio Tecnico Lombardo, pagina iniziale">
-          <Logo />
+          <Logo dark />
           <span>
             <b>Studio Tecnico Lombardo</b>
             <small>Geometri · Locate Varesino (CO)</small>

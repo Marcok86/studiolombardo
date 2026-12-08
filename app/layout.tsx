@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" }
 };
 
-export const viewport: Viewport = { themeColor: "#F4F1EC", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0F1213", width: "device-width", initialScale: 1 };
 
 const org = {
   "@context": "https://schema.org",
@@ -41,8 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="it">
       <head>
-        <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* attiva le comparse leggere solo se JavaScript è disponibile: senza JS tutto resta visibile */}

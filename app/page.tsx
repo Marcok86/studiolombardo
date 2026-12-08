@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import EdHero from "@/components/home/EdHero";
-import Indice from "@/components/home/Indice";
+import Discipline from "@/components/home/Discipline";
 import ProgettiHome from "@/components/home/ProgettiHome";
 import Metodo from "@/components/Metodo";
 import ScanViewer from "@/components/ScanViewer";
@@ -16,16 +16,16 @@ export default function Home() {
     <>
       <EdHero />
 
-      <section className="band" id="servizi">
+      <section className="band" id="servizi" style={{ paddingTop: "clamp(72px,8vw,120px)" }}>
         <div className="wrap">
           <div className="sh">
-            <p className="lab">01 — Servizi</p>
+            <p className="lab">01 / Servizi</p>
             <div>
               <h2>Competenze integrate, <em>un solo referente</em>.</h2>
               <p>Quattro discipline che coprono l&apos;intero processo edilizio, dalla prima verifica all&apos;agibilità. Puoi affidarci tutto il percorso o una singola prestazione; le progettazioni specialistiche le coordiniamo noi con professionisti qualificati.</p>
             </div>
           </div>
-          <Indice />
+          <Discipline />
           <div className="more"><Link className="tl-link" href="/servizi">Tutti i servizi, nel dettaglio</Link></div>
         </div>
       </section>
@@ -33,7 +33,7 @@ export default function Home() {
       <section className="band" id="lavori" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sh">
-            <p className="lab">02 — Progetti</p>
+            <p className="lab">02 / Progetti</p>
             <div>
               <h2>Dal disegno <em>al progetto reale</em>.</h2>
               <p>Nuove costruzioni, ville, recuperi e ristrutturazioni. Per ogni progetto: l&apos;esigenza di partenza, il ruolo dello Studio e le immagini di progetto.</p>
@@ -49,7 +49,7 @@ export default function Home() {
       <section className="band dark" id="rilievi">
         <div className="wrap">
           <div className="sh">
-            <p className="lab">04 — Rilievi 3D</p>
+            <p className="lab">04 / Rilievi 3D</p>
             <div><h2>Misuriamo l&apos;esistente <em>prima di cambiarlo</em>.</h2></div>
           </div>
           <div className="rl">
@@ -74,7 +74,7 @@ export default function Home() {
       <section className="band" id="studio">
         <div className="wrap">
           <div className="sh">
-            <p className="lab">05 — Lo Studio</p>
+            <p className="lab">05 / Lo Studio</p>
             <div><h2>Persone reali, <em>responsabilità chiare</em>.</h2></div>
           </div>
           <div className="sd">

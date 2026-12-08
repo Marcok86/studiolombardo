@@ -3,11 +3,11 @@ import { SITE, type NeedId } from "@/lib/site";
 
 export default function ContactBand({ need, title = "Raccontaci il tuo immobile." }: { need?: NeedId; title?: string }) {
   return (
-    <section className="band" id="contatti">
+    <section className="band alt" id="contatti">
       <div className="wrap">
         <div className="cbox">
           <div className="info">
-            <p className="eyebrow">Contatti</p>
+            <p className="lab">Contatti</p>
             <h2>{title}</h2>
             <p>Tre passaggi, un minuto. Ti ricontattiamo con i passi da fare, i documenti utili e una proposta di incarico scritta.</p>
             <dl>

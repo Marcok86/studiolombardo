@@ -1,10 +1,12 @@
 // I servizi raggruppati in quattro discipline (schema concordato con Marco, dicembre 2026).
 // `slugs` = tutte le schede della disciplina; `menu` = le voci mostrate nel menu a tendina.
-export type Area = { id: string; title: string; motto: string; text: string; slugs: string[]; menu: string[] };
+export type Area = { id: string; title: string; motto: string; text: string; slugs: string[]; menu: string[]; img: string; alt: string };
 
 export const AREE: Area[] = [
   {
     id: "progettazione",
+    img: "/img/lavori/tvs-02-m.webp",
+    alt: "Render di progetto di una villa in pietra a Tradate",
     title: "Progettazione e sviluppo",
     motto: "Dall'idea al progetto realizzabile.",
     text: "Ristrutturazioni, nuove costruzioni e ampliamenti: progetto architettonico verificato sulle norme, spazi interni, modelli 3D e render, operazioni per imprese.",
@@ -13,6 +15,8 @@ export const AREE: Area[] = [
   },
   {
     id: "rilievi",
+    img: "/img/ctx/rilievo-slam-m.webp",
+    alt: "Rilievo con laser scanner SLAM palmare",
     title: "Rilievi e tecnologie digitali",
     motto: "Misure affidabili, prima di ogni scelta.",
     text: "Laser scanner 3D SLAM, GNSS RTK e stazione totale: nuvole di punti, restituzioni CAD, piani quotati, tracciamenti, frazionamenti e confini.",
@@ -21,6 +25,8 @@ export const AREE: Area[] = [
   },
   {
     id: "immobili",
+    img: "/img/ctx/documenti-m.webp",
+    alt: "Pratiche edilizie d'archivio e planimetrie",
     title: "Immobili e conformità",
     motto: "Conoscere un immobile prima di comprarlo, venderlo o trasformarlo.",
     text: "Stato legittimo, sanatorie, pratiche edilizie e catastali, vincoli paesaggistici e PGT, due diligence, perizie e successioni.",
@@ -29,6 +35,8 @@ export const AREE: Area[] = [
   },
   {
     id: "cantiere",
+    img: "/img/ctx/sicurezza-cantiere-m.webp",
+    alt: "Cantiere residenziale con ponteggi",
     title: "Gestione degli interventi",
     motto: "Tempi, costi e qualità sotto controllo.",
     text: "Direzione lavori, coordinamento della sicurezza, computi, capitolati e appalti, controllo dei costi, energia e certificazioni.",
