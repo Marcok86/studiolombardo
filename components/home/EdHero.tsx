@@ -3,8 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { resp } from "@/lib/immagini";
 
-// Apertura a tutto schermo: render dei progetti dello Studio in dissolvenza lenta (ferma con "riduci movimento"),
-// titolo grande e barra dei numeri sovrapposta. La didascalia dice sempre cosa si sta guardando.
+// Render dei progetti dello Studio in dissolvenza lenta, con didascalia e collegamento al progetto.
 const SLIDES = [
   { src: "tcr-01", t: "Nuovo complesso residenziale", l: "Tradate (VA)", id: "complesso-tradate" },
   { src: "tvs-02", t: "Nuova villa singola", l: "Tradate (VA)", id: "villa-tradate" },
@@ -39,8 +38,8 @@ export default function EdHero() {
         </div>
         <div className="wrap">
           <p className="lab">Studio tecnico · Geometri dal 2008</p>
-          <h1>Il tuo immobile, <span className="o">dal progetto alla consegna.</span></h1>
-          <p className="sub">Progettazione, pratiche, cantiere e rilievi 3D con un unico referente tecnico, dalla prima verifica all&apos;agibilità.</p>
+          <h1>Progettazione e servizi per l&apos;edilizia</h1>
+          <p className="sub">Un unico referente per pratiche edilizie, rilievi 3D e direzione lavori, dalla prima verifica all&apos;agibilità.</p>
           <div className="cta">
             <a className="btn gold" href="#contatti">Richiedi una valutazione</a>
             <Link className="btn ghost" href="/lavori">Guarda i progetti</Link>
@@ -55,6 +54,13 @@ export default function EdHero() {
           </span>
         </div>
       </section>
+      <nav className="home-paths wrap" aria-label="Scegli un servizio">
+        <ul>
+          <li><Link href="/ristrutturare-casa">Voglio ristrutturare</Link></li>
+          <li><Link href="/verifica-conformita-immobile">Devo verificare un immobile</Link></li>
+          <li><Link href="/servizi#rilievi">Mi serve un rilievo</Link></li>
+        </ul>
+      </nav>
       <section className="stats" aria-label="Lo Studio in numeri">
         <div className="wrap">
           <div>

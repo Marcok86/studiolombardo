@@ -9,7 +9,7 @@ export default function ContactBand({ need, title = "Raccontaci il tuo immobile.
           <div className="info">
             <p className="lab">Contatti</p>
             <h2>{title}</h2>
-            <p>Tre passaggi, un minuto. Ti ricontattiamo con i passi da fare, i documenti utili e una proposta di incarico scritta.</p>
+            <p>{(!need || need === "nonso") && "Tre passaggi, un minuto. "}Ti ricontattiamo con i passi da fare, i documenti utili e una proposta di incarico scritta.</p>
             <dl>
               <dt>Telefono</dt><dd><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></dd>
               <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email.split("@")[0]}<wbr />@{SITE.email.split("@")[1]}</a></dd>
@@ -17,7 +17,7 @@ export default function ContactBand({ need, title = "Raccontaci il tuo immobile.
             </dl>
           </div>
           <div className="side">
-            <ContactForm defaultNeed={need} />
+            <ContactForm key={need} defaultNeed={need} />
           </div>
         </div>
       </div>

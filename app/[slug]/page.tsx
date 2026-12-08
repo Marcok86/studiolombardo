@@ -78,7 +78,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <JsonLd data={service} />
       <JsonLd data={crumbs} />
       <JsonLd data={faqJsonLd(s.faqs)} />
-      <section className="subhero">
+      <section className="subhero svc-hero">
         <div className="wrap">
           <div>
             <p className="crumb"><Link href="/">Home</Link> / <Link href={area ? `/servizi#${area.id}` : "/servizi"}>{area ? area.title : "Servizi"}</Link> / {s.label}</p>
@@ -87,6 +87,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <div className="cta" style={{ alignItems: "center", gap: 28 }}>
               <a className="btn gold" href="#contatti" data-need={s.need}>Richiedi una valutazione</a>
               <a className="tl-link" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
+            </div>
+            <div className="svc-results">
+              <h2>Cosa ottieni</h2>
+              <ul className="tc">{s.outcome.map((o) => <li key={o}>{o}</li>)}</ul>
             </div>
           </div>
           <figure>
@@ -112,18 +116,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2>Il problema</h2>
             {s.problem.map((p) => <p key={p}>{p}</p>)}
           </div>
-          <div className="rv">
-            <h2>Cosa ottieni</h2>
-            <ul className="outcome">{s.outcome.map((o) => <li key={o}>{o}</li>)}</ul>
-            {!inc && (
-              <>
-                <h2 style={{ marginTop: 56 }}>Come lavoriamo</h2>
-                <ol className="route num">
-                  {s.steps.map((st) => <li key={st[0]}><b>{st[0]}</b><span>{st[1]}</span></li>)}
-                </ol>
-              </>
-            )}
-          </div>
+          {!inc && (
+            <div className="rv">
+              <h2>Come lavoriamo</h2>
+              <ol className="route num">
+                {s.steps.map((st) => <li key={st[0]}><b>{st[0]}</b><span>{st[1]}</span></li>)}
+              </ol>
+            </div>
+          )}
         </div>
       </section>
 

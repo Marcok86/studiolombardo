@@ -118,7 +118,34 @@ try {
 
   // contesto del contatto
   await pg.goto(BASE + "/", { waitUntil: "networkidle" });
+  const percorsi = await pg.getByRole("navigation", { name: "Scegli un servizio" }).evaluate((nav) => ({
+    primaDeiNumeri: !!(nav.compareDocumentPosition(document.querySelector(".stats")) & Node.DOCUMENT_POSITION_FOLLOWING),
+    indirizzi: [...nav.querySelectorAll("a")].map((link) => link.getAttribute("href"))
+  }));
+  ok("Home", "I percorsi portano ai servizi pertinenti e precedono i numeri dello Studio", percorsi.primaDeiNumeri && percorsi.indirizzi.join(" ") === "/ristrutturare-casa /verifica-conformita-immobile /servizi#rilievi");
   ok("Modulo", "In home nessun servizio preselezionato", (await pg.locator("#contatti input[name=need]:checked").count()) === 0);
+  const homeForm = pg.locator("#contatti form");
+  await homeForm.getByRole("radio", { name: "Comprare o vendere" }).check();
+  await homeForm.getByRole("button", { name: "Avanti" }).click();
+  const homeFocus = await pg.waitForFunction(() => document.activeElement?.id === "f-comune", null, { timeout: 3000 }).then(() => true, () => false);
+  ok("Modulo", "In home la scelta dell'esigenza porta al Comune", homeFocus);
+
+  await pg.goto(BASE + "/verifica-conformita-immobile", { waitUntil: "networkidle" });
+  const conformitaHero = pg.locator(".svc-hero");
+  const risultati = await conformitaHero.getByRole("heading", { name: "Cosa ottieni" }).isVisible()
+    && (await conformitaHero.locator(".svc-results").innerText()).includes("Una relazione tecnica");
+  ok("Servizi", "La scheda mostra la relazione tecnica nell'apertura", risultati);
+  const conformitaForm = pg.locator("#contatti form");
+  await conformitaHero.getByRole("link", { name: /Richiedi una valutazione/ }).click();
+  await conformitaForm.locator("#f-comune").fill("Tradate (VA)");
+  await conformitaForm.getByRole("button", { name: "Cambia esigenza" }).click();
+  await conformitaForm.getByRole("radio", { name: "Sanare una difformità" }).check();
+  await conformitaForm.getByRole("button", { name: "Avanti" }).click();
+  ok("Modulo", "Cambia esigenza aggiorna i dettagli e conserva il Comune",
+    (await conformitaForm.locator(".form-context strong").innerText()) === "Sanare una difformità"
+    && (await conformitaForm.locator("#f-comune").inputValue()) === "Tradate (VA)"
+    && await conformitaForm.getByLabel("Che tipo di difformità, se la conosci").isVisible());
+
   await pg.goto(BASE + "/lavori/villa-tradate", { waitUntil: "networkidle" });
   ok("Modulo", "Nella scheda progetto il servizio è quello del progetto", (await pg.locator("#contatti input[name=need]:checked").getAttribute("value")) === "ristrutturare");
   ok("Navigazione", "«Contatti» porta al modulo della pagina stessa", (await pg.locator("nav.links a.btn").first().getAttribute("href")) === "#contatti");
@@ -131,9 +158,9 @@ try {
   const f = await ctx2.newPage();
   await f.goto(BASE + "/ristrutturare-casa", { waitUntil: "networkidle" });
   ok("Modulo", "Nella scheda servizio il servizio è preselezionato", (await f.locator("#contatti input[name=need]:checked").getAttribute("value")) === "ristrutturare");
-  await f.locator("#contatti button[type=submit]").click();
+  await f.locator(".svc-hero").getByRole("link", { name: /Richiedi una valutazione/ }).click();
   const focusOk = await f.waitForFunction(() => document.activeElement?.id === "f-comune", null, { timeout: 3000 }).then(() => true, () => false);
-  ok("Modulo", "Dopo «Avanti» il focus va al primo campo", focusOk, await f.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
+  ok("Modulo", "Dalla scheda la valutazione parte direttamente dal Comune", focusOk, await f.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await f.fill("#f-comune", "Tradate (VA)"); await f.fill("#f-desc", "Prova automatica: ristrutturazione bagno");
   await f.locator("#contatti button[type=submit]").click();
   await f.fill("#f-nome", "PROVA AUTOMATICA"); await f.fill("#f-mail", "prova@example.com"); await f.check("#f-priv");

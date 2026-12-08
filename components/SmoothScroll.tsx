@@ -3,15 +3,17 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 // Movimento leggero: comparsa discreta dei blocchi .rv allo scorrimento, nient'altro.
-// Gestisce anche i link con data-need (preseleziona il servizio nel modulo). Lo scorrimento è quello nativo del browser.
+// I link al modulo gli segnalano l'apertura e l'eventuale servizio indicato dal link.
 export default function SmoothScroll() {
   const path = usePathname();
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest("a") as HTMLAnchorElement | null;
-      const need = a?.dataset.need;
-      if (need) window.dispatchEvent(new CustomEvent("stl:need", { detail: need }));
+      if (e.defaultPrevented || e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href="#contatti"]');
+      if (link && (!link.target || link.target === "_self")) {
+        window.dispatchEvent(new CustomEvent("stl:contact", { detail: link.dataset.need }));
+      }
     };
     // WCAG 2.4.11: l'elemento che riceve il focus da tastiera non resta sotto la barra in alto o i pulsanti fissi in basso
     const onFocus = (e: FocusEvent) => {
