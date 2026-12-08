@@ -28,7 +28,7 @@ export default function Lavori() {
           <Galleria progetti={PROGETTI} />
           <p className="case-note">Le immagini sono render di progetto elaborati dallo Studio, non fotografie dell&apos;opera finita. Indirizzi e committenti non sono pubblicati per riservatezza.</p>
           <div className="cta" style={{ marginTop: 28 }}>
-            <a className="btn green" href="#contatti">Descrivici il tuo intervento</a>
+            <a className="btn gold" href="#contatti">Descrivici il tuo intervento</a>
             <Link className="btn ghost" href="/servizi">I servizi</Link>
           </div>
         </div>

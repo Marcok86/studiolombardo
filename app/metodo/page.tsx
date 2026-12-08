@@ -97,7 +97,7 @@ export default function Metodo() {
               <b>Ti serve solo una parte del percorso?</b>
               <span>Puoi affidarci un singolo passaggio, come il rilievo, la verifica prima del rogito o la sola direzione lavori. Ti diciamo noi da dove conviene partire.</span>
             </div>
-            <Link className="btn green" href="/servizi">Vedi i servizi</Link>
+            <Link className="btn gold" href="/servizi">Vedi i servizi</Link>
           </div>
         </div>
       </section>

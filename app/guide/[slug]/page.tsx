@@ -43,11 +43,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <>
       <JsonLd data={article} />
       <JsonLd data={faqJsonLd(g.faqs)} />
-      <JsonLd data={breadcrumbLd([["Home", "/"], [g.title, `/guide/${g.slug}`]])} />
+      <JsonLd data={breadcrumbLd([["Home", "/"], ["Guide", "/guide"], [g.title, `/guide/${g.slug}`]])} />
       <section className="subhero" style={{ paddingBottom: 64 }}>
         <div className="wrap" style={{ display: "block" }}>
           <div className="article" style={{ margin: 0 }}>
-            <p className="crumb"><Link href="/">Home</Link> / Guide</p>
+            <p className="crumb"><Link href="/">Home</Link> / <Link href="/guide">Guide</Link></p>
             <h1>{g.title}</h1>
             <p className="lead">{g.lead}</p>
             <div className="byline"><span>Di Geom. Marco Lombardo</span><span>Ultima revisione: {fmt(g.updated)}</span></div>

@@ -1,11 +1,13 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Progetto } from "@/lib/progetti";
+import Link from "next/link";
 import { resp } from "@/lib/immagini";
 
 // Schede caso con galleria: immagine principale che cambia passando sulle miniature, visore a tutto schermo
 // con frecce, tastiera (← → Esc) e scorrimento al tocco.
-export default function Galleria({ progetti }: { progetti: Progetto[] }) {
+// solo: pagina del singolo progetto (titolo e numero sono già nella testata).
+export default function Galleria({ progetti, solo = false }: { progetti: Progetto[]; solo?: boolean }) {
   const [open, setOpen] = useState<{ p: number; i: number } | null>(null);
   const [cur, setCur] = useState<number[]>(() => progetti.map(() => 0));
 
@@ -27,12 +29,12 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
             <button className="case-main" onClick={() => setOpen({ p: pi, i: cur[pi] })}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img {...resp(`/img/lavori/${p.img[cur[pi]]}-m.webp`, "(max-width: 900px) calc(100vw - 40px), 60vw")} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} width={1100} height={620} loading={pi < 1 ? "eager" : "lazy"} fetchPriority={pi < 1 ? "high" : "auto"} />
-              <span className="case-n" aria-hidden="true">{String(pi + 1).padStart(2, "0")}</span>
+              {!solo && <span className="case-n" aria-hidden="true">{String(pi + 1).padStart(2, "0")}</span>}
               <span className="case-zoom">Apri la galleria · {p.img.length} immagini</span>
             </button>
             <div className="case-body">
-              <p className="eyebrow">{p.tipo} · {p.luogo}</p>
-              <h2>{p.titolo}</h2>
+              {!solo && <p className="eyebrow">{p.tipo} · {p.luogo}</p>}
+              {!solo && <h2>{p.titolo}</h2>}
               <p className="case-need"><b>L&apos;esigenza.</b> {p.esigenza}</p>
               <p className="case-rl"><b>Il ruolo dello Studio</b></p>
               <ul className="case-roles">{p.ruolo.map((r) => <li key={r}>{r}</li>)}</ul>
@@ -47,6 +49,7 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
                   </button>
                 ))}
               </div>
+              {!solo && <Link className="tl-link case-link" href={`/lavori/${p.id}`}>Scheda del progetto</Link>}
             </div>
           </article>
         ))}

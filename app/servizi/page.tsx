@@ -43,7 +43,7 @@ export default function Servizi() {
               <b>Non sai da quale servizio partire?</b>
               <span>Descrivi l&apos;immobile e l&apos;obiettivo: ti indichiamo noi il percorso, i documenti utili e i tempi.</span>
             </div>
-            <a className="btn green" href="#contatti" data-need="nonso">Aiutatemi a capire</a>
+            <a className="btn gold" href="#contatti" data-need="nonso">Aiutatemi a capire</a>
           </div>
         </div>
       </section>

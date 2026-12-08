@@ -81,7 +81,7 @@ export default function Nav() {
           <Link href="/metodo">Metodo</Link>
           <Link href="/lavori">Progetti</Link>
           <Link href="/studio">Lo Studio</Link>
-          <Link className="btn green" href={contatti}>Contatti</Link>
+          <Link className="btn gold" href={contatti}>Contatti</Link>
         </nav>
         <button className="burger" aria-label={open ? "Chiudi il menu" : "Apri il menu"} aria-expanded={open} aria-controls="mmenu" onClick={() => setOpen((o) => !o)}>
           <Ico k={open ? "x" : "menu"} />
@@ -108,7 +108,7 @@ export default function Nav() {
           <Link className="mm-big" href="/lavori">Progetti</Link>
           <Link className="mm-big" href="/studio">Lo Studio</Link>
           <div className="mm-cta">
-            <Link className="btn green" href={contatti} onClick={() => setOpen(false)}>Richiedi una consulenza</Link>
+            <Link className="btn gold" href={contatti} onClick={() => setOpen(false)}>Richiedi una consulenza</Link>
             <a className="btn ghost" href={`tel:${SITE.phoneHref}`}>Chiama {SITE.phone}</a>
           </div>
         </nav>
