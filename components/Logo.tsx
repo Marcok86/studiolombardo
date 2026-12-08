@@ -1,11 +1,7 @@
-export default function Logo({ stroke = 18, className }: { stroke?: number; className?: string }) {
-  return (
-    <svg viewBox="0 0 640 600" aria-hidden="true" className={className}>
-      <g fill="none" stroke="currentColor" strokeWidth={stroke} transform="translate(-440 -40)">
-        <path d="M766 55V632M750 92H782M766 150L470 632M766 150L1050 632M458 605H1062" />
-        <circle cx="766" cy="92" r="11" />
-        <circle cx="766" cy="428" r="177" />
-      </g>
-    </svg>
-  );
+// Marchio ufficiale dello Studio (SL e compasso), dai file vettoriali forniti da Marco in STL_Logo_Vettoriale_SVG.
+// "mark": solo monogramma, per intestazione e favicon. "full": logo circolare completo.
+export default function Logo({ variant = "mark", dark = false, className }: { variant?: "mark" | "full"; dark?: boolean; className?: string }) {
+  const src = `/logo/sl-${variant === "full" ? "logo" : "mark"}${dark ? "-scuro" : ""}.svg`;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" aria-hidden="true" className={className} width={variant === "full" ? 1000 : 670} height={variant === "full" ? 1000 : 610} />;
 }

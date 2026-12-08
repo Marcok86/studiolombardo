@@ -11,11 +11,13 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <p className="big">Studio Tecnico <em>Lombardo</em></p>
+        <div className="f-top">
+          <Logo variant="full" dark className="f-logo" />
+          <p className="big">Il tuo immobile, <em>in buone mani</em>.</p>
+        </div>
         <div className="fg">
           <div className="f-brand">
             <Link className="brand" href="/" aria-label="Studio Tecnico Lombardo, pagina iniziale">
-              <Logo />
               <span><b>Studio Tecnico Lombardo</b><small>Geometri · Locate Varesino (CO)</small></span>
             </Link>
             <p>Progettazione, pratiche, cantiere e rilievi con un solo referente. Como e Varese in presenza, tutta Italia per i servizi a distanza.</p>

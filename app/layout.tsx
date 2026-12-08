@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "it_IT", siteName: SITE.name, images: [{ url: "/img/og.jpg", width: 1200, height: 630, alt: "Studio Tecnico Lombardo" }] },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.svg" }
+  icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" }
 };
 
 export const viewport: Viewport = { themeColor: "#F4F1EC", width: "device-width", initialScale: 1 };
@@ -28,6 +28,7 @@ const org = {
   telephone: SITE.phoneHref,
   email: SITE.email,
   image: SITE.url + "/img/og.jpg",
+  logo: SITE.url + "/logo/sl-logo.png",
   foundingDate: String(SITE.founded),
   founder: { "@type": "Person", name: "Marco Lombardo", jobTitle: "Geometra", hasCredential: SITE.albo },
   address: { "@type": "PostalAddress", streetAddress: SITE.street, postalCode: SITE.postalCode, addressLocality: SITE.city, addressRegion: SITE.province, addressCountry: "IT" },
