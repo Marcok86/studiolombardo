@@ -6,14 +6,13 @@ import { METODO, REGOLE } from "@/lib/metodo";
 import { findService } from "@/lib/pages";
 import { SITE, breadcrumbLd } from "@/lib/site";
 import { resp } from "@/lib/immagini";
+import { didascaliaImmagine } from "@/lib/immagini-editoriali";
 
 export const metadata: Metadata = {
   title: "Il metodo",
   description: "Otto passaggi, dall'analisi documentale e dal rilievo 3D fino a cantiere e agibilità. Incarico scritto, compenso per fasi, spese dichiarate prima.",
   alternates: { canonical: "/metodo" }
 };
-
-const didascalia = (src: string) => (src.startsWith("/img/ctx/") ? "Immagine illustrativa" : "Render di progetto");
 
 export default function Metodo() {
   const howto = {
@@ -48,7 +47,7 @@ export default function Metodo() {
                 <figure>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img {...resp(p.img.replace(".webp", "-m.webp"), "(max-width: 900px) calc(100vw - 66px), 45vw")} alt={p.alt} loading={i < 2 ? "eager" : "lazy"} width={1100} height={740} />
-                  <figcaption>{didascalia(p.img)}</figcaption>
+                  <figcaption>{didascaliaImmagine(p.img)}</figcaption>
                 </figure>
                 <div className="mp-b">
                   <span className="n">{String(i + 1).padStart(2, "0")} / {String(METODO.length).padStart(2, "0")}</span>

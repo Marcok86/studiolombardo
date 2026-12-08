@@ -1,8 +1,10 @@
+import { FOTO_RILIEVO_SLAM } from "./immagini-editoriali";
+
 // Cosa comprende l'incarico, servizio per servizio.
 // Ricavato dai preventivi di incarico dello Studio (C:\STUDIO GESTIONALE\Parcelle 2026): stesse fasi, stesse esclusioni,
 // riscritte per chi non è del mestiere. Nessun dato di clienti o importi.
 export type Fase = { t: string; d: string; p?: string[] };
-export type Incarico = { fasi: Fase[]; aParte: string[]; foto?: { src: string; alt: string } };
+export type Incarico = { fasi: Fase[]; aParte: string[]; foto?: { src: string; alt: string; didascalia?: string } };
 
 const RICERCHE: Fase = {
   t: "Ricerche documentali e accesso agli atti",
@@ -170,7 +172,7 @@ export const INCARICHI: Record<string, Incarico> = {
       { ...APE, d: "Per ogni unità da trasferire, tramite certificatore accreditato e indipendente." }
     ],
     aParte: ["Pratiche di sanatoria, se le difformità non rientrano nelle tolleranze", "Diritti per l'accesso agli atti e oneri catastali"],
-    foto: { src: "/img/ctx/rilievo-slam.webp", alt: "Rilievo con laser scanner SLAM dello stato di fatto" }
+    foto: FOTO_RILIEVO_SLAM
   },
   "due-diligence-immobiliare": {
     fasi: [
@@ -183,7 +185,7 @@ export const INCARICHI: Record<string, Incarico> = {
       { t: "Fattibilità e costi dell'intervento", d: "Per chi investe: cosa si può fare sull'immobile, quanto costa e in quali tempi." }
     ],
     aParte: ["Sanatorie e titoli edilizi conseguenti alla verifica", "APE delle singole unità, se richiesti"],
-    foto: { src: "/img/ctx/rilievo-slam.webp", alt: "Rilievo con laser scanner SLAM per la due diligence" }
+    foto: FOTO_RILIEVO_SLAM
   },
   "sanatoria-edilizia": {
     fasi: [

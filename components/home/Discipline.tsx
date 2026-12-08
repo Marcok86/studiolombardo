@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AREE } from "@/lib/aree";
 import { findService } from "@/lib/pages";
 import { resp } from "@/lib/immagini";
+import { didascaliaImmagine } from "@/lib/immagini-editoriali";
 
 // Le quattro discipline come schede: immagine, numero, titolo, frase e le voci principali.
 export default function Discipline() {
@@ -12,8 +13,7 @@ export default function Discipline() {
           <figure className="im">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img {...resp(a.img, "(max-width: 600px) calc(100vw - 40px), (max-width: 1080px) 50vw, 25vw")} alt={a.alt} loading="lazy" width={1100} height={740} />
-            {/* didascalia onesta (DESIGN.md): le immagini generate sono illustrative, i render sono dei progetti dello Studio */}
-            <figcaption>{a.img.startsWith("/img/ctx/") ? "Immagine illustrativa" : "Render di progetto"}</figcaption>
+            <figcaption>{a.didascalia ?? didascaliaImmagine(a.img)}</figcaption>
           </figure>
           <div className="bd">
             <span className="n">{String(i + 1).padStart(2, "0")}</span>

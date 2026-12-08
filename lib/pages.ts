@@ -1,5 +1,6 @@
 import type { NeedId } from "./site";
 import { visibile } from "./bozze";
+import { FOTO_RILIEVO_SLAM } from "./immagini-editoriali";
 
 export type Faq = { q: string; a: string };
 export type ServicePage = {
@@ -214,8 +215,8 @@ export const SERVICES: ServicePage[] = [
       "Rilievi di edifici con laser scanner SLAM e GNSS RTK: nuvola di punti, piante, sezioni e prospetti in DWG. Anche per studi tecnici e imprese.",
     lead:
       "Acquisiamo interi edifici camminando con uno scanner laser palmare e li inquadriamo con il GNSS RTK. Consegniamo nuvola di punti ed elaborati CAD al livello di dettaglio concordato.",
-    image: "/img/ctx/rilievo-slam.webp",
-    imageAlt: "Rilievo con laser scanner SLAM palmare in un appartamento da ristrutturare",
+    image: FOTO_RILIEVO_SLAM.src,
+    imageAlt: FOTO_RILIEVO_SLAM.alt,
     area: "Lombardia; altre regioni su richiesta",
     motto: "Digitalizziamo la realtà per progettare su misure affidabili.",
     offerti: [{ items: [
