@@ -7,16 +7,19 @@ const PH = [
 
 export default function Metodo() {
   return (
-    <section className="band" id="metodo" aria-label="Il metodo">
+    <section className="band alt" id="metodo" aria-label="Il metodo">
       <div className="wrap">
-        <div className="ph">
-          <div><p className="eyebrow">Metodo</p><h2>Quattro passaggi, <em>un solo referente</em>.</h2></div>
-          <p>Dal primo sopralluogo alla consegna seguiamo ogni fase noi, così niente si perde tra un professionista e l&apos;altro.</p>
+        <div className="sh">
+          <p className="lab">03 — Metodo</p>
+          <div>
+            <h2>Quattro passaggi, <em>un solo referente</em>.</h2>
+            <p>Dal primo sopralluogo alla consegna seguiamo ogni fase noi, così niente si perde tra un professionista e l&apos;altro.</p>
+          </div>
         </div>
-        <div className="steps">
+        <div className="mt">
           {PH.map((p, j) => (
-            <div className="step rv" key={p[0]} style={{ transitionDelay: `${j * 70}ms` }}>
-              <small>0{j + 1}</small>
+            <div className="rv" key={p[0]} style={{ transitionDelay: `${j * 90}ms` }}>
+              <span className="n">0{j + 1}</span>
               <h3>{p[0]}</h3>
               <p>{p[1]}</p>
             </div>

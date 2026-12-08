@@ -56,7 +56,6 @@ export default function Nav() {
           </span>
         </Link>
         <nav className="links" aria-label="Principale">
-          <Link href="/#percorsi">Di cosa hai bisogno</Link>
           <div className="mega-w" onMouseEnter={enter} onMouseLeave={leave}>
             <button ref={megaBtn} className="mega-b" aria-expanded={mega} aria-controls="mega" onClick={(e) => (e.detail === 0 ? setMega((m) => !m) : setMega(true))}>
               Servizi <Ico k="chev" />
@@ -65,7 +64,7 @@ export default function Nav() {
               <div className="mega-in">
                 {AREE.map((a) => (
                   <div className="mega-col" key={a.id}>
-                    <Link className="mega-h" href={`/servizi#${a.id}`}><span className="dest-ic"><Ico k={a.icon} /></span>{a.title}</Link>
+                    <Link className="mega-h" href={`/servizi#${a.id}`}>{a.title}</Link>
                     {a.slugs.map((sl) => <Link key={sl} href={`/${sl}`}>{findService(sl)!.label}</Link>)}
                   </div>
                 ))}
@@ -79,7 +78,7 @@ export default function Nav() {
           <Link href="/lavori">Progetti</Link>
           <Link href="/rilievi-laser-scanner">Rilievi 3D</Link>
           <Link href="/studio">Lo Studio</Link>
-          <Link className="btn green" href={contatti}><span className="lg">Richiedi una consulenza</span><span className="sm">Contattaci</span></Link>
+          <Link className="btn green" href={contatti}>Contatti</Link>
         </nav>
         <button className="burger" aria-label={open ? "Chiudi il menu" : "Apri il menu"} aria-expanded={open} aria-controls="mmenu" onClick={() => setOpen((o) => !o)}>
           <Ico k={open ? "x" : "menu"} />
@@ -88,12 +87,11 @@ export default function Nav() {
 
       <div className="mmenu" id="mmenu" hidden={!open}>
         <nav aria-label="Menu" className="mm-in">
-          <Link className="mm-big" href="/#percorsi">Di cosa hai bisogno</Link>
           <p className="mm-l">Servizi</p>
           {AREE.map((a) => (
             <div className={`mm-acc${acc === a.id ? " on" : ""}`} key={a.id}>
               <button aria-expanded={acc === a.id} onClick={() => setAcc(acc === a.id ? null : a.id)}>
-                <span className="dest-ic"><Ico k={a.icon} /></span>{a.title}<Ico k="chev" className="chev" />
+                {a.title}<Ico k="chev" className="chev" />
               </button>
               {acc === a.id && (
                 <div className="mm-sub">
@@ -107,7 +105,7 @@ export default function Nav() {
           <Link className="mm-big" href="/studio">Lo Studio</Link>
           <div className="mm-cta">
             <Link className="btn green" href={contatti} onClick={() => setOpen(false)}>Richiedi una consulenza</Link>
-            <a className="btn glass" href={`tel:${SITE.phoneHref}`}><Ico k="tel" />{SITE.phone}</a>
+            <a className="btn ghost" href={`tel:${SITE.phoneHref}`}>Chiama {SITE.phone}</a>
           </div>
         </nav>
       </div>

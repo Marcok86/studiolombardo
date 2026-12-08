@@ -7,9 +7,9 @@ export default function ContactBand({ need, title = "Raccontaci il tuo immobile.
       <div className="wrap">
         <div className="cbox">
           <div className="info">
-            <p className="eyebrow" style={{ color: "#9FD8C4" }}>Contatti</p>
+            <p className="eyebrow">Contatti</p>
             <h2>{title}</h2>
-            <p>Tre passaggi, un minuto. Ti ricontattiamo con i passi da fare, i documenti utili e una proposta di incarico chiara.</p>
+            <p>Tre passaggi, un minuto. Ti ricontattiamo con i passi da fare, i documenti utili e una proposta di incarico scritta.</p>
             <dl>
               <dt>Telefono</dt><dd><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></dd>
               <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email.split("@")[0]}<wbr />@{SITE.email.split("@")[1]}</a></dd>

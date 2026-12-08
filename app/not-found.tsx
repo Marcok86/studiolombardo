@@ -6,7 +6,7 @@ export default function NotFound() {
       <div className="wrap" style={{ display: "block" }}>
         <h1>Questa pagina non esiste più.</h1>
         <p className="lead">Il sito è stato rinnovato e alcuni indirizzi sono cambiati.</p>
-        <div className="cta"><Link className="btn gold" href="/">Torna alla home</Link><Link className="btn ghost" href="/#percorsi">Di cosa hai bisogno?</Link></div>
+        <div className="cta"><Link className="btn gold" href="/">Torna alla home</Link><Link className="btn ghost" href="/servizi">I servizi</Link></div>
       </div>
     </section>
   );

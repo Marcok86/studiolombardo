@@ -23,7 +23,7 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
       <div className="cases">
         {progetti.map((p, pi) => (
           <article className="case rv" id={p.id} key={p.id}>
-            <button className="case-main" data-tilt onClick={() => setOpen({ p: pi, i: cur[pi] })} aria-label={`Apri la galleria: ${p.titolo}`}>
+            <button className="case-main" onClick={() => setOpen({ p: pi, i: cur[pi] })} aria-label={`Apri la galleria: ${p.titolo}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/img/lavori/${p.img[cur[pi]]}-m.webp`} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} width={1100} height={620} loading={pi < 1 ? "eager" : "lazy"} fetchPriority={pi < 1 ? "high" : "auto"} />
               <span className="case-n">{String(pi + 1).padStart(2, "0")}</span>

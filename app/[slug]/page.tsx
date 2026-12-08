@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES, findService, linkLabel } from "@/lib/pages";
 import { SITE } from "@/lib/site";
-import Split from "@/components/Split";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
@@ -68,15 +67,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="wrap">
           <div>
             <p className="crumb"><Link href="/">Home</Link> / <Link href={area ? `/servizi#${area.id}` : "/servizi"}>{area ? area.title : "Servizi"}</Link> / {s.label}</p>
-            <Split as="h1" text={s.title} />
+            <h1>{s.title}</h1>
             <p className="lead">{s.lead}</p>
             <div className="area">{s.area}</div>
-            <div className="cta">
-              <a className="btn gold" href="#contatti" data-need={s.need}>{s.promise}</a>
-              <a className="btn ghost" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
+            <div className="cta" style={{ alignItems: "center", gap: 28 }}>
+              <a className="btn gold" href="#contatti" data-need={s.need}>Richiedi una valutazione</a>
+              <a className="tl-link" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
             </div>
           </div>
-          <figure data-tilt>
+          <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.image} alt={s.imageAlt} />
             <figcaption>Render di progetto</figcaption>
@@ -95,11 +94,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="band">
         <div className="wrap svc">
-          <div className="reveal">
+          <div className="rv">
             <h2>Il problema</h2>
             {s.problem.map((p) => <p key={p}>{p}</p>)}
           </div>
-          <div className="reveal">
+          <div className="rv">
             <h2>Come lavoriamo</h2>
             <ol className="route num">
               {s.steps.map((st) => <li key={st[0]}><b>{st[0]}</b><span>{st[1]}</span></li>)}
@@ -110,11 +109,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap svc">
-          <div className="reveal">
+          <div className="rv">
             <h2>Cosa ottieni</h2>
             <ul className="outcome">{s.outcome.map((o) => <li key={o}>{o}</li>)}</ul>
           </div>
-          <div className="reveal">
+          <div className="rv">
             <h2>Per partire</h2>
             <p>Non serve avere tutto: ti diciamo noi cosa manca e come recuperarlo.</p>
             <div className="docs">{s.docs.map((d) => <span key={d}>{d}</span>)}</div>
@@ -123,16 +122,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="band" style={{ paddingTop: 0 }}>
-        <div className="wrap faq">
-          <Split text="Domande frequenti" />
+        <div className="wrap"><div className="faq">
+          <h2>Domande frequenti</h2>
           <Faq items={s.faqs} />
-        </div>
+        </div></div>
       </section>
 
       {caso && (
         <section className="band" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <Link className="svc-case" href={`/lavori#${caso.id}`} data-tilt>
+            <Link className="svc-case" href={`/lavori#${caso.id}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/img/lavori/${caso.img[0]}-m.webp`} alt={`Render di progetto: ${caso.titolo}, ${caso.luogo}`} loading="lazy" width={1100} height={620} />
               <span className="svc-case-b">
@@ -148,7 +147,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <h2 style={{ fontSize: "clamp(30px,3vw,42px)", marginBottom: 24 }}>Approfondisci</h2>
+          <div className="sh"><p className="lab">Approfondisci</p><div><h2>Servizi e guide <em>collegati</em>.</h2></div></div>
           <div className="rel">
             {s.related.map((r) => <Link key={r} href={`/${r}`}>{linkLabel(r)}<span>{r.startsWith("guide/") ? "Guida" : "Servizio"} →</span></Link>)}
           </div>

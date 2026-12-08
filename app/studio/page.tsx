@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
-import { Ico } from "@/components/HomeHero";
+import { Ico } from "@/components/Ico";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -64,7 +64,7 @@ export default function Studio() {
         <div className="wrap">
           <div className="ph"><div><p className="eyebrow">Persone</p><h2>Chi segue <em>il tuo incarico</em>.</h2></div><p>Uno studio strutturato attorno a responsabilità personali chiare e a una rete professionale affidabile: né un professionista isolato, né un&apos;organizzazione sovradimensionata.</p></div>
           <div className="ppl">
-            <article className="ppl-card rv" data-tilt>
+            <article className="ppl-card rv">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/marco.webp" alt="Geom. Marco Lombardo" width={800} height={1000} loading="lazy" />
               <div>
@@ -75,7 +75,7 @@ export default function Studio() {
                 <ul className="case-roles"><li>Progettazione</li><li>Direzione lavori</li><li>CSP/CSE</li><li>Due diligence</li><li>Rilievi SLAM e GNSS</li></ul>
               </div>
             </article>
-            <article className="ppl-card rv" data-tilt>
+            <article className="ppl-card rv">
               <span className="ppl-av" aria-hidden="true">JL</span>
               <div>
                 <p className="eyebrow">Pratiche e catasto</p>
@@ -85,7 +85,7 @@ export default function Studio() {
                 <ul className="case-roles"><li>Pratiche edilizie</li><li>Catasto DOCFA e PREGEO</li><li>Successioni e volture</li><li>Computi e quadri economici</li></ul>
               </div>
             </article>
-            <article className="ppl-card ppl-net rv" data-tilt>
+            <article className="ppl-card ppl-net rv">
               <span className="ppl-av" aria-hidden="true"><Ico k="gente" /></span>
               <div>
                 <p className="eyebrow">Rete</p>
@@ -102,7 +102,7 @@ export default function Studio() {
           <div className="ph"><div><p className="eyebrow">Principi</p><h2>Come <em>lavoriamo</em>.</h2></div></div>
           <div className="pr">
             {PRINCIPI.map(([k, t, d], i) => (
-              <div className="pr-card rv" data-tilt key={t} style={{ transitionDelay: `${i * 60}ms` }}>
+              <div className="pr-card rv" key={t} style={{ transitionDelay: `${i * 60}ms` }}>
                 <span className="dest-ic"><Ico k={k} /></span>
                 <b>{t}</b>
                 <span>{d}</span>

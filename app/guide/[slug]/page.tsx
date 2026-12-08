@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES, findGuide, findService } from "@/lib/pages";
 import { SITE } from "@/lib/site";
-import Split from "@/components/Split";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
@@ -48,7 +47,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="wrap" style={{ display: "block" }}>
           <div className="article" style={{ margin: 0 }}>
             <p className="crumb"><Link href="/">Home</Link> / Guide</p>
-            <Split as="h1" text={g.title} />
+            <h1>{g.title}</h1>
             <p className="lead">{g.lead}</p>
             <div className="byline"><span>Di Geom. Marco Lombardo</span><span>Ultima revisione: {fmt(g.updated)}</span></div>
           </div>

@@ -11,6 +11,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap">
+        <p className="big">Studio Tecnico <em>Lombardo</em></p>
         <div className="fg">
           <div className="f-brand">
             <Link className="brand" href="/" aria-label="Studio Tecnico Lombardo, pagina iniziale">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Aree from "@/components/Aree";
+import Indice from "@/components/home/Indice";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
 import { AREE } from "@/lib/aree";
@@ -26,7 +26,7 @@ export default function Servizi() {
       <section className="subhero st-hero">
         <div className="wrap" style={{ display: "block" }}>
           <p className="crumb"><Link href="/">Home</Link> / Servizi</p>
-          <h1>Servizi tecnici per l&apos;edilizia, <em>a 360°</em>.</h1>
+          <h1>Servizi tecnici per l&apos;edilizia, <em>con un solo referente</em>.</h1>
           <p className="lead" style={{ maxWidth: "42em" }}>Sei aree, quattordici servizi, un solo referente. Ogni scheda spiega il problema, come lavoriamo, cosa serve per partire e cosa ottieni alla fine. Le prestazioni specialistiche (strutture, impianti, energia) le coordiniamo con professionisti qualificati.</p>
           <nav className="area-jump" aria-label="Vai all'area">
             {AREE.map((a) => <a key={a.id} href={`#${a.id}`}>{a.title}</a>)}
@@ -35,8 +35,8 @@ export default function Servizi() {
       </section>
       <section className="band" style={{ paddingTop: 16 }}>
         <div className="wrap">
-          <Aree full />
-          <div className="area-help glassy">
+          <Indice full />
+          <div className="area-help">
             <div>
               <b>Non sai da quale servizio partire?</b>
               <span>Descrivi l&apos;immobile e l&apos;obiettivo: ti indichiamo noi il percorso, i documenti utili e i tempi.</span>
