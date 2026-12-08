@@ -125,7 +125,7 @@ export default function Studio() {
               <li><b>Controllo del dato</b>metriche di qualità e relazione tecnica per ogni rilievo topografico</li>
               <li><b>Restituzione</b>nuvola di punti .LAS/.E57, piante, sezioni e prospetti DWG</li>
             </ul>
-            <div className="cta"><Link className="btn green" href="/rilievi-laser-scanner">I rilievi 3D</Link><Link className="btn ghost" href="/rilievo-topografico-gnss" style={{ color: "#EEF3F0" }}>Topografia GNSS</Link></div>
+            <div className="cta"><Link className="btn gold" href="/rilievi-laser-scanner">I rilievi 3D</Link><Link className="btn ghost" href="/rilievo-topografico-gnss" style={{ color: "#EEF3F0" }}>Topografia GNSS</Link></div>
           </div>
           <div className="st-where">
             <p className="eyebrow">Dove siamo</p>

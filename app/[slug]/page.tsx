@@ -11,6 +11,10 @@ import { PROGETTI } from "@/lib/progetti";
 import { AREE } from "@/lib/aree";
 import { INCARICHI } from "@/lib/incarichi";
 import { resp } from "@/lib/immagini";
+import { SCHEDE } from "@/lib/schede";
+import { visibile } from "@/lib/bozze";
+import { RILIEVO_PASSI } from "@/lib/rilievo";
+import RilievoPassi from "@/components/RilievoPassi";
 
 // Progetto del portfolio da mostrare in fondo a ciascun servizio, quando pertinente.
 const CASO: Record<string, string> = {
@@ -50,6 +54,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const caso = PROGETTI.find((p) => p.id === CASO[s.slug]);
   const inc = INCARICHI[s.slug];
   const foto = inc?.foto && inc.foto.src !== s.image ? inc.foto : null;
+  const sk = SCHEDE[s.slug] && visibile(SCHEDE[s.slug].validato) ? SCHEDE[s.slug] : null;
+  const passi = s.slug === "rilievi-laser-scanner" && visibile(RILIEVO_PASSI.validato) ? RILIEVO_PASSI : null;
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -123,6 +129,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {sk && (
+        <section className="band" style={{ paddingTop: 0 }} id="in-breve">
+          <div className="wrap">
+            {!sk.validato && <p className="bozza">Bozza da validare · visibile solo in anteprima</p>}
+            <div className="sk3">
+              <div className="rv"><h3>A chi si rivolge</h3><ul>{sk.perChi.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div className="rv"><h3>Quando serve</h3><ul>{sk.quando.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div className="rv"><h3>Cosa rischi se aspetti</h3><ul>{sk.rischi.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {s.offerti && (
         <section className="band alt" id="prestazioni">
           <div className="wrap">
@@ -150,6 +169,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <figcaption>{didascalia(foto.src)} · {foto.alt}</figcaption>
         </figure>
       )}
+
+      {passi && <RilievoPassi passi={passi} />}
 
       {inc && (
         <section className="band" id="incarico">
@@ -184,7 +205,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      <section className="band" style={inc ? { paddingTop: 0 } : undefined}>
+      {sk && (
+        <section className="band" style={inc ? { paddingTop: 0 } : undefined} id="consegne">
+          <div className="wrap">
+            {!sk.validato && <p className="bozza">Bozza da validare · visibile solo in anteprima</p>}
+            <div className="svc">
+              <div className="rv">
+                <h2>Cosa ti consegniamo</h2>
+                <ul className="outcome">{sk.consegne.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+              <div className="rv">
+                <h2>Tempi e costi dipendono da</h2>
+                <ul className="tc">{sk.tempiCosti.map((x) => <li key={x}>{x}</li>)}</ul>
+                <p className="tc-n">Li valutiamo sul tuo caso e li scriviamo nel preventivo d&apos;incarico, prima di iniziare.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="band" style={inc || sk ? { paddingTop: 0 } : undefined}>
         <div className="wrap svc">
           <div className="rv">
             <h2>Per partire</h2>
@@ -195,7 +235,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2>Il primo passo</h2>
             <p>Raccontaci l&apos;immobile e l&apos;obiettivo. Ti rispondiamo con il percorso, i documenti utili e un preventivo d&apos;incarico scritto.</p>
             <div className="cta" style={{ alignItems: "center", gap: 28 }}>
-              <a className="btn green" href="#contatti" data-need={s.need}>Richiedi una valutazione</a>
+              <a className="btn gold" href="#contatti" data-need={s.need}>Richiedi una valutazione</a>
               <a className="tl-link" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
             </div>
           </div>
@@ -212,7 +252,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {caso && (
         <section className="band" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <Link className="svc-case" href={`/lavori#${caso.id}`}>
+            <Link className="svc-case" href={`/lavori/${caso.id}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img {...resp(`/img/lavori/${caso.img[0]}-m.webp`, "(max-width: 800px) calc(100vw - 40px), 58vw")} alt={`Render di progetto: ${caso.titolo}, ${caso.luogo}`} loading="lazy" width={1100} height={620} />
               <span className="svc-case-b">

@@ -4,6 +4,8 @@ import { Ico } from "./Ico";
 import { SITE } from "@/lib/site";
 import { GUIDES } from "@/lib/pages";
 import { AREE } from "@/lib/aree";
+import { PROFESSIONISTI } from "@/lib/professionisti";
+import { visibile } from "@/lib/bozze";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -33,11 +35,13 @@ export default function Footer() {
           <div>
             <b>Guide</b>
             {GUIDES.map((g) => <Link key={g.slug} href={`/guide/${g.slug}`}>{g.title}</Link>)}
+            <Link href="/guide" className="f-all">Tutte le guide →</Link>
           </div>
           <div>
             <b>Studio</b>
             <Link href="/studio">Lo Studio</Link>
             <Link href="/metodo">Il metodo</Link>
+            {visibile(PROFESSIONISTI.validato) && <Link href="/professionisti">Per i professionisti</Link>}
             <Link href="/lavori">Progetti</Link>
             <Link href="/rilievi-laser-scanner">Rilievi 3D</Link>
             <Link href="/#contatti">Contatti</Link>
