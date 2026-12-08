@@ -6,6 +6,8 @@ import { METODO } from "@/lib/metodo";
 // Il metodo in otto passaggi: passando su un passaggio cambia l'immagine e si apre la descrizione breve.
 export default function Metodo() {
   const [a, setA] = useState(0);
+  const [seen, setSeen] = useState<number[]>([0]); // carichiamo solo le immagini dei passaggi già toccati
+  const show = (k: number) => { setA(k); setSeen((v) => (v.includes(k) ? v : [...v, k])); };
   return (
     <section className="band" id="metodo" aria-label="Il metodo">
       <div className="wrap">
@@ -18,7 +20,7 @@ export default function Metodo() {
         </div>
         <div className="mx">
           <figure className="mx-fig">
-            {METODO.map((p, k) => (
+            {METODO.map((p, k) => seen.includes(k) && (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={p.id} src={p.img.replace(".webp", "-m.webp")} alt={p.alt} className={k === a ? "on" : ""} loading="lazy" aria-hidden={k !== a} />
             ))}
@@ -28,7 +30,7 @@ export default function Metodo() {
           <ol>
             {METODO.map((p, k) => (
               <li key={p.id} className={k === a ? "on" : ""}>
-                <Link href={`/metodo#${p.id}`} onMouseEnter={() => setA(k)} onFocus={() => setA(k)}>
+                <Link href={`/metodo#${p.id}`} onMouseEnter={() => show(k)} onFocus={() => show(k)}>
                   <b>{String(k + 1).padStart(2, "0")}</b>
                   <h3>{p.t}</h3>
                   <span>{p.short.split(",")[0].replace(/\.$/, "")}</span>

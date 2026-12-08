@@ -13,6 +13,11 @@ const SLIDES = [
 export default function EdHero() {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [ready, setReady] = useState(false); // le altre immagini si caricano dopo la prima, per non appesantire l'apertura
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
   useEffect(() => {
     if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 7000);
@@ -23,10 +28,10 @@ export default function EdHero() {
     <>
       <section className="hx" aria-label="Presentazione">
         <div className="hx-img">
-          {SLIDES.map((x, k) => (
+          {SLIDES.map((x, k) => (k === 0 || ready || k === i) && (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={x.src} src={`/img/lavori/${x.src}.webp`} alt={`Render di progetto: ${x.t}, ${x.l}`} className={k === i ? "on" : ""}
-              fetchPriority={k === 0 ? "high" : "low"} loading={k === 0 ? "eager" : "lazy"} aria-hidden={k !== i} />
+              fetchPriority={k === 0 ? "high" : "low"} aria-hidden={k !== i} />
           ))}
         </div>
         <div className="wrap">
