@@ -4,12 +4,11 @@ import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
 import { METODO, REGOLE } from "@/lib/metodo";
 import { findService } from "@/lib/pages";
-import { SITE } from "@/lib/site";
+import { SITE, breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Il metodo",
-  description:
-    "Come lavora lo Studio Tecnico Lombardo: otto passaggi dall'analisi documentale al rilievo 3D, dal progetto ai costi, dalle autorizzazioni al cantiere fino all'agibilità. Incarico scritto, compenso per fasi.",
+  description: "Otto passaggi, dall'analisi documentale e dal rilievo 3D fino a cantiere e agibilità. Incarico scritto, compenso per fasi, spese dichiarate prima.",
   alternates: { canonical: "/metodo" }
 };
 
@@ -26,6 +25,7 @@ export default function Metodo() {
   return (
     <>
       <JsonLd data={howto} />
+      <JsonLd data={breadcrumbLd([["Home", "/"], ["Il metodo", "/metodo"]])} />
       <section className="subhero st-hero">
         <div className="wrap" style={{ display: "block" }}>
           <p className="crumb"><Link href="/">Home</Link> / Il metodo</p>

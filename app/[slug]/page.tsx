@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES, findService, linkLabel } from "@/lib/pages";
-import { SITE } from "@/lib/site";
+import { SITE, pageTitle } from "@/lib/site";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = findService((await params).slug);
   if (!s) return {};
   return {
-    title: { absolute: `${s.metaTitle} · Studio Tecnico Lombardo` },
+    title: { absolute: pageTitle(s.metaTitle) },
     description: s.metaDescription,
     alternates: { canonical: `/${s.slug}` },
     openGraph: { title: s.metaTitle, description: s.metaDescription, url: `/${s.slug}`, images: [{ url: s.image }] }

@@ -5,11 +5,11 @@ import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
 import { AREE } from "@/lib/aree";
 import { findService } from "@/lib/pages";
-import { SITE } from "@/lib/site";
+import { SITE, breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Servizi",
-  description: "Progettazione e sviluppo, rilievi laser SLAM e GNSS, conformità, sanatorie e pratiche, paesaggistica e PGT, direzione lavori, sicurezza, computi ed energia: i servizi dello Studio Tecnico Lombardo.",
+  description: "Progettazione, rilievi laser SLAM e GNSS, conformità e sanatorie, pratiche, paesaggistica e PGT, direzione lavori, sicurezza, computi ed energia.",
   alternates: { canonical: "/servizi" }
 };
 
@@ -24,6 +24,7 @@ export default function Servizi() {
   return (
     <>
       <JsonLd data={list} />
+      <JsonLd data={breadcrumbLd([["Home", "/"], ["Servizi", "/servizi"]])} />
       <section className="subhero st-hero">
         <div className="wrap" style={{ display: "block" }}>
           <p className="crumb"><Link href="/">Home</Link> / Servizi</p>

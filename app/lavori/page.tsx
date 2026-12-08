@@ -3,16 +3,19 @@ import Link from "next/link";
 import Galleria from "@/components/Galleria";
 import ContactBand from "@/components/ContactBand";
 import { PROGETTI } from "@/lib/progetti";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Progetti e interventi",
-  description: "Nuove costruzioni, ville, recuperi di sottotetti e ristrutturazioni progettati dallo Studio Tecnico Lombardo: esigenza, ruolo dello Studio e render di progetto.",
+  description: "Nuove costruzioni, ville, recuperi di sottotetti e ristrutturazioni dello Studio Tecnico Lombardo: esigenza, ruolo dello Studio e render di progetto.",
   alternates: { canonical: "/lavori" }
 };
 
 export default function Lavori() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([["Home", "/"], ["Progetti", "/lavori"]])} />
       <section className="subhero lv-hero">
         <div className="wrap" style={{ display: "block" }}>
           <p className="eyebrow">Progetti e interventi</p>

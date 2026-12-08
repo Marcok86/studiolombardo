@@ -57,6 +57,8 @@ export default function ScanViewer() {
     let R: THREE.WebGLRenderer;
     try { R = new THREE.WebGLRenderer({ canvas: cv.current!, antialias: true, alpha: true }); } catch { return; }
     const { n, pos, col, inten } = buildCloud();
+    // sincronizza l'etichetta con la nuvola appena generata dentro il contesto WebGL (sistema esterno)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCount(n.toLocaleString("it-IT") + " punti");
     const G = new THREE.BufferGeometry();
     G.setAttribute("position", new THREE.BufferAttribute(pos, 3));

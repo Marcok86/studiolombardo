@@ -12,6 +12,8 @@ export default function StickyCta() {
   useEffect(() => {
     let formOn = false;
     const f = document.getElementById("contatti");
+    // dipende dalla presenza del modulo nella pagina, leggibile solo dopo il montaggio
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHref(f ? "#contatti" : "/#contatti");
     const io = f && "IntersectionObserver" in window ? new IntersectionObserver(([e]) => { formOn = e.isIntersecting; on(); }, { threshold: 0.05 }) : null;
     if (io && f) io.observe(f);

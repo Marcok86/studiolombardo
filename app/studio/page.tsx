@@ -3,11 +3,11 @@ import Link from "next/link";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
 import { Ico } from "@/components/Ico";
-import { SITE } from "@/lib/site";
+import { SITE, breadcrumbLd } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Lo Studio",
-  description: "Studio Tecnico Lombardo, Locate Varesino (CO): geometri dal 2008, Studio dal 2014. Persone, metodo, strumentazione e rete di collaboratori interni ed esterni.",
+  description: "Studio Tecnico Lombardo, Locate Varesino (CO): geometri dal 2008, Studio dal 2014. Persone, metodo, strumentazione e collaboratori interni ed esterni.",
   alternates: { canonical: "/studio" }
 };
 
@@ -38,6 +38,7 @@ export default function Studio() {
   return (
     <>
       <JsonLd data={person} />
+      <JsonLd data={breadcrumbLd([["Home", "/"], ["Lo Studio", "/studio"]])} />
       <section className="subhero st-hero">
         <div className="wrap" style={{ display: "block" }}>
           <p className="crumb"><Link href="/">Home</Link> / Lo Studio</p>
@@ -101,9 +102,8 @@ export default function Studio() {
         <div className="wrap">
           <div className="ph"><div><p className="eyebrow">Principi</p><h2>Come <em>lavoriamo</em>.</h2></div></div>
           <div className="pr">
-            {PRINCIPI.map(([k, t, d], i) => (
+            {PRINCIPI.map(([, t, d], i) => (
               <div className="pr-card rv" key={t} style={{ transitionDelay: `${i * 60}ms` }}>
-                <span className="dest-ic"><Ico k={k} /></span>
                 <b>{t}</b>
                 <span>{d}</span>
               </div>

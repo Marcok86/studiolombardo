@@ -30,9 +30,9 @@ export const SERVICES: ServicePage[] = [
     label: "Stato legittimo e conformità",
     promise: "Compra, vendi o trasforma un immobile senza sorprese",
     title: "Stato legittimo e conformità, prima di comprare, vendere o ristrutturare",
-    metaTitle: "Verifica dello stato legittimo e della conformità urbanistica e catastale",
+    metaTitle: "Verifica dello stato legittimo e conformità dell'immobile",
     metaDescription:
-      "Accesso agli atti, visure storiche, rilievo e confronto tra stato di fatto, titoli edilizi e catasto. Relazione scritta sulle difformità e sulle strade per regolarizzarle.",
+      "Accesso agli atti, visure storiche, rilievo e confronto tra stato di fatto, titoli e catasto. Relazione scritta su difformità e regolarizzazione.",
     lead:
       "Una difformità scoperta dopo il preliminare costa tempo, soldi e a volte la vendita. Ricostruiamo la storia dell'immobile, lo misuriamo e confrontiamo realtà, titoli edilizi e catasto: ti diciamo per iscritto cosa è in regola e cosa no.",
     image: "/img/ctx/documenti.webp",
@@ -83,9 +83,9 @@ export const SERVICES: ServicePage[] = [
     label: "Sanatorie e difformità",
     promise: "Risolvi le irregolarità del tuo immobile",
     title: "Sanatoria edilizia e regolarizzazione delle difformità",
-    metaTitle: "Sanatoria edilizia e difformità: come regolarizzare un immobile",
+    metaTitle: "Sanatoria edilizia: come regolarizzare le difformità",
     metaDescription:
-      "Ricostruiamo lo stato legittimo, classifichiamo le difformità e scegliamo la procedura percorribile: tolleranze, accertamento di conformità, aggiornamento catastale.",
+      "Ricostruiamo lo stato legittimo, classifichiamo le difformità e scegliamo la procedura: tolleranze, accertamento di conformità, catasto.",
     lead:
       "Non tutte le difformità sono uguali. Alcune rientrano nelle tolleranze, altre si regolarizzano con una pratica, altre vanno rimosse. Prima di tutto capiamo con precisione in quale caso sei.",
     image: "/img/complesso.webp",
@@ -132,9 +132,9 @@ export const SERVICES: ServicePage[] = [
     label: "Ristrutturare casa",
     promise: "Ristruttura con un solo referente, dal progetto alle chiavi",
     title: "Ristrutturare casa: progetto, pratiche e direzione lavori",
-    metaTitle: "Ristrutturazione casa: progetto, CILA, SCIA e direzione lavori",
+    metaTitle: "Ristrutturare casa: progetto, CILA, SCIA e direzione lavori",
     metaDescription:
-      "Un solo referente per ristrutturare: verifica dello stato legittimo, progetto, titolo edilizio (CILA, SCIA, permesso), direzione lavori, sicurezza e chiusura pratiche.",
+      "Un solo referente per ristrutturare: stato legittimo, progetto, CILA o SCIA, direzione lavori, sicurezza e chiusura delle pratiche.",
     lead:
       "Prima di disegnare verifichiamo cosa è legittimo e cosa permette il piano del tuo Comune. Poi scegliamo il titolo edilizio giusto e seguiamo il cantiere fino al catasto aggiornato.",
     image: "/img/gallarate.webp",
@@ -172,7 +172,7 @@ export const SERVICES: ServicePage[] = [
     title: "Costruire una casa o una villa, dal lotto alle chiavi",
     metaTitle: "Costruire casa o villa: progetto, permessi, costi e cantiere",
     metaDescription:
-      "Verifica del lotto, progetto, permesso di costruire, stima dei costi da computi reali, direzione lavori e sicurezza. Un solo referente, dal lotto alle chiavi.",
+      "Verifica del lotto, progetto, permesso di costruire, stima dei costi da computi reali, direzione lavori e sicurezza. Un solo referente.",
     lead:
       "Prima di comprare il terreno o firmare con un'impresa, capiamo cosa si può costruire e quanto costa davvero. Poi progettiamo, otteniamo i permessi e seguiamo il cantiere.",
     image: "/img/hero.webp",
@@ -210,7 +210,7 @@ export const SERVICES: ServicePage[] = [
     title: "Rilievi laser scanner 3D SLAM, nuvole di punti e restituzione CAD",
     metaTitle: "Rilievo laser scanner SLAM e nuvola di punti",
     metaDescription:
-      "Rilievi di edifici con scanner laser palmare SLAM e topografia GNSS RTK: nuvola di punti, piante, sezioni, prospetti DWG. Anche per studi tecnici e imprese.",
+      "Rilievi di edifici con laser scanner SLAM e GNSS RTK: nuvola di punti, piante, sezioni e prospetti in DWG. Anche per studi tecnici e imprese.",
     lead:
       "Acquisiamo interi edifici camminando con uno scanner laser palmare e li inquadriamo con il GNSS RTK. Consegniamo nuvola di punti ed elaborati CAD al livello di dettaglio concordato.",
     image: "/img/ctx/rilievo-slam.webp",
@@ -262,7 +262,7 @@ export const SERVICES: ServicePage[] = [
     label: "Successioni",
     promise: "Eredita un immobile in regola, senza spostarti",
     title: "Successione con immobili: dichiarazione, volture e catasto",
-    metaTitle: "Successione con immobili e volture catastali, anche a distanza",
+    metaTitle: "Successione con immobili e volture catastali",
     metaDescription:
       "Dichiarazione di successione, volture catastali e verifica della conformità degli immobili ereditati. Gestita anche a distanza in tutta Italia.",
     lead:
@@ -300,7 +300,7 @@ export const SERVICES: ServicePage[] = [
     title: "Due diligence immobiliare per chi compra, vende o investe",
     metaTitle: "Due diligence immobiliare tecnica e vendor due diligence",
     metaDescription:
-      "Verifiche ipocatastali, rilievo laser scanner e GNSS, stato legittimo, regolarizzazioni catastali e relazione di conformità per il rogito. Anche vendor due diligence prima della vendita.",
+      "Verifiche ipocatastali, rilievo laser e GNSS, stato legittimo e relazione di conformità per il rogito. Anche vendor due diligence prima di vendere.",
     lead:
       "Per privati, società e investitori: prima di firmare ricostruiamo la situazione tecnica dell'immobile e ti diciamo dove sono i rischi. Per chi vende, prepariamo l'immobile prima di metterlo sul mercato.",
     image: "/img/complesso.webp",
@@ -349,7 +349,7 @@ export const SERVICES: ServicePage[] = [
     title: "Rilievo topografico del terreno con GNSS RTK",
     metaTitle: "Rilievo topografico e piano quotato con GNSS RTK",
     metaDescription:
-      "Rilievi planoaltimetrici di lotti e terreni con ricevitori GNSS RTK collegati alla rete SPIN3: piano quotato in DWG, coordinate e report di qualità punto per punto.",
+      "Rilievi plano-altimetrici di lotti e terreni con GNSS RTK sulla rete SPIN3: piano quotato in DWG e precisione documentata punto per punto.",
     lead:
       "Misuriamo lotti, terreni e aree esterne con ricevitori GNSS RTK collegati alla rete di stazioni permanenti. Consegniamo il piano quotato in DWG e, per ogni punto, la precisione ottenuta.",
     image: "/img/ctx/gnss-lotto.webp",
@@ -447,7 +447,7 @@ export const SERVICES: ServicePage[] = [
     title: "Perizie tecniche e stime del valore degli immobili",
     metaTitle: "Perizia di stima immobiliare e perizie tecniche",
     metaDescription:
-      "Stime del valore di mercato, perizie su difetti, infiltrazioni e danni, consulenze tecniche di parte. Relazione motivata con metodo, fonti e limiti dichiarati.",
+      "Stime del valore di mercato, perizie su difetti, infiltrazioni e danni, consulenze di parte. Relazione con metodo, fonti e limiti dichiarati.",
     lead:
       "Ti diamo una relazione motivata: cosa abbiamo verificato, con quale metodo, che cosa ne risulta e quali sono i limiti. Prima di iniziare chiariamo a cosa servirà il documento.",
     image: "/img/interni-tradate.webp",
@@ -492,9 +492,9 @@ export const SERVICES: ServicePage[] = [
     label: "Studio distributivo",
     promise: "Scopri come trasformare i tuoi spazi prima di ristrutturare",
     title: "Studio distributivo dell'appartamento",
-    metaTitle: "Studio distributivo appartamento: nuova disposizione degli spazi",
+    metaTitle: "Studio distributivo dell'appartamento prima di ristrutturare",
     metaDescription:
-      "Hai appena acquistato casa o vuoi ripensare gli spazi? Studio preliminare con una o più alternative di distribuzione, vincoli da verificare e passi successivi.",
+      "Hai appena comprato casa o vuoi ripensare gli spazi? Una o più alternative di distribuzione, con i vincoli da verificare e i passi successivi.",
     lead:
       "Ti proponiamo una o più alternative di distribuzione degli spazi, con i criteri che le guidano e i vincoli da verificare. È il punto di partenza per decidere, prima di impegnarti nella ristrutturazione.",
     image: "/img/gallarate-linee.webp",
@@ -528,9 +528,9 @@ export const SERVICES: ServicePage[] = [
     label: "Stima dei costi",
     promise: "Conosci il budget della ristrutturazione prima di chiedere preventivi",
     title: "Stima dei costi di ristrutturazione",
-    metaTitle: "Stima costi ristrutturazione casa: quadro per categorie di lavori",
+    metaTitle: "Stima dei costi di ristrutturazione per categorie di lavori",
     metaDescription:
-      "Quadro preliminare dei costi di ristrutturazione per categorie di lavori, con ipotesi dichiarate e intervallo realistico. Basato su computi di cantieri reali della zona.",
+      "Quadro preliminare dei costi di ristrutturazione per categorie di lavori, con ipotesi dichiarate, basato su computi di cantieri reali.",
     lead:
       "Prima di chiedere preventivi alle imprese, ti diamo un quadro dei costi per categorie di lavori, con le ipotesi su cui si basa e un intervallo realistico.",
     image: "/img/azzate-linee.webp",
@@ -566,7 +566,7 @@ export const SERVICES: ServicePage[] = [
     title: "Direzione lavori e gestione tecnica del cantiere",
     metaTitle: "Direzione lavori per ristrutturazioni e nuove costruzioni",
     metaDescription:
-      "Cronoprogramma, sopralluoghi documentati, controllo di materiali e lavorazioni, coordinamento di imprese e impiantisti, verifica dei SAL, varianti e chiusura del cantiere.",
+      "Cronoprogramma, sopralluoghi documentati, controllo di materiali e lavorazioni, verifica dei SAL e chiusura del cantiere.",
     lead:
       "Il direttore dei lavori è il tuo tecnico in cantiere: verifica che le opere corrispondano al progetto, al capitolato e al contratto, coordina imprese e impiantisti e ti dice cosa pagare e quando.",
     image: "/img/ctx/cantiere-appartamento.webp",
@@ -619,9 +619,9 @@ export const SERVICES: ServicePage[] = [
     label: "Coordinamento sicurezza",
     promise: "Un cantiere organizzato e in regola con il D.Lgs. 81/2008",
     title: "Coordinamento della sicurezza nei cantieri, in progettazione ed esecuzione",
-    metaTitle: "Coordinatore della sicurezza CSP e CSE, PSC e notifica preliminare",
+    metaTitle: "Coordinatore della sicurezza CSP e CSE nei cantieri",
     metaDescription:
-      "Coordinamento della sicurezza in progettazione ed esecuzione: PSC, stima dei costi della sicurezza, fascicolo dell'opera, notifica preliminare, verifica dei POS, sopralluoghi e verbali.",
+      "Coordinamento della sicurezza in progettazione ed esecuzione: PSC, fascicolo dell'opera, notifica preliminare, verifica dei POS e verbali.",
     lead:
       "Quando in cantiere lavorano più imprese, anche in momenti diversi, il committente deve nominare un coordinatore per la sicurezza. Assumiamo il ruolo in progettazione e in esecuzione, con documenti e sopralluoghi tracciati.",
     image: "/img/ctx/sicurezza-cantiere.webp",
@@ -672,9 +672,9 @@ export const SERVICES: ServicePage[] = [
     label: "Gestione economica e appalti",
     promise: "Sai quanto costa, quanto hai speso e quanto manca",
     title: "Computi metrici, capitolati, appalti e controllo dei costi",
-    metaTitle: "Computo metrico estimativo, contabilità lavori e business plan immobiliare",
+    metaTitle: "Computo metrico, capitolati e controllo dei costi",
     metaDescription:
-      "Computi metrici estimativi, confronto dei preventivi, quadro economico, business plan immobiliari e controllo dei costi in cantiere. Anche a distanza, in tutta Italia.",
+      "Computi metrici su prezzari CCIAA, capitolati, confronto delle offerte, contratto d'appalto e controllo dei costi in cantiere.",
     lead:
       "Prima di affidare i lavori ti aiutiamo a capire quanto spendere e a confrontare le offerte. A cantiere aperto verifichiamo quanto è stato speso, quanto resta da pagare e quanto costerà finire.",
     image: "/img/lavori/tvs-12.webp",
@@ -728,9 +728,9 @@ export const SERVICES: ServicePage[] = [
     label: "Progettazione architettonica",
     promise: "Dall'idea al progetto, dentro le regole e dentro il budget",
     title: "Progettazione architettonica di case, appartamenti ed edifici",
-    metaTitle: "Progettazione architettonica: ristrutturazioni, ampliamenti e nuove costruzioni",
+    metaTitle: "Progettazione architettonica: ristrutturazioni e nuove case",
     metaDescription:
-      "Studi di fattibilità, soluzioni distributive, progetto preliminare e definitivo con verifiche urbanistiche, igienico-sanitarie, energetiche e di accessibilità. Coordinamento degli specialisti.",
+      "Studi di fattibilità, soluzioni distributive, progetto preliminare e definitivo verificato sulle norme, con gli specialisti coordinati dallo Studio.",
     lead:
       "Un progetto vale se si può realizzare: rispetta le regole, sta nel budget e risponde a come vuoi vivere. Partiamo dal rilievo e dallo stato legittimo, disegniamo con te la soluzione e la verifichiamo punto per punto.",
     image: "/img/lavori/tvs-01.webp",
@@ -782,7 +782,7 @@ export const SERVICES: ServicePage[] = [
     title: "Modellazione 3D e render fotorealistici",
     metaTitle: "Render fotorealistici e modellazione 3D di progetti edilizi",
     metaDescription:
-      "Modelli tridimensionali costruiti su rilievo e progetto, render fotorealistici di interni ed esterni, confronto tra soluzioni, materiali e luce. Per privati, imprese e vendite sulla carta.",
+      "Modelli 3D costruiti su rilievo e progetto, render fotorealistici di interni ed esterni, confronto tra materiali e soluzioni. Anche per vendere.",
     lead:
       "Una pianta dice dove sono le pareti; un render fa capire come si vivrà la casa. Costruiamo il modello 3D sulle misure del rilievo e sul progetto, così le immagini sono fedeli alla realtà.",
     image: "/img/interni-tradate.webp",
@@ -830,9 +830,9 @@ export const SERVICES: ServicePage[] = [
     label: "Pratiche edilizie e catastali",
     promise: "Il titolo giusto, depositato e seguito fino alla fine",
     title: "Pratiche edilizie e catastali, dall'avvio dei lavori all'agibilità",
-    metaTitle: "Pratiche edilizie CILA, SCIA, permesso di costruire, DOCFA e agibilità",
+    metaTitle: "Pratiche edilizie e catastali: CILA, SCIA, DOCFA, agibilità",
     metaDescription:
-      "Individuiamo il titolo abilitativo corretto, prepariamo e depositiamo CILA, SCIA e permessi di costruire, gestiamo integrazioni, varianti, fine lavori, DOCFA e segnalazione certificata di agibilità.",
+      "Scegliamo il titolo abilitativo, depositiamo CILA, SCIA e permessi, seguiamo integrazioni e varianti fino a DOCFA, fine lavori e agibilità.",
     lead:
       "Ogni intervento ha il suo titolo edilizio, e sbagliarlo costa caro. Lo scegliamo sull'immobile e sul regolamento del tuo Comune, lo depositiamo noi come tecnici asseveranti e chiudiamo l'iter con catasto e agibilità.",
     image: "/img/lavori/bv-01.webp",
@@ -892,9 +892,9 @@ export const SERVICES: ServicePage[] = [
     label: "Energia e certificazioni",
     promise: "Classe energetica e documenti in regola, con certificatori indipendenti",
     title: "Efficienza energetica, APE e relazioni Legge 10",
-    metaTitle: "APE, relazione Legge 10 e riqualificazione energetica degli edifici",
+    metaTitle: "APE, relazione Legge 10 ed efficienza energetica",
     metaDescription:
-      "Attestati di prestazione energetica tramite certificatori accreditati e indipendenti, relazioni Legge 10, diagnosi energetiche e distacco dal riscaldamento centralizzato, coordinati dallo Studio.",
+      "APE tramite certificatori accreditati e indipendenti, relazioni Legge 10, diagnosi energetiche e distacco dal centralizzato, coordinati dallo Studio.",
     lead:
       "Classe energetica, relazione Legge 10, diagnosi: documenti obbligatori in molti interventi e decisivi per scegliere dove investire. Li coordiniamo con certificatori e termotecnici qualificati, nel rispetto dei requisiti di indipendenza.",
     image: "/img/ctx/copertura.webp",
@@ -942,9 +942,9 @@ export const SERVICES: ServicePage[] = [
     label: "Paesaggistica e vincoli",
     promise: "Lavori in area vincolata, con l'autorizzazione giusta",
     title: "Autorizzazione paesaggistica e interventi in aree vincolate",
-    metaTitle: "Autorizzazione paesaggistica semplificata e ordinaria, relazione paesaggistica",
+    metaTitle: "Autorizzazione paesaggistica semplificata e ordinaria",
     metaDescription:
-      "Analisi dei vincoli, relazione paesaggistica, simulazioni dell'intervento e iter semplificato (D.P.R. 31/2017) o ordinario. Accertamento di compatibilità per opere già eseguite.",
+      "Analisi dei vincoli, relazione paesaggistica, simulazioni e iter semplificato o ordinario. Accertamento di compatibilità per opere già eseguite.",
     lead:
       "In un parco, vicino a un fiume o in un'area tutelata, anche rifare un tetto o cambiare i serramenti può richiedere un'autorizzazione paesaggistica. Verifichiamo i vincoli e prepariamo una pratica completa, che regga al primo esame.",
     image: "/img/ctx/paesaggio.webp",
@@ -994,7 +994,7 @@ export const SERVICES: ServicePage[] = [
     title: "Analisi urbanistiche, istanze e osservazioni al PGT",
     metaTitle: "Analisi urbanistica del lotto, istanze e osservazioni al PGT",
     metaDescription:
-      "Capacità edificatoria, lettura di PGT, vincoli e regolamenti, istanze e osservazioni alle varianti del piano comunale con relazione urbanistica e rapporti con l'Ufficio Tecnico.",
+      "Capacità edificatoria, lettura di PGT e vincoli, istanze e osservazioni alle varianti del piano comunale con relazione urbanistica.",
     lead:
       "Il Piano di Governo del Territorio decide cosa si può costruire su ogni area. Lo leggiamo per te, valutiamo le possibilità del tuo terreno o edificio e, quando il Comune avvia una variante, prepariamo istanze e osservazioni motivate.",
     image: "/img/ctx/pgt.webp",
@@ -1041,9 +1041,9 @@ export const SERVICES: ServicePage[] = [
     label: "Sviluppo immobiliare per imprese",
     promise: "Dal lotto alle unità pronte al rogito, con un solo studio tecnico",
     title: "Assistenza tecnica a imprese e sviluppatori immobiliari",
-    metaTitle: "Assistenza tecnica per imprese edili e operazioni di sviluppo immobiliare",
+    metaTitle: "Assistenza tecnica a imprese e sviluppatori immobiliari",
     metaDescription:
-      "Fattibilità e piano economico, progetto e permessi, render per la vendita, direzione lavori e sicurezza, capitolato di vendita, frazionamenti, accatastamenti e agibilità delle unità.",
+      "Fattibilità, progetto e permessi, render per la vendita, direzione lavori, capitolato di vendita, accatastamenti e agibilità delle unità.",
     lead:
       "Per imprese edili e società immobiliari seguiamo l'operazione per intero: dalla fattibilità del lotto alla consegna delle unità, con i documenti che servono per vendere e rogitare.",
     image: "/img/lavori/tcr-25.webp",

@@ -19,6 +19,17 @@ export const SITE = {
     "Geometri a Locate Varesino (CO) dal 2014: progettazione, pratiche e sanatorie, direzione lavori e sicurezza, catasto, rilievi laser SLAM e GNSS."
 };
 
+// Title per i motori di ricerca: il nome dello Studio si aggiunge solo se il totale resta entro 60 caratteri
+// (Google mostra comunque il nome del sito sopra il risultato).
+export const pageTitle = (t: string) => (t.length + SITE.name.length + 3 <= 60 ? `${t} · ${SITE.name}` : t);
+
+// Dati strutturati del percorso di navigazione (BreadcrumbList), da [nome, percorso].
+export const breadcrumbLd = (items: [string, string][]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + path }))
+});
+
 export const NEEDS = [
   { id: "compravendita", label: "Comprare o vendere" },
   { id: "sanatoria", label: "Sanare una difformità" },

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description: SITE.description,
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "it_IT", siteName: SITE.name, images: [{ url: "/img/og.jpg", width: 1200, height: 630, alt: "Studio Tecnico Lombardo" }] },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" }
 };

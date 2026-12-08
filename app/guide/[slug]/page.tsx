@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES, findGuide, findService } from "@/lib/pages";
-import { SITE } from "@/lib/site";
+import { SITE, pageTitle, breadcrumbLd } from "@/lib/site";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = findGuide((await params).slug);
   if (!g) return {};
   return {
-    title: { absolute: `${g.metaTitle} · Studio Tecnico Lombardo` },
+    title: { absolute: pageTitle(g.metaTitle) },
     description: g.metaDescription,
     alternates: { canonical: `/guide/${g.slug}` },
     // Le bozze non vanno su Google finché Marco non le ha riviste e firmate
@@ -43,6 +43,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <>
       <JsonLd data={article} />
       <JsonLd data={faqJsonLd(g.faqs)} />
+      <JsonLd data={breadcrumbLd([["Home", "/"], [g.title, `/guide/${g.slug}`]])} />
       <section className="subhero" style={{ paddingBottom: 64 }}>
         <div className="wrap" style={{ display: "block" }}>
           <div className="article" style={{ margin: 0 }}>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { NEEDS, DETAIL_FIELDS, SITE, type NeedId } from "@/lib/site";
 
 type Status = { kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string };
@@ -12,8 +13,10 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   const [err, setErr] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const form = useRef<HTMLFormElement>(null);
-  const started = useRef(Date.now());
+  const started = useRef(0); // momento di apertura del modulo, per la trappola anti-bot sul tempo di compilazione
   const clientKey = useRef<string>("");
+
+  useEffect(() => { started.current = Date.now(); }, []);
 
   useEffect(() => {
     const on = (e: Event) => { const id = (e as CustomEvent<string>).detail; if (NEEDS.some((n) => n.id === id)) { setNeed(id); setStep(0); } };
@@ -114,7 +117,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
         <label className="fl" htmlFor="f-mail">Email<input id="f-mail" name="email" type="email" autoComplete="email" /></label>
         <label className="chk" htmlFor="f-call"><input id="f-call" name="videocall" type="checkbox" /> Preferisco una videochiamata conoscitiva di 15 minuti</label>
         <p className="note">L&apos;invio è una richiesta di contatto: non è un incarico né un preventivo vincolante.</p>
-        <label className="chk" htmlFor="f-priv"><input id="f-priv" name="privacy" type="checkbox" /> Ho letto l&apos;<a href="/privacy">informativa privacy</a> e chiedo di essere ricontattato</label>
+        <label className="chk" htmlFor="f-priv"><input id="f-priv" name="privacy" type="checkbox" /> Ho letto l&apos;<Link href="/privacy">informativa privacy</Link> e chiedo di essere ricontattato</label>
         {/* campo trappola per i bot: invisibile alle persone */}
         <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />
       </fieldset>

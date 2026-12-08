@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Progetto } from "@/lib/progetti";
 
 // Schede caso con galleria: immagine principale che cambia passando sulle miniature, visore a tutto schermo
@@ -17,7 +17,7 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
     return () => { document.removeEventListener("keydown", k); document.body.style.overflow = ""; };
   }, [open, step]);
 
-  let x0 = 0;
+  const x0 = useRef(0); // inizio dello scorrimento col dito, conservato tra un rendering e l'altro
   return (
     <>
       <div className="cases">
@@ -53,7 +53,7 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
 
       {open && (
         <div className="lbx" role="dialog" aria-modal="true" aria-label={progetti[open.p].titolo} onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}
-          onTouchStart={(e) => { x0 = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) step(d < 0 ? 1 : -1); }}>
+          onTouchStart={(e) => { x0.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 40) step(d < 0 ? 1 : -1); }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={open.i} src={`/img/lavori/${progetti[open.p].img[open.i]}.webp`} alt={`Render di progetto: ${progetti[open.p].titolo}`} />
           <div className="lbx-bar">

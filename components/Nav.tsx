@@ -25,7 +25,9 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  useEffect(() => { setMega(false); setOpen(false); }, [path]);
+  // cambio pagina: chiude menu e tendina (aggiornamento durante il rendering, come consiglia React)
+  const [lastPath, setLastPath] = useState(path);
+  if (path !== lastPath) { setLastPath(path); setMega(false); setOpen(false); }
 
   useEffect(() => {
     if (!mega) return;
