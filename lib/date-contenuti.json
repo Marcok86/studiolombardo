@@ -1,39 +1,39 @@
 {
  "/autorizzazione-paesaggistica": {
   "data": "2026-12-08",
-  "impronta": "c1bb94d72682d2c9"
+  "impronta": "4cbd3711b0dee90a"
  },
  "/catasto-frazionamenti-accatastamenti": {
   "data": "2026-12-08",
-  "impronta": "d36cf45ad83ca97c"
+  "impronta": "ac41881e99d885f3"
  },
  "/computo-metrico-contabilita-lavori": {
   "data": "2026-12-08",
-  "impronta": "6fa1502256d2f752"
+  "impronta": "dfd5f4d4c2dddd07"
  },
  "/coordinamento-sicurezza-cantieri": {
   "data": "2026-12-08",
-  "impronta": "af8c00aa2f5b71c6"
+  "impronta": "28a8046e464b9fd6"
  },
  "/costruire-casa": {
   "data": "2026-12-08",
-  "impronta": "18fcc2f187576806"
+  "impronta": "e5c62832c06c78b7"
  },
  "/direzione-lavori": {
   "data": "2026-12-08",
-  "impronta": "e65e469b2b29ed6f"
+  "impronta": "7ac1da43bcd42250"
  },
  "/due-diligence-immobiliare": {
   "data": "2026-12-08",
-  "impronta": "86cc7215ab58d4e6"
+  "impronta": "0b5aebd9ac73c0a8"
  },
  "/efficienza-energetica-ape": {
   "data": "2026-12-08",
-  "impronta": "4e0b5753064fa22f"
+  "impronta": "b7742000c71c8bea"
  },
  "/": {
   "data": "2026-12-08",
-  "impronta": "ab0a68cc158dcbaa"
+  "impronta": "b2f925ac346716d6"
  },
  "/lavori": {
   "data": "2026-12-08",
@@ -41,27 +41,27 @@
  },
  "/lavori/appartamento-gallarate": {
   "data": "2026-12-08",
-  "impronta": "7ce6477dcb5a154e"
+  "impronta": "ef662322ad3b3dcd"
  },
  "/lavori/bifamiliare-locate": {
   "data": "2026-12-08",
-  "impronta": "e53ccc3ec1a91487"
+  "impronta": "06e2335b3b534eb4"
  },
  "/lavori/bifamiliare-vendita": {
   "data": "2026-12-08",
-  "impronta": "ac49b1c4bc5ab249"
+  "impronta": "cd2e721f635023d9"
  },
  "/lavori/complesso-tradate": {
   "data": "2026-12-08",
-  "impronta": "4739e1e0867249df"
+  "impronta": "1ec735a439403e0f"
  },
  "/lavori/sottotetto-azzate": {
   "data": "2026-12-08",
-  "impronta": "9b790942b8554ed5"
+  "impronta": "259c8d4884b651c1"
  },
  "/lavori/villa-tradate": {
   "data": "2026-12-08",
-  "impronta": "27f9e27330320e98"
+  "impronta": "1434501c77540a81"
  },
  "/metodo": {
   "data": "2026-12-08",
@@ -69,15 +69,15 @@
  },
  "/modellazione-3d-rendering": {
   "data": "2026-12-08",
-  "impronta": "95d9efcf7d7c1cbe"
+  "impronta": "d29222546ae4eac5"
  },
  "/perizie-stime-immobiliari": {
   "data": "2026-12-08",
-  "impronta": "5c697d647eb610fb"
+  "impronta": "c30ec9c7ea6912b9"
  },
  "/pratiche-edilizie-catastali": {
   "data": "2026-12-08",
-  "impronta": "c1cfa13438b37c28"
+  "impronta": "0c80737324c89f36"
  },
  "/privacy": {
   "data": "2026-12-07",
@@ -85,27 +85,27 @@
  },
  "/progettazione-architettonica": {
   "data": "2026-12-08",
-  "impronta": "feca1080026bb0fc"
+  "impronta": "b8757efc8f41f7a5"
  },
  "/progetto-distribuzione-appartamento": {
   "data": "2026-12-08",
-  "impronta": "2e772220437a3411"
+  "impronta": "5ed37898034ff297"
  },
  "/rilievi-laser-scanner": {
   "data": "2026-12-08",
-  "impronta": "c4dfe1bae052e6dc"
+  "impronta": "06356a5042bdd419"
  },
  "/rilievo-topografico-gnss": {
   "data": "2026-12-08",
-  "impronta": "0ebe53d764e75c38"
+  "impronta": "63af80ef6d0c11c8"
  },
  "/ristrutturare-casa": {
   "data": "2026-12-08",
-  "impronta": "dd4370504df8d161"
+  "impronta": "e1d5d3b8ff5afb7e"
  },
  "/sanatoria-edilizia": {
   "data": "2026-12-08",
-  "impronta": "0ab34fecda321182"
+  "impronta": "fad3a31492205838"
  },
  "/servizi": {
   "data": "2026-12-08",
@@ -113,7 +113,7 @@
  },
  "/stima-costi-ristrutturazione": {
   "data": "2026-12-08",
-  "impronta": "3145ac42588da2fd"
+  "impronta": "9d6b6357b61c9926"
  },
  "/studio": {
   "data": "2026-12-08",
@@ -121,18 +121,18 @@
  },
  "/successione-immobili": {
   "data": "2026-12-08",
-  "impronta": "e306bb962af16493"
+  "impronta": "ea0d8f0213f9cce8"
  },
  "/sviluppo-immobiliare-imprese": {
   "data": "2026-12-08",
-  "impronta": "5fb74e607ae1bcc8"
+  "impronta": "3487d96f981e7ac3"
  },
  "/urbanistica-pgt": {
   "data": "2026-12-08",
-  "impronta": "7d50b8fff243fe3a"
+  "impronta": "9bb3efe0d5e69ba5"
  },
  "/verifica-conformita-immobile": {
   "data": "2026-12-08",
-  "impronta": "22007c638676dc28"
+  "impronta": "ccfb47594e48fe34"
  }
 }

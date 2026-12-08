@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { NEEDS, DETAIL_FIELDS, SITE, type NeedId } from "@/lib/site";
@@ -8,34 +8,47 @@ type Status = { kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?:
 
 export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   const path = usePathname();
-  const [step, setStep] = useState(0);
-  // Nessuna scelta preimpostata se la pagina non indica il servizio: meglio una domanda che un contesto sbagliato.
-  const [need, setNeed] = useState<string>(defaultNeed ?? "");
+  const contextual = defaultNeed !== undefined && defaultNeed !== "nonso";
+  const [step, setStep] = useState(contextual ? 1 : 0);
+  const [need, setNeed] = useState<NeedId | "">(defaultNeed ?? "");
   const [err, setErr] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const form = useRef<HTMLFormElement>(null);
   const started = useRef(0); // momento di apertura del modulo, per la trappola anti-bot sul tempo di compilazione
   const clientKey = useRef<string>("");
 
-  useEffect(() => { started.current = Date.now(); }, []);
-
-  useEffect(() => {
-    const on = (e: Event) => { const id = (e as CustomEvent<string>).detail; if (NEEDS.some((n) => n.id === id)) { setNeed(id); setStep(0); } };
-    window.addEventListener("stl:need", on);
-    return () => window.removeEventListener("stl:need", on);
+  // a ogni passaggio il focus va al primo campo del nuovo gruppo (chi usa tastiera o lettore di schermo non resta sul pulsante)
+  const vai = useCallback((s: number, apriModulo = false) => {
+    setStep(s);
+    requestAnimationFrame(() => {
+      const modulo = form.current;
+      const fs = modulo?.querySelectorAll("fieldset")[s];
+      const campo = fs?.querySelector<HTMLElement>("input:checked") ?? fs?.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea");
+      if (apriModulo) modulo?.scrollIntoView({ block: "start", behavior: "instant" });
+      campo?.focus({ preventScroll: apriModulo });
+    });
   }, []);
+
+  useEffect(() => { started.current = Date.now(); }, []);
+  useEffect(() => {
+    const onContact = (e: Event) => {
+      if (status.kind === "sending" || status.kind === "done") return;
+      const id = (e as CustomEvent<string | undefined>).detail;
+      const preset = NEEDS.find((item) => item.id === id);
+      if (preset) {
+        setNeed(preset.id);
+        setErr("");
+      }
+      if (contextual) vai(preset && preset.id !== need ? 1 : step, true);
+      else if (preset) setStep(0);
+    };
+    window.addEventListener("stl:contact", onContact);
+    return () => window.removeEventListener("stl:contact", onContact);
+  }, [contextual, need, status.kind, step, vai]);
 
   const val = (n: string) => ((form.current?.elements.namedItem(n) as HTMLInputElement | null)?.value ?? "").trim();
   const checked = (n: string) => !!(form.current?.elements.namedItem(n) as HTMLInputElement | null)?.checked;
-
-  // a ogni passaggio il focus va al primo campo del nuovo gruppo (chi usa tastiera o lettore di schermo non resta sul pulsante)
-  const vai = (s: number) => {
-    setStep(s);
-    requestAnimationFrame(() => {
-      const fs = form.current?.querySelectorAll("fieldset")[s];
-      (fs?.querySelector<HTMLElement>("input:checked") ?? fs?.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea"))?.focus();
-    });
-  };
+  const scelta = NEEDS.find((item) => item.id === need);
   const next = async () => {
     setErr("");
     if (step === 0 && !need) { setErr("Scegli di cosa hai bisogno, anche «Non so, aiutatemi a capire»."); return; }
@@ -78,7 +91,13 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
 
   return (
     <form className="form" ref={form} noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
-      <div className="prog" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
+      <div className="prog" aria-hidden="true">{(contextual ? [1, 2] : [0, 1, 2]).map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
+      {contextual && step === 1 && scelta && (
+        <div className="form-context">
+          <strong>{scelta.label}</strong>
+          <button type="button" onClick={() => { setErr(""); vai(0); }}>Cambia esigenza</button>
+        </div>
+      )}
       <fieldset className={step === 0 ? "on" : ""}>
         <legend>Di cosa hai bisogno?</legend>
         <div className="chips">
@@ -133,7 +152,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
       </fieldset>
       <p className="err" role="alert">{err}</p>
       <div className="nav2">
-        <button type="button" className="btn ghost" style={{ visibility: step ? "visible" : "hidden" }} onClick={() => { setErr(""); vai(step - 1); }}>Indietro</button>
+        <button type="button" className="btn ghost" style={{ visibility: step > (contextual ? 1 : 0) ? "visible" : "hidden" }} onClick={() => { setErr(""); vai(step - 1); }}>Indietro</button>
         <button type="submit" className="btn gold" disabled={status.kind === "sending"}>{step === 2 ? (status.kind === "sending" ? "Invio…" : "Invia la richiesta") : "Avanti"}</button>
       </div>
     </form>
