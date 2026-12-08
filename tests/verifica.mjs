@@ -1,0 +1,192 @@
+// Controlli prima di ogni pubblicazione. Uso: npm run verifica (lint + build di produzione + questi controlli).
+// Avvia il sito compilato e un Supabase finto (tests/stub-supabase.mjs): nessuna chiamata al database reale.
+// Esce con errore se un controllo fallisce, così GitHub segnala la regressione prima del merge.
+import { spawn } from "node:child_process";
+import { readFile, writeFile } from "node:fs/promises";
+import { chromium } from "playwright";
+import { avviaStub, CHIAVE_TEST } from "./stub-supabase.mjs";
+
+const PORTA = 3300, BASE = `http://127.0.0.1:${PORTA}`;
+const esiti = [];
+const ok = (area, nome, cond, dettaglio = "") => esiti.push({ area, nome, ok: !!cond, dettaglio: cond ? "" : String(dettaglio).slice(0, 300) });
+const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Campi letti dal gestionale STUDIO (stl-gestionale/lib/sito.ts, costante CAMPI): il contratto tra i due progetti.
+const CAMPI_GESTIONALE = "id,ref,created_at,stato,stato_at,assegnato_a,need,comune,tipo,descrizione,dettagli,nome,telefono,email,videocall,pagina,referrer,utm_source,utm_medium,utm_campaign,gestionale_ref,note,notifica_at,notifica_errore,visto_at,visto_da";
+
+const stub = await avviaStub(54329);
+const sito = spawn("npx", ["next", "start", "-p", String(PORTA)], { env: { ...process.env, SUPABASE_URL: stub.url, SUPABASE_SECRET_KEY: CHIAVE_TEST, RESEND_API_KEY: "" }, stdio: ["ignore", "pipe", "pipe"] });
+let logSito = ""; sito.stdout.on("data", (d) => (logSito += d)); sito.stderr.on("data", (d) => (logSito += d));
+for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* in avvio */ } await attendi(500); }
+
+const chiudi = async (codice) => { sito.kill(); stub.chiudi(); process.exit(codice); };
+
+try {
+  // ---------- 1. Crawl: status, canonical, H1, bozze, collegamenti, ancore ----------
+  const sm = await (await fetch(BASE + "/sitemap.xml")).text();
+  const voci = [...sm.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => ({ path: new URL(m[1]).pathname, lastmod: m[2] }));
+  ok("Sitemap", "Contiene le pagine", voci.length >= 30, `${voci.length} voci`);
+  const date = JSON.parse(await readFile("lib/date-contenuti.json", "utf8"));
+  const dateSbagliate = voci.filter((v) => date[v.path] && !v.lastmod.startsWith(date[v.path].data));
+  ok("Sitemap", "lastmod uguale alla data reale del contenuto", !dateSbagliate.length, dateSbagliate.map((v) => v.path).join(", "));
+
+  const pagine = new Map(), coda = voci.map((v) => v.path), risorse = new Map(), ancore = [];
+  while (coda.length) {
+    const p = coda.shift(); if (pagine.has(p)) continue;
+    const r = await fetch(BASE + p, { redirect: "manual" }); const html = await r.text();
+    pagine.set(p, { status: r.status, html, ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])) });
+    const main = html; // collegamenti di tutta la pagina, intestazione e piè di pagina compresi
+    for (const m of main.matchAll(/<a\s[^>]*href="([^"]+)"/g)) {
+      const h = m[1].replace(/&amp;/g, "&");
+      if (/^(mailto|tel|https?):/.test(h)) continue;
+      const u = new URL(h, BASE + p);
+      if (u.hash) ancore.push([p, u.pathname, decodeURIComponent(u.hash.slice(1))]);
+      if (!risorse.has(u.pathname)) risorse.set(u.pathname, p);
+      if (!/\.[a-z0-9]+$/i.test(u.pathname) && !pagine.has(u.pathname)) coda.push(u.pathname);
+    }
+    for (const m of html.matchAll(/(?:src|href)="(\/(?:img|fonts|logo|_next)[^"]+)"/g)) if (!risorse.has(m[1])) risorse.set(m[1], p);
+    for (const m of html.matchAll(/(?:srcSet|srcset|imageSrcSet)="([^"]+)"/g)) for (const x of m[1].split(",")) { const s = x.trim().split(/\s+/)[0]; if (s.startsWith("/") && !risorse.has(s)) risorse.set(s, p); }
+  }
+  const pag = [...pagine.entries()].filter(([, v]) => v.status === 200);
+  ok("Crawl", "Tutte le pagine collegate rispondono 200", pag.length === pagine.size, [...pagine.entries()].filter(([, v]) => v.status !== 200).map(([p, v]) => `${p} ${v.status}`).join(", "));
+  const canon = pag.filter(([p, v]) => { const c = v.html.match(/<link rel="canonical" href="([^"]+)"/); return !c || new URL(c[1]).pathname !== p; });
+  ok("Crawl", "Canonical uguale all'indirizzo della pagina", !canon.length, canon.map(([p]) => p).join(", "));
+  const h1 = pag.filter(([, v]) => (v.html.match(/<h1[\s>]/g) || []).length !== 1);
+  ok("Crawl", "Un solo H1 per pagina", !h1.length, h1.map(([p]) => p).join(", "));
+  const bozze = pag.filter(([, v]) => v.html.includes('class="bozza"'));
+  ok("Bozze", "Nessuna bozza visibile nella build di produzione", !bozze.length, bozze.map(([p]) => p).join(", "));
+  const rotti = [];
+  for (const [u, da] of risorse) { if (pagine.has(u)) continue; const r = await fetch(BASE + u, { method: "GET" }); if (r.status !== 200) rotti.push(`${u} (da ${da}) ${r.status}`); }
+  ok("Crawl", "Nessun collegamento o risorsa interrotta", !rotti.length, rotti.join(", "));
+  const ancoreRotte = ancore.filter(([, p, id]) => pagine.has(p) && pagine.get(p).status === 200 && !pagine.get(p).ids.has(id));
+  ok("Crawl", "Ogni rimando a una sezione la trova", !ancoreRotte.length, ancoreRotte.slice(0, 5).map((a) => a.join(" → ")).join(", "));
+  ok("Crawl", "Pagina inesistente risponde 404", (await fetch(BASE + "/pagina-che-non-esiste")).status === 404);
+
+  // ---------- 2. Guide in revisione: noindex e non pubbliche ----------
+  const src = await readFile("lib/pages.ts", "utf8");
+  const guide = [...src.slice(src.indexOf("export const GUIDES")).matchAll(/slug: "([^"]+)",[\s\S]*?reviewed: (true|false)/g)].map((m) => ({ slug: m[1], rivista: m[2] === "true" }));
+  for (const g of guide) {
+    const r = await fetch(`${BASE}/guide/${g.slug}`); const html = await r.text();
+    if (g.rivista) ok("Guide", `${g.slug}: rivista, pubblicata e indicizzabile`, r.status === 200 && !/noindex/.test(html));
+    else ok("Guide", `${g.slug}: in revisione, non pubblicata (404) e non collegata`, r.status === 404 && ![...risorse.keys()].includes(`/guide/${g.slug}`), `status ${r.status}`);
+  }
+  if (!guide.some((g) => g.rivista)) ok("Guide", "Indice /guide assente finché nessuna guida è rivista", (await fetch(BASE + "/guide")).status === 404);
+
+  // ---------- 3. Intestazioni di sicurezza e cache ----------
+  const h = (await fetch(BASE + "/")).headers;
+  ok("Sicurezza", "Content-Security-Policy con frame-ancestors e object-src none", /frame-ancestors 'self'/.test(h.get("content-security-policy") || "") && /object-src 'none'/.test(h.get("content-security-policy") || ""));
+  for (const [k, v] of [["x-content-type-options", "nosniff"], ["referrer-policy", "strict-origin-when-cross-origin"], ["x-frame-options", "SAMEORIGIN"], ["cross-origin-opener-policy", "same-origin"]]) ok("Sicurezza", `${k}: ${v}`, h.get(k) === v, h.get(k));
+  ok("Sicurezza", "Permissions-Policy presente", !!h.get("permissions-policy"));
+  ok("Sicurezza", "Nessuna intestazione X-Powered-By", !h.get("x-powered-by"));
+  ok("Versione", "Il sito dichiara il commit servito (X-Sito-Versione)", !!h.get("x-sito-versione"));
+  ok("Cache", "Font in cache per un anno", /immutable/.test((await fetch(BASE + "/fonts/geist.woff2")).headers.get("cache-control") || ""));
+  ok("Cache", "Immagini in cache con rinnovo", /max-age=86400/.test((await fetch(BASE + "/img/marco.webp")).headers.get("cache-control") || ""));
+  const api = await fetch(BASE + "/api/lead");
+  ok("Sicurezza", "L'API del modulo accetta solo POST", api.status === 405, api.status);
+
+  // ---------- 4. Redirect permanenti in un solo passaggio ----------
+  for (const [da, a] of [["/progettazione-edilizia.html", "/progettazione-architettonica"], ["/servizi/", "/servizi"], ["/direzione-lavori-sicurezza-cantieri", "/direzione-lavori"], ["/metodo/?x=1", "/metodo?x=1"]]) {
+    const r = await fetch(BASE + da, { redirect: "manual" }); const loc = r.headers.get("location") || "";
+    const fine = loc ? await fetch(new URL(loc, BASE), { redirect: "manual" }) : null;
+    ok("Redirect", `${da} → ${a} con 308 e un solo passaggio`, r.status === 308 && loc.endsWith(a) && fine?.status === 200, `${r.status} ${loc} → ${fine?.status}`);
+  }
+
+  // ---------- 5. Browser: accessibilità WCAG 2.2 AA, tastiera, modulo ----------
+  const AXE = await readFile("node_modules/axe-core/axe.min.js", "utf8");
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const pg = await ctx.newPage();
+  const errori = []; pg.on("pageerror", (e) => errori.push(String(e))); pg.on("console", (m) => { if (m.type() === "error" && !/status of 4\d\d/.test(m.text())) errori.push(m.text()); });
+  for (const p of ["/", "/servizi", "/rilievi-laser-scanner", "/sanatoria-edilizia", "/due-diligence-immobiliare", "/lavori", "/lavori/villa-tradate", "/metodo", "/studio", "/privacy"]) {
+    await pg.goto(BASE + p, { waitUntil: "networkidle" });
+    await pg.addScriptTag({ content: AXE });
+    const v = await pg.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }).then((r) => r.violations.map((x) => `${x.id} (${x.nodes.length})`)));
+    ok("Accessibilità", `axe WCAG 2.2 AA su ${p}`, !v.length, v.join(", "));
+  }
+  ok("Console", "Nessun errore JavaScript nelle pagine", !errori.length, errori.slice(0, 3).join(" | "));
+
+  // galleria: finestra modale
+  await pg.goto(BASE + "/lavori", { waitUntil: "networkidle" });
+  await pg.locator(".case-main").first().focus(); await pg.keyboard.press("Enter"); await pg.waitForTimeout(300);
+  const dentro = [await pg.evaluate(() => !!document.activeElement?.closest("[role=dialog]"))];
+  for (let i = 0; i < 6; i++) { await pg.keyboard.press("Tab"); dentro.push(await pg.evaluate(() => !!document.activeElement?.closest("[role=dialog]"))); }
+  await pg.keyboard.press("Shift+Tab"); dentro.push(await pg.evaluate(() => !!document.activeElement?.closest("[role=dialog]")));
+  ok("Galleria", "All'apertura il focus entra nella finestra", dentro[0]);
+  ok("Galleria", "Tab e Maiusc+Tab restano nella finestra", dentro.every(Boolean), `${dentro.filter((x) => !x).length} uscite`);
+  await pg.keyboard.press("Escape"); await pg.waitForTimeout(200);
+  ok("Galleria", "Esc chiude e il focus torna al pulsante", (await pg.locator(".lbx").count()) === 0 && await pg.evaluate(() => document.activeElement?.classList.contains("case-main")));
+
+  // contesto del contatto
+  await pg.goto(BASE + "/", { waitUntil: "networkidle" });
+  ok("Modulo", "In home nessun servizio preselezionato", (await pg.locator("#contatti input[name=need]:checked").count()) === 0);
+  await pg.goto(BASE + "/lavori/villa-tradate", { waitUntil: "networkidle" });
+  ok("Modulo", "Nella scheda progetto il servizio è quello del progetto", (await pg.locator("#contatti input[name=need]:checked").getAttribute("value")) === "ristrutturare");
+  ok("Navigazione", "«Contatti» porta al modulo della pagina stessa", (await pg.locator("nav.links a.btn").first().getAttribute("href")) === "#contatti");
+  await pg.goto(BASE + "/privacy", { waitUntil: "networkidle" });
+  ok("Navigazione", "Dall'informativa «Contatti» porta al modulo della home", (await pg.locator("nav.links a.btn").first().getAttribute("href")) === "/#contatti");
+
+  // ---------- 6. Modulo lead dall'inizio al salvataggio (Supabase finto) ----------
+  const prima = stub.righe.length;
+  const ctx2 = await b.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: { "x-forwarded-for": "10.0.0.1" } });
+  const f = await ctx2.newPage();
+  await f.goto(BASE + "/ristrutturare-casa", { waitUntil: "networkidle" });
+  ok("Modulo", "Nella scheda servizio il servizio è preselezionato", (await f.locator("#contatti input[name=need]:checked").getAttribute("value")) === "ristrutturare");
+  await f.locator("#contatti button[type=submit]").click();
+  ok("Modulo", "Dopo «Avanti» il focus va al primo campo", await f.evaluate(() => document.activeElement?.id === "f-comune"));
+  await f.fill("#f-comune", "Tradate (VA)"); await f.fill("#f-desc", "Prova automatica: ristrutturazione bagno");
+  await f.locator("#contatti button[type=submit]").click();
+  await f.fill("#f-nome", "PROVA AUTOMATICA"); await f.fill("#f-mail", "prova@example.com"); await f.check("#f-priv");
+  await f.waitForTimeout(2700); // tempo realistico di compilazione: non deve scattare l'annotazione «invio rapido»
+  await fetch(stub.url + "/__fallisci?n=1"); // primo invio: il database risponde con un errore
+  await f.locator("#contatti button[type=submit]").click(); await f.waitForTimeout(800);
+  const msg = await f.locator("#contatti .err").innerText();
+  ok("Modulo", "Errore del database: messaggio chiaro con telefono, dati conservati", /0331/.test(msg) && (await f.inputValue("#f-nome")) === "PROVA AUTOMATICA", msg);
+  ok("Modulo", "Errore del database: nessuna riga parziale salvata", stub.righe.length === prima);
+  await f.locator("#contatti button[type=submit]").click(); await f.waitForSelector(".done.on", { timeout: 8000 });
+  const testo = await f.locator(".done.on").innerText();
+  const ref = (testo.match(/STL-\d{6}-[A-Z0-9]{4}/) || [])[0];
+  const riga = stub.righe.find((r) => r.ref === ref);
+  ok("Modulo", "Nuovo tentativo: richiesta salvata e riferimento mostrato all'utente", !!ref && !!riga, testo);
+  ok("Modulo", "Riga salvata con servizio, comune, pagina, consenso e chiave di idempotenza", riga && riga.need === "ristrutturare" && riga.comune === "Tradate (VA)" && riga.pagina === "/ristrutturare-casa" && riga.privacy_at && riga.privacy_version && riga.client_key && !riga.dettagli.verifica, JSON.stringify(riga || {}).slice(0, 200));
+
+  // chiamate dirette all'API
+  const invia = (corpo, ip) => fetch(BASE + "/api/lead", { method: "POST", headers: { "Content-Type": "application/json", "x-forwarded-for": ip }, body: JSON.stringify(corpo) });
+  const base = { need: "rilievo", comune: "Locate Varesino (CO)", nome: "PROVA API", email: "api@example.com", privacy: true, elapsed: 9000, pagina: "/rilievi-laser-scanner" };
+  const ck = "3f2a9c1e-5b7d-4e8a-9c21-7d4e5f6a8b90";
+  const r1 = await (await invia({ ...base, client_key: ck }, "10.0.0.2")).json();
+  const r2 = await (await invia({ ...base, client_key: ck }, "10.0.0.2")).json();
+  ok("Duplicati", "Doppio invio con la stessa chiave: una sola riga, stesso riferimento", r1.ref && r1.ref === r2.ref && r2.duplicate === true && stub.righe.filter((r) => r.client_key === ck).length === 1, JSON.stringify([r1, r2]));
+  const v1 = await invia({ ...base, nome: "" }, "10.0.0.3"); const v2 = await invia({ ...base, need: "inventato" }, "10.0.0.3"); const v3 = await invia({ ...base, email: "", telefono: "" }, "10.0.0.3");
+  ok("Validazione", "Dati mancanti o non validi: 422 con spiegazione", v1.status === 422 && v2.status === 422 && v3.status === 422 && (await v1.json()).error);
+  const n0 = stub.righe.length;
+  const hp = await (await invia({ ...base, website: "http://spam.example" }, "10.0.0.4")).json();
+  ok("Antispam", "Campo trappola compilato: nessun salvataggio", hp.ok && stub.righe.length === n0);
+  const ra = await (await invia({ ...base, elapsed: 700 }, "10.0.0.5")).json();
+  const rr = stub.righe.find((r) => r.ref === ra.ref);
+  ok("Antispam", "Invio rapidissimo: salvato con annotazione, non scartato in silenzio", rr && /verificare/.test(rr.dettagli.verifica || ""), JSON.stringify(ra));
+  const stati = [];
+  for (let i = 0; i < 6; i++) stati.push((await invia({ ...base, nome: `PROVA LIMITE ${i}` }, "10.0.0.9")).status);
+  ok("Antispam", "Oltre 5 invii in 10 minuti dallo stesso indirizzo: 429 con messaggio", stati.slice(0, 5).every((s) => s === 201) && stati[5] === 429, stati.join(","));
+
+  // contratto con il gestionale STUDIO
+  const lista = await (await fetch(`${stub.url}/rest/v1/leads?select=${CAMPI_GESTIONALE}&order=created_at.desc&limit=300`, { headers: { apikey: CHIAVE_TEST } })).json();
+  const mancanti = CAMPI_GESTIONALE.split(",").filter((c) => lista.some((r) => r[c] === undefined));
+  ok("Gestionale", "Le richieste salvate hanno tutti i campi letti dal gestionale", lista.length && !mancanti.length, mancanti.join(", "));
+  const nuove = await (await fetch(`${stub.url}/rest/v1/leads?select=id&stato=eq.nuovo&visto_at=is.null&limit=100`, { headers: { apikey: CHIAVE_TEST } })).json();
+  ok("Gestionale", "Le nuove richieste compaiono tra le «nuove non viste» del gestionale", nuove.some((r) => r.id === riga?.id));
+  ok("Sicurezza", "Il sito usa la chiave segreta solo dal server", (await fetch(stub.url + "/__chiamate").then((r) => r.json())).every((c) => c.apikey));
+  await b.close();
+
+  // ---------- 7. Date della sitemap ----------
+  const date2 = await new Promise((res) => { const p = spawn("node", ["scripts/date-contenuti.mjs", "--controlla"], { stdio: "pipe" }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.stderr.on("data", (d) => (o += d)); p.on("close", (c) => res([c, o])); });
+  ok("Sitemap", "Date dei contenuti aggiornate dopo l'ultima modifica dei testi", date2[0] === 0, date2[1]);
+} catch (e) {
+  ok("Esecuzione", "I controlli sono arrivati alla fine", false, e.stack || e);
+}
+
+const falliti = esiti.filter((e) => !e.ok);
+for (const e of esiti) console.log(`${e.ok ? "✓" : "✗"} [${e.area}] ${e.nome}${e.ok ? "" : "\n    " + e.dettaglio}`);
+console.log(`\n${esiti.length - falliti.length} superati su ${esiti.length}`);
+await writeFile("tests/ultimo-esito.json", JSON.stringify(esiti, null, 1));
+if (falliti.length && logSito) console.log("\nUltime righe del server:\n" + logSito.split("\n").slice(-15).join("\n"));
+await chiudi(falliti.length ? 1 : 0);

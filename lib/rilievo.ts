@@ -1,6 +1,6 @@
 // Il rilievo laser scanner in cinque passaggi (masterplan, Fase 4).
-// BOZZA da validare: lo strumento di elaborazione della nuvola va confermato da Marco
-// (il masterplan cita Lixel Studio, lo Studio elabora i rilievi RS7 su CoCloud).
+// BOZZA da validare. Software confermato da Marco l'8/12/2026: elaborazione con i programmi CHCNAV,
+// come la strumentazione (CoProcess e CoCloud).
 export type Passo = { t: string; d: string; ottieni: string; strumento: string };
 
 export const RILIEVO_PASSI: { validato: boolean; passi: Passo[] } = {
@@ -16,7 +16,7 @@ export const RILIEVO_PASSI: { validato: boolean; passi: Passo[] } = {
       t: "Nuvola di punti",
       d: "Elaboriamo i dati in una nuvola di punti colorata, la ripuliamo da persone e oggetti temporanei e ne controlliamo la precisione.",
       ottieni: "Nuvola in formato LAS o E57",
-      strumento: "Software di elaborazione dello scanner"
+      strumento: "CHCNAV CoProcess · CoCloud"
     },
     {
       t: "Sezioni",

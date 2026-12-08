@@ -14,11 +14,13 @@ const SLIDES = [
 export default function EdHero() {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
-  const [ready, setReady] = useState(false); // le altre immagini si caricano dopo la prima, per non appesantire l'apertura
+  // Si scarica solo l'immagine successiva, qualche secondo prima che compaia: chi lascia la pagina presto non paga le altre.
+  const [pronte, setPronte] = useState<number[]>([0]);
   useEffect(() => {
-    const t = setTimeout(() => setReady(true), 2500);
+    if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setPronte((v) => { const n = (i + 1) % SLIDES.length; return v.includes(n) ? v : [...v, n]; }), 4000);
     return () => clearTimeout(t);
-  }, []);
+  }, [i, auto]);
   useEffect(() => {
     if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 7000);
@@ -29,7 +31,7 @@ export default function EdHero() {
     <>
       <section className="hx" aria-label="Presentazione">
         <div className="hx-img">
-          {SLIDES.map((x, k) => (k === 0 || ready || k === i) && (
+          {SLIDES.map((x, k) => (pronte.includes(k) || k === i) && (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={x.src} {...resp(`/img/lavori/${x.src}.webp`, "max(100vw, 141svh)")} alt={`Render di progetto: ${x.t}, ${x.l}`} className={k === i ? "on" : ""}
               fetchPriority={k === 0 ? "high" : "low"} aria-hidden={k !== i} />
@@ -45,7 +47,7 @@ export default function EdHero() {
           </div>
         </div>
         <div className="hx-cap">
-          <span><Link href={`/lavori#${s.id}`}>{s.t}</Link> · {s.l} · render</span>
+          <span><Link href={`/lavori/${s.id}`}>{s.t}</Link> · {s.l} · render</span>
           <span className="dots">
             {SLIDES.map((x, k) => (
               <button key={x.src} aria-label={`Mostra: ${x.t}`} aria-current={k === i} onClick={() => { setI(k); setAuto(false); }} />

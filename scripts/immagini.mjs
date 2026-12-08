@@ -2,15 +2,16 @@
 // Uso: npm run immagini  (dopo aver aggiunto o sostituito immagini in public/img)
 //   -m  1100 px  · schermi medi
 //   -t   720 px  · telefoni
-//   -s   320 px  · miniature (solo /img/lavori)
+//   -s   400 px  · schede piccole
+//   -q   240x240 · miniature quadrate della galleria (solo /img/lavori, ritaglio centrale come object-fit: cover)
 import sharp from "sharp";
 import { readdir, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = "public";
-const VARIANTI = [["-m", 1100], ["-t", 720]];
-const MINIATURA = ["-s", 320];
-const SUFFISSO = /-(m|t|s)$/;
+const VARIANTI = [["-m", 1100], ["-t", 720], ["-s", 400]];
+const QUADRATO = 240;
+const SUFFISSO = /-(m|t|s|q)$/;
 
 async function elenca(dir) {
   const out = [];
@@ -28,11 +29,15 @@ const basi = file.map((f) => f.slice(0, -5)).filter((b) => !SUFFISSO.test(b));
 let create = 0;
 for (const b of basi) {
   const { width } = await sharp(`${b}.webp`).metadata();
-  const varianti = b.includes(`${path.sep}lavori${path.sep}`) ? [...VARIANTI, MINIATURA] : VARIANTI;
-  for (const [suf, w] of varianti) {
+  for (const [suf, w] of VARIANTI) {
     const dest = `${b}${suf}.webp`;
     if (width <= w || (await esiste(dest))) continue;
     await sharp(`${b}.webp`).resize({ width: w }).webp({ quality: 74, effort: 6 }).toFile(dest);
+    create++;
+  }
+  const q = `${b}-q.webp`;
+  if (b.includes(`${path.sep}lavori${path.sep}`) && !(await esiste(q))) {
+    await sharp(`${b}.webp`).resize({ width: QUADRATO, height: QUADRATO, fit: "cover", position: "centre" }).webp({ quality: 70, effort: 6 }).toFile(q);
     create++;
   }
 }
@@ -42,6 +47,7 @@ const mappa = {};
 for (const f of (await elenca(path.join(ROOT, "img"))).sort()) {
   const p = "/" + path.relative(ROOT, f).split(path.sep).join("/").slice(0, -5);
   const suf = (p.match(SUFFISSO) || [""])[0];
+  if (suf === "-q") continue; // il quadrato ha un altro formato: non entra nel srcset delle immagini rettangolari
   const base = suf ? p.slice(0, -suf.length) : p;
   const { width } = await sharp(f).metadata();
   (mappa[base] ??= {})[width] ??= suf;
@@ -56,7 +62,7 @@ const ts = `// Larghezze reali delle versioni di ogni immagine: generato da scri
 // Rigenerare con "npm run immagini" quando si aggiungono immagini.
 export const IMG: Record<string, [number, string][]> = ${JSON.stringify(IMG)};
 
-const base = (src: string) => src.replace(/\\.webp$/, "").replace(/-(m|t|s)$/, "");
+const base = (src: string) => src.replace(/\\.webp$/, "").replace(/-(m|t|s|q)$/, "");
 
 // Attributi per un'immagine reattiva: il browser sceglie la versione più leggera adatta allo schermo.
 export const resp = (src: string, sizes: string) => {

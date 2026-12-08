@@ -29,8 +29,12 @@ export async function POST(req: Request) {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return NextResponse.json({ error: "richiesta non valida" }, { status: 400 }); }
 
-  // trappole anti-bot: campo nascosto compilato o invio troppo rapido
-  if (str(b.website, 200) || (typeof b.elapsed === "number" && b.elapsed < 2500)) return NextResponse.json({ ok: true, ref: makeRef() });
+  // Trappola anti-bot: il campo nascosto lo compilano solo i programmi (nome scelto per non essere riempito dai browser).
+  // Si risponde come a un invio riuscito, senza salvare: al bot non serve sapere che è stato riconosciuto.
+  if (str(b.website, 200)) return NextResponse.json({ ok: true, ref: makeRef() });
+  // Invio troppo rapido: può essere un bot, ma anche una persona con la compilazione automatica.
+  // Non si scarta più in silenzio: si salva con un'annotazione, e decide lo Studio nel gestionale.
+  const rapido = typeof b.elapsed === "number" && b.elapsed < 2500;
 
   const need = str(b.need, 40) as NeedId;
   const allowed = DETAIL_FIELDS[need] || [];
@@ -40,6 +44,7 @@ export async function POST(req: Request) {
     const v = str(raw[f.key], 200);
     if (v && (!f.options || f.options.includes(v))) dettagli[f.key] = v;
   }
+  if (rapido) dettagli.verifica = `inviata ${Math.max(0, Math.round(b.elapsed as number))} ms dopo l'apertura della pagina: verificare che non sia automatica`;
   const clientKey = typeof b.client_key === "string" && UUID.test(b.client_key) ? b.client_key : crypto.randomUUID();
 
   const lead = {

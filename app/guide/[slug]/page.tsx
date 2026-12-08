@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GUIDES, findGuide, findService } from "@/lib/pages";
+import { GUIDE_VISIBILI, findGuide, findService } from "@/lib/pages";
 import { SITE, pageTitle, breadcrumbLd } from "@/lib/site";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
 
 export const dynamicParams = false;
-export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
+// solo le guide rivista (in anteprima anche le bozze): le altre rispondono 404
+export function generateStaticParams() { return GUIDE_VISIBILI.map((g) => ({ slug: g.slug })); }
 
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const g = findGuide((await params).slug);
-  if (!g) notFound();
+  if (!g || !GUIDE_VISIBILI.includes(g)) notFound();
   const svc = findService(g.cta);
   const article = {
     "@context": "https://schema.org",
@@ -50,7 +51,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <p className="crumb"><Link href="/">Home</Link> / <Link href="/guide">Guide</Link></p>
             <h1>{g.title}</h1>
             <p className="lead">{g.lead}</p>
-            <div className="byline"><span>Di Geom. Marco Lombardo</span><span>Ultima revisione: {fmt(g.updated)}</span></div>
+            {g.reviewed
+              ? <div className="byline"><span>Di Geom. Marco Lombardo</span><span>Ultima revisione: {fmt(g.updated)}</span></div>
+              : <p className="bozza">Bozza in revisione · non pubblicata, visibile solo in anteprima</p>}
           </div>
         </div>
       </section>

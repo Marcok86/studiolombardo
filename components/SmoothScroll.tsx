@@ -13,8 +13,21 @@ export default function SmoothScroll() {
       const need = a?.dataset.need;
       if (need) window.dispatchEvent(new CustomEvent("stl:need", { detail: need }));
     };
+    // WCAG 2.4.11: l'elemento che riceve il focus da tastiera non resta sotto la barra in alto o i pulsanti fissi in basso
+    const onFocus = (e: FocusEvent) => {
+      const t = e.target as HTMLElement;
+      if (!t?.getBoundingClientRect || t.closest("header, .scta, [role=dialog]")) return;
+      const r = t.getBoundingClientRect();
+      const alto = (document.getElementById("nav")?.getBoundingClientRect().bottom ?? 0) + 8;
+      // su telefono i pulsanti fissi possono comparire durante lo scorrimento: il loro spazio resta sempre riservato
+      const scta = document.querySelector<HTMLElement>(".scta");
+      const basso = innerHeight - (scta && getComputedStyle(scta).display !== "none" ? 90 : 8);
+      if (r.top < alto) scrollBy({ top: r.top - alto, behavior: "instant" });
+      else if (r.bottom > basso) scrollBy({ top: r.bottom - basso, behavior: "instant" });
+    };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    document.addEventListener("focusin", onFocus);
+    return () => { document.removeEventListener("click", onClick); document.removeEventListener("focusin", onFocus); };
   }, []);
 
   useEffect(() => {

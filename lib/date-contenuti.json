@@ -1,0 +1,138 @@
+{
+ "/autorizzazione-paesaggistica": {
+  "data": "2026-12-08",
+  "impronta": "c1bb94d72682d2c9"
+ },
+ "/catasto-frazionamenti-accatastamenti": {
+  "data": "2026-12-08",
+  "impronta": "d36cf45ad83ca97c"
+ },
+ "/computo-metrico-contabilita-lavori": {
+  "data": "2026-12-08",
+  "impronta": "6fa1502256d2f752"
+ },
+ "/coordinamento-sicurezza-cantieri": {
+  "data": "2026-12-08",
+  "impronta": "af8c00aa2f5b71c6"
+ },
+ "/costruire-casa": {
+  "data": "2026-12-08",
+  "impronta": "18fcc2f187576806"
+ },
+ "/direzione-lavori": {
+  "data": "2026-12-08",
+  "impronta": "e65e469b2b29ed6f"
+ },
+ "/due-diligence-immobiliare": {
+  "data": "2026-12-08",
+  "impronta": "a4d15f036541af2f"
+ },
+ "/efficienza-energetica-ape": {
+  "data": "2026-12-08",
+  "impronta": "4e0b5753064fa22f"
+ },
+ "/": {
+  "data": "2026-12-08",
+  "impronta": "5492e7070c5cb030"
+ },
+ "/lavori": {
+  "data": "2026-12-08",
+  "impronta": "582adfa945d125e3"
+ },
+ "/lavori/appartamento-gallarate": {
+  "data": "2026-12-08",
+  "impronta": "7ce6477dcb5a154e"
+ },
+ "/lavori/bifamiliare-locate": {
+  "data": "2026-12-08",
+  "impronta": "e53ccc3ec1a91487"
+ },
+ "/lavori/bifamiliare-vendita": {
+  "data": "2026-12-08",
+  "impronta": "ac49b1c4bc5ab249"
+ },
+ "/lavori/complesso-tradate": {
+  "data": "2026-12-08",
+  "impronta": "4739e1e0867249df"
+ },
+ "/lavori/sottotetto-azzate": {
+  "data": "2026-12-08",
+  "impronta": "9b790942b8554ed5"
+ },
+ "/lavori/villa-tradate": {
+  "data": "2026-12-08",
+  "impronta": "27f9e27330320e98"
+ },
+ "/metodo": {
+  "data": "2026-12-08",
+  "impronta": "d37acf0bb6bc8b85"
+ },
+ "/modellazione-3d-rendering": {
+  "data": "2026-12-08",
+  "impronta": "95d9efcf7d7c1cbe"
+ },
+ "/perizie-stime-immobiliari": {
+  "data": "2026-12-08",
+  "impronta": "5c697d647eb610fb"
+ },
+ "/pratiche-edilizie-catastali": {
+  "data": "2026-12-08",
+  "impronta": "c1cfa13438b37c28"
+ },
+ "/privacy": {
+  "data": "2026-12-07",
+  "impronta": "f75e871eaf39ab18"
+ },
+ "/progettazione-architettonica": {
+  "data": "2026-12-08",
+  "impronta": "feca1080026bb0fc"
+ },
+ "/progetto-distribuzione-appartamento": {
+  "data": "2026-12-08",
+  "impronta": "2e772220437a3411"
+ },
+ "/rilievi-laser-scanner": {
+  "data": "2026-12-08",
+  "impronta": "0a0fd4eaeefcc78d"
+ },
+ "/rilievo-topografico-gnss": {
+  "data": "2026-12-08",
+  "impronta": "0ebe53d764e75c38"
+ },
+ "/ristrutturare-casa": {
+  "data": "2026-12-08",
+  "impronta": "dd4370504df8d161"
+ },
+ "/sanatoria-edilizia": {
+  "data": "2026-12-08",
+  "impronta": "0ab34fecda321182"
+ },
+ "/servizi": {
+  "data": "2026-12-08",
+  "impronta": "b5fb3b393393a81f"
+ },
+ "/stima-costi-ristrutturazione": {
+  "data": "2026-12-08",
+  "impronta": "3145ac42588da2fd"
+ },
+ "/studio": {
+  "data": "2026-12-08",
+  "impronta": "36c15bd12a33d07d"
+ },
+ "/successione-immobili": {
+  "data": "2026-12-08",
+  "impronta": "e306bb962af16493"
+ },
+ "/sviluppo-immobiliare-imprese": {
+  "data": "2026-12-08",
+  "impronta": "5fb74e607ae1bcc8"
+ },
+ "/urbanistica-pgt": {
+  "data": "2026-12-08",
+  "impronta": "7d50b8fff243fe3a"
+ },
+ "/verifica-conformita-immobile": {
+  "data": "2026-12-08",
+  "impronta": "c67fc4ce2565be2f"
+ }
+}

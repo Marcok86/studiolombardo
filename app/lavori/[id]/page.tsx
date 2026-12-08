@@ -5,7 +5,7 @@ import Galleria from "@/components/Galleria";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
 import { PROGETTI } from "@/lib/progetti";
-import { linkLabel } from "@/lib/pages";
+import { linkLabel, findService } from "@/lib/pages";
 import { breadcrumbLd, pageTitle } from "@/lib/site";
 
 // Una pagina per ogni progetto del portfolio (masterplan, Fase 4), generata dai dati di lib/progetti.ts.
@@ -82,7 +82,7 @@ export default async function ProgettoPage({ params }: { params: Promise<{ id: s
           </nav>
         </div>
       </section>
-      <ContactBand title="Hai un progetto simile?" />
+      <ContactBand need={findService(p.servizi[0])?.need ?? "ristrutturare"} title="Hai un progetto simile?" />
     </>
   );
 }

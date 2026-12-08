@@ -2,11 +2,18 @@ import type { NextConfig } from "next";
 
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://vercel.live; style-src 'self' 'unsafe-inline' https://vercel.live; img-src 'self' data: blob: https://vercel.live https://vercel.com; font-src 'self' https://vercel.live https://assets.vercel.com; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com; frame-src https://vercel.live; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
 
+// Commit servito, leggibile dalle intestazioni di ogni risposta (verifica deployment = commit approvato).
+const VERSIONE = (process.env.VERCEL_GIT_COMMIT_SHA || process.env.GIT_COMMIT || "locale").slice(0, 7);
+// File statici senza impronta nel nome: cache lunga ma con rinnovo in background, così un'immagine sostituita arriva entro un giorno.
+const CACHE_STATICI = "public, max-age=86400, stale-while-revalidate=2592000";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // La barra finale la togliamo noi, dopo i redirect storici: così un vecchio indirizzo con la barra arriva a destinazione in un solo salto.
   skipTrailingSlashRedirect: true,
+  // Il foglio di stile (11 KB compressi) va dentro la pagina: niente richiesta che blocca il primo disegno su rete lenta.
+  experimental: { inlineCss: true },
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [
@@ -18,9 +25,15 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           // Next.js inserisce script in linea per le pagine statiche: senza nonce serve 'unsafe-inline'. vercel.live = barra di commento delle anteprime.
-          { key: "Content-Security-Policy", value: CSP }
+          { key: "Content-Security-Policy", value: CSP },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "X-Sito-Versione", value: VERSIONE }
         ]
-      }
+      },
+      // font: mai sostituiti con lo stesso nome (in caso, si cambia nome al file)
+      { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      { source: "/img/:file*", headers: [{ key: "Cache-Control", value: CACHE_STATICI }] },
+      { source: "/logo/:file*", headers: [{ key: "Cache-Control", value: CACHE_STATICI }] }
     ];
   },
   async redirects() {

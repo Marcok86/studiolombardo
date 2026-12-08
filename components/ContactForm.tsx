@@ -9,7 +9,8 @@ type Status = { kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?:
 export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   const path = usePathname();
   const [step, setStep] = useState(0);
-  const [need, setNeed] = useState<string>(defaultNeed ?? NEEDS[0].id);
+  // Nessuna scelta preimpostata se la pagina non indica il servizio: meglio una domanda che un contesto sbagliato.
+  const [need, setNeed] = useState<string>(defaultNeed ?? "");
   const [err, setErr] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const form = useRef<HTMLFormElement>(null);
@@ -27,10 +28,19 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   const val = (n: string) => ((form.current?.elements.namedItem(n) as HTMLInputElement | null)?.value ?? "").trim();
   const checked = (n: string) => !!(form.current?.elements.namedItem(n) as HTMLInputElement | null)?.checked;
 
+  // a ogni passaggio il focus va al primo campo del nuovo gruppo (chi usa tastiera o lettore di schermo non resta sul pulsante)
+  const vai = (s: number) => {
+    setStep(s);
+    requestAnimationFrame(() => {
+      const fs = form.current?.querySelectorAll("fieldset")[s];
+      (fs?.querySelector<HTMLElement>("input:checked") ?? fs?.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea"))?.focus();
+    });
+  };
   const next = async () => {
     setErr("");
+    if (step === 0 && !need) { setErr("Scegli di cosa hai bisogno, anche «Non so, aiutatemi a capire»."); return; }
     if (step === 1 && !val("comune")) { setErr("Indica il comune dell'immobile."); return; }
-    if (step < 2) { setStep(step + 1); return; }
+    if (step < 2) { vai(step + 1); return; }
     if (!val("nome")) { setErr("Scrivi nome e cognome."); return; }
     if (!val("email").includes("@") && !val("telefono")) { setErr("Lascia almeno un'email o un telefono."); return; }
     if (!checked("privacy")) { setErr("Conferma di aver letto l'informativa privacy."); return; }
@@ -46,7 +56,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
       nome: val("nome"), telefono: val("telefono"), email: val("email"), videocall: checked("videocall"), privacy: true,
       pagina: path, referrer: document.referrer || null,
       utm_source: params.get("utm_source"), utm_medium: params.get("utm_medium"), utm_campaign: params.get("utm_campaign"),
-      website: val("website"), elapsed: Date.now() - started.current
+      website: val("hp_verifica"), elapsed: Date.now() - started.current
     };
     try {
       const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -119,11 +129,11 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
         <p className="note">L&apos;invio è una richiesta di contatto: non è un incarico né un preventivo vincolante.</p>
         <label className="chk" htmlFor="f-priv"><input id="f-priv" name="privacy" type="checkbox" /> Ho letto l&apos;<Link href="/privacy">informativa privacy</Link> e chiedo di essere ricontattato</label>
         {/* campo trappola per i bot: invisibile alle persone */}
-        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />
+        <input name="hp_verifica" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />
       </fieldset>
       <p className="err" role="alert">{err}</p>
       <div className="nav2">
-        <button type="button" className="btn ghost" style={{ visibility: step ? "visible" : "hidden" }} onClick={() => { setErr(""); setStep(step - 1); }}>Indietro</button>
+        <button type="button" className="btn ghost" style={{ visibility: step ? "visible" : "hidden" }} onClick={() => { setErr(""); vai(step - 1); }}>Indietro</button>
         <button type="submit" className="btn gold" disabled={status.kind === "sending"}>{step === 2 ? (status.kind === "sending" ? "Invio…" : "Invia la richiesta") : "Avanti"}</button>
       </div>
     </form>

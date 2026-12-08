@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { Ico } from "./Ico";
 import { SITE } from "@/lib/site";
-import { GUIDES } from "@/lib/pages";
+import { GUIDE_VISIBILI } from "@/lib/pages";
 import { AREE } from "@/lib/aree";
 import { PROFESSIONISTI } from "@/lib/professionisti";
 import { visibile } from "@/lib/bozze";
@@ -19,7 +19,7 @@ export default function Footer() {
         </div>
         <div className="fg">
           <div className="f-brand">
-            <Link className="brand" href="/" aria-label="Studio Tecnico Lombardo, pagina iniziale">
+            <Link className="brand" href="/">
               <span><b>Studio Tecnico Lombardo</b><small>Geometri · Locate Varesino (CO)</small></span>
             </Link>
             <p>Progettazione, pratiche, cantiere e rilievi con un solo referente, dalla prima verifica alla fine dei lavori.</p>
@@ -32,11 +32,13 @@ export default function Footer() {
             {AREE.map((a) => <Link key={a.id} href={`/servizi#${a.id}`}>{a.title}</Link>)}
             <Link href="/servizi" className="f-all">Tutti i servizi →</Link>
           </div>
-          <div>
-            <b>Guide</b>
-            {GUIDES.map((g) => <Link key={g.slug} href={`/guide/${g.slug}`}>{g.title}</Link>)}
-            <Link href="/guide" className="f-all">Tutte le guide →</Link>
-          </div>
+          {GUIDE_VISIBILI.length > 0 && (
+            <div>
+              <b>Guide</b>
+              {GUIDE_VISIBILI.map((g) => <Link key={g.slug} href={`/guide/${g.slug}`}>{g.title}</Link>)}
+              <Link href="/guide" className="f-all">Tutte le guide →</Link>
+            </div>
+          )}
           <div>
             <b>Studio</b>
             <Link href="/studio">Lo Studio</Link>

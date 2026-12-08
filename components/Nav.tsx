@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Logo from "./Logo";
 import { Ico } from "./Ico";
 import { AREE } from "@/lib/aree";
@@ -45,12 +45,15 @@ export default function Nav() {
 
   const enter = () => { if (t.current) clearTimeout(t.current); setMega(true); };
   const leave = () => { t.current = setTimeout(() => setMega(false), 160); };
-  const contatti = path === "/" ? "#contatti" : "/#contatti";
+  // Il modulo è in fondo a ogni pagina tranne l'informativa: «Contatti» porta a quello della pagina, che conosce già il servizio.
+  const router = useRouter();
+  const contatti = path === "/privacy" ? "/#contatti" : "#contatti";
+  const vaiContatti = (e: MouseEvent) => { if (contatti === "#contatti" && !document.getElementById("contatti")) { e.preventDefault(); router.push("/#contatti"); } };
 
   return (
     <header className={`nav${solid ? " solid" : ""}${mega ? " mega-on" : ""}`} id="nav">
       <div className="wrap">
-        <Link className="brand" href="/" aria-label="Studio Tecnico Lombardo, pagina iniziale">
+        <Link className="brand" href="/">
           <Logo dark />
           <span>
             <b>Studio Tecnico Lombardo</b>
@@ -81,7 +84,7 @@ export default function Nav() {
           <Link href="/metodo">Metodo</Link>
           <Link href="/lavori">Progetti</Link>
           <Link href="/studio">Lo Studio</Link>
-          <Link className="btn gold" href={contatti}>Contatti</Link>
+          <a className="btn gold" href={contatti} onClick={vaiContatti}>Contatti</a>
         </nav>
         <button className="burger" aria-label={open ? "Chiudi il menu" : "Apri il menu"} aria-expanded={open} aria-controls="mmenu" onClick={() => setOpen((o) => !o)}>
           <Ico k={open ? "x" : "menu"} />
@@ -108,7 +111,7 @@ export default function Nav() {
           <Link className="mm-big" href="/lavori">Progetti</Link>
           <Link className="mm-big" href="/studio">Lo Studio</Link>
           <div className="mm-cta">
-            <Link className="btn gold" href={contatti} onClick={() => setOpen(false)}>Richiedi una consulenza</Link>
+            <a className="btn gold" href={contatti} onClick={(e) => { setOpen(false); vaiContatti(e); }}>Richiedi una consulenza</a>
             <a className="btn ghost" href={`tel:${SITE.phoneHref}`}>Chiama {SITE.phone}</a>
           </div>
         </nav>

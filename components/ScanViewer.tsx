@@ -46,10 +46,18 @@ function buildCloud() {
 
 const MODES = ["Quota", "Intensità", "Sezione"];
 
+// un punto su due, per i telefoni
+function dimezza(c: ReturnType<typeof buildCloud>) {
+  const n = Math.floor(c.n / 2), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), inten = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const j = i * 2; pos.set(c.pos.subarray(j * 3, j * 3 + 3), i * 3); col.set(c.col.subarray(j * 3, j * 3 + 3), i * 3); inten[i] = c.inten[j]; }
+  return { n, pos, col, inten };
+}
+
 export default function ScanViewer() {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef(0);
+  const giro = useRef(0); // rotazione chiesta con i pulsanti (alternativa al trascinamento, WCAG 2.5.7)
   const [mode, setMode] = useState(0);
   const [count, setCount] = useState("");
   const [stato, setStato] = useState<"attesa" | "pronto" | "statico">("attesa");
@@ -57,6 +65,13 @@ export default function ScanViewer() {
     // La libreria 3D (circa 530 KB) si scarica solo quando la sezione si avvicina allo schermo.
     const el0 = box.current!;
     let stop: (() => void) | undefined, gone = false;
+    // Dispositivi deboli o risparmio dati: niente 3D, resta l'immagine fissa della stessa nuvola (nessun download di three.js).
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData || (nav.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- stato deciso dalle capacità del dispositivo, leggibili solo nel browser
+      setStato("statico");
+      return;
+    }
     const lazy = new IntersectionObserver((es) => {
       if (!es[0].isIntersecting) return;
       lazy.disconnect();
@@ -67,10 +82,13 @@ export default function ScanViewer() {
 
   function run(THREE: typeof T): (() => void) | undefined {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const telefono = matchMedia("(pointer: coarse) and (max-width: 860px)").matches;
     let R: T.WebGLRenderer;
-    // senza WebGL resta l'immagine fissa della stessa nuvola
-    try { R = new THREE.WebGLRenderer({ canvas: cv.current!, antialias: true, alpha: true }); } catch { setStato("statico"); return; }
-    const { n, pos, col, inten } = buildCloud();
+    // senza WebGL resta l'immagine fissa della stessa nuvola; su telefono niente antialiasing e scheda grafica a basso consumo
+    try { R = new THREE.WebGLRenderer({ canvas: cv.current!, antialias: !telefono, alpha: true, powerPreference: "low-power" }); } catch { setStato("statico"); return; }
+    const intera = buildCloud();
+    // su telefono un punto su due: metà memoria e metà lavoro per la scheda grafica, aspetto quasi identico
+    const { n, pos, col, inten } = telefono ? dimezza(intera) : intera;
     setCount(n.toLocaleString("it-IT") + " punti");
     const G = new THREE.BufferGeometry();
     G.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -84,7 +102,7 @@ export default function ScanViewer() {
     const LM = new THREE.LineBasicMaterial({ color: 0xc9a94e }); S.add(new THREE.Line(TG, LM));
     const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
     const el = box.current!;
-    const size = () => { const w = el.clientWidth, h = el.clientHeight, dpr = Math.min(devicePixelRatio, 2); R.setPixelRatio(dpr); U.uPx.value = dpr; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const size = () => { const w = el.clientWidth, h = el.clientHeight, dpr = Math.min(devicePixelRatio, telefono ? 1.5 : 2); R.setPixelRatio(dpr); U.uPx.value = dpr; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     size(); const ro = new ResizeObserver(size); ro.observe(el);
     let yaw = 0.7, pitch = 0.32, drag: { x: number; y: number; yaw: number; pitch: number } | null = null, vis = false, raf = 0, last = -1;
     const vy = reduce ? 0 : 0.0025;
@@ -92,9 +110,14 @@ export default function ScanViewer() {
     const move = (e: PointerEvent) => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * 0.006; pitch = clamp(drag.pitch + (e.clientY - drag.y) * 0.004, 0.05, 1.2); };
     const up = () => { drag = null; };
     el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
-    const io = new IntersectionObserver((es) => { vis = es[0].isIntersecting; }); io.observe(el);
+    // il ciclo di disegno gira solo mentre la sezione è a schermo
+    const io = new IntersectionObserver((es) => { const v = es[0].isIntersecting; if (v && !vis) { vis = true; loop(); } else if (!v) { vis = false; cancelAnimationFrame(raf); } }); io.observe(el);
+    // se il sistema toglie il contesto grafico (memoria, scheda in background) si torna all'immagine fissa
+    const perso = (e: Event) => { e.preventDefault(); cancelAnimationFrame(raf); vis = false; setStato("statico"); };
+    cv.current!.addEventListener("webglcontextlost", perso);
     const loop = () => {
       raf = requestAnimationFrame(loop); if (!vis) return;
+      if (giro.current) { yaw += giro.current; giro.current = 0; }
       const m = modeRef.current;
       if (m !== last) { if (m === 2) { U.uCut.value = 6; yaw = 0.35; pitch = 0.42; } last = m; }
       if (!drag && m !== 2) yaw += vy;
@@ -103,9 +126,8 @@ export default function ScanViewer() {
       const d = 23; cam.position.set(Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d + 2, Math.cos(yaw) * Math.cos(pitch) * d); cam.lookAt(0, 3, 0);
       R.render(S, cam);
     };
-    loop();
     setStato("pronto");
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); G.dispose(); M.dispose(); TG.dispose(); LM.dispose(); R.dispose(); };
+    return () => { cancelAnimationFrame(raf); cv.current?.removeEventListener("webglcontextlost", perso); ro.disconnect(); io.disconnect(); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); G.dispose(); M.dispose(); TG.dispose(); LM.dispose(); R.dispose(); };
   }
   }, []);
   const pick = (m: number) => { modeRef.current = m; setMode(m); };
@@ -117,6 +139,8 @@ export default function ScanViewer() {
       <div className="lbl t"><span>{stato === "statico" ? "Anteprima fissa" : "Trascina per ruotare"}</span><span>{count}</span></div>
       {stato !== "statico" && <div className="modes" role="group" aria-label="Visualizzazione">
         {MODES.map((m, i) => <button key={m} type="button" aria-pressed={mode === i} onClick={() => pick(i)}>{m}</button>)}
+        <button type="button" className="giro" aria-label="Ruota a sinistra" onClick={() => { giro.current -= 0.4; }}>↺</button>
+        <button type="button" className="giro" aria-label="Ruota a destra" onClick={() => { giro.current += 0.4; }}>↻</button>
       </div>}
       <div className="lbl b"><span className="legend"><i />quota</span><span>Modello dimostrativo di nuvola di punti</span></div>
     </div>

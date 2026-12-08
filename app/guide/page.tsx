@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
-import { GUIDES, findService } from "@/lib/pages";
+import { notFound } from "next/navigation";
+import { GUIDE_VISIBILI, findService } from "@/lib/pages";
 import { AREE } from "@/lib/aree";
 import { breadcrumbLd } from "@/lib/site";
 
 // Indice del knowledge center (masterplan, Fase 4). Finché nessuna guida è rivista da Marco resta fuori da Google.
-const rivista = GUIDES.some((g) => g.reviewed);
+const rivista = GUIDE_VISIBILI.some((g) => g.reviewed);
 
 export const metadata: Metadata = {
   title: "Guide tecniche sulla casa",
@@ -19,8 +20,9 @@ export const metadata: Metadata = {
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
 
 export default function GuideIndice() {
+  if (!GUIDE_VISIBILI.length) notFound(); // in produzione, finché nessuna guida è rivista, l'indice non esiste
   // ogni guida sta sotto la disciplina della scheda servizio a cui rimanda
-  const gruppi = AREE.map((a) => ({ a, guide: GUIDES.filter((g) => a.slugs.includes(g.cta)) })).filter((x) => x.guide.length);
+  const gruppi = AREE.map((a) => ({ a, guide: GUIDE_VISIBILI.filter((g) => a.slugs.includes(g.cta)) })).filter((x) => x.guide.length);
   return (
     <>
       <JsonLd data={breadcrumbLd([["Home", "/"], ["Guide", "/guide"]])} />
@@ -42,7 +44,7 @@ export default function GuideIndice() {
                   const s = findService(g.cta);
                   return (
                     <Link key={g.slug} href={`/guide/${g.slug}`}>
-                      <span className="gd-m">{g.reviewed ? `Rivista il ${fmt(g.updated)}` : "In revisione"}{s ? ` · ${s.label}` : ""}</span>
+                      <span className="gd-m">{g.reviewed ? `Rivista il ${fmt(g.updated)}` : "Bozza in revisione"}{s ? ` · ${s.label}` : ""}</span>
                       <b>{g.title}</b>
                       <span className="gd-l">{g.lead}</span>
                       <i>Leggi la guida</i>

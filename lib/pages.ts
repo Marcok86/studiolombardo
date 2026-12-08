@@ -1,4 +1,5 @@
 import type { NeedId } from "./site";
+import { visibile } from "./bozze";
 
 export type Faq = { q: string; a: string };
 export type ServicePage = {
@@ -1227,6 +1228,11 @@ export const GUIDES: Guide[] = [
     cta: "sanatoria-edilizia"
   }
 ];
+
+// Guide in revisione (reviewed: false): esistono solo nelle anteprime, come le altre bozze (lib/bozze.ts).
+// In produzione non hanno pagina, non sono nel footer, nell'indice né nei collegamenti delle schede.
+export const GUIDE_VISIBILI = GUIDES.filter((g) => visibile(g.reviewed));
+export const collegamentoVisibile = (r: string) => !r.startsWith("guide/") || GUIDE_VISIBILI.some((g) => `guide/${g.slug}` === r);
 
 export const findService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const findGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

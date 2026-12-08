@@ -8,7 +8,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . && tsc --noEmit",
-    "immagini": "node scripts/immagini.mjs"
+    "immagini": "node scripts/immagini.mjs",
+    "date-contenuti": "next build && node scripts/date-contenuti.mjs",
+    "verifica": "npm run lint && next build && node tests/verifica.mjs",
+    "test:sito": "node tests/verifica.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -21,8 +24,10 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/three": "0.187.0",
+    "axe-core": "^4.14.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
+    "playwright": "^1.63.0",
     "typescript": "5.9.3"
   },
   "engines": {

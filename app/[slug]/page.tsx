@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SERVICES, findService, linkLabel } from "@/lib/pages";
+import { SERVICES, findService, linkLabel, collegamentoVisibile } from "@/lib/pages";
 import { SITE, pageTitle } from "@/lib/site";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
@@ -270,7 +270,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="wrap">
           <div className="sh"><p className="lab">Approfondisci</p><div><h2>Servizi e guide <em>collegati</em>.</h2></div></div>
           <div className="rel">
-            {s.related.map((r) => <Link key={r} href={`/${r}`}>{linkLabel(r)}<span>{r.startsWith("guide/") ? "Guida" : "Servizio"} →</span></Link>)}
+            {s.related.filter(collegamentoVisibile).map((r) => <Link key={r} href={`/${r}`}>{linkLabel(r)}<span>{r.startsWith("guide/") ? "Guida" : "Servizio"} →</span></Link>)}
           </div>
         </div>
       </section>

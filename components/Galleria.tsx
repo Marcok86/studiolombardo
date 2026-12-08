@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Progetto } from "@/lib/progetti";
 import Link from "next/link";
 import { resp } from "@/lib/immagini";
@@ -13,12 +14,37 @@ export default function Galleria({ progetti, solo = false }: { progetti: Progett
 
   const step = useCallback((d: number) => setOpen((o) => o && { p: o.p, i: (o.i + d + progetti[o.p].img.length) % progetti[o.p].img.length }), [progetti]);
 
+  const aperta = open !== null;
+  const dlg = useRef<HTMLDivElement>(null);
+  const torna = useRef<HTMLElement | null>(null); // l'elemento che ha aperto la galleria: ci torna il focus alla chiusura
+  const apri = (p: number, i: number) => { torna.current = document.activeElement as HTMLElement | null; setOpen({ p, i }); };
+
+  // Finestra modale vera (WCAG 2.4.3, 2.1.2): fuori portale, resto della pagina inerte, focus dentro e Tab che non esce.
   useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); };
-    document.addEventListener("keydown", k); document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", k); document.body.style.overflow = ""; };
-  }, [open, step]);
+    if (!aperta) return;
+    const fuori = [...document.body.children].filter((e) => e !== dlg.current) as HTMLElement[];
+    fuori.forEach((e) => e.setAttribute("inert", ""));
+    document.body.style.overflow = "hidden";
+    dlg.current?.querySelector<HTMLButtonElement>("button[data-chiudi]")?.focus();
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "Tab" && dlg.current) {
+        const b = [...dlg.current.querySelectorAll<HTMLElement>("button")];
+        const i = b.indexOf(document.activeElement as HTMLElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); b[b.length - 1].focus(); }
+        else if (!e.shiftKey && i === b.length - 1) { e.preventDefault(); b[0].focus(); }
+      }
+    };
+    document.addEventListener("keydown", k);
+    return () => {
+      document.removeEventListener("keydown", k);
+      fuori.forEach((e) => e.removeAttribute("inert"));
+      document.body.style.overflow = "";
+      torna.current?.focus();
+    };
+  }, [aperta, step]);
 
   const x0 = useRef(0); // inizio dello scorrimento col dito, conservato tra un rendering e l'altro
   return (
@@ -26,7 +52,7 @@ export default function Galleria({ progetti, solo = false }: { progetti: Progett
       <div className="cases">
         {progetti.map((p, pi) => (
           <article className="case rv" id={p.id} key={p.id}>
-            <button className="case-main" onClick={() => setOpen({ p: pi, i: cur[pi] })}>
+            <button className="case-main" onClick={() => apri(pi, cur[pi])}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img {...resp(`/img/lavori/${p.img[cur[pi]]}-m.webp`, "(max-width: 900px) calc(100vw - 40px), 60vw")} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} width={1100} height={620} loading={pi < 1 ? "eager" : "lazy"} fetchPriority={pi < 1 ? "high" : "auto"} />
               {!solo && <span className="case-n" aria-hidden="true">{String(pi + 1).padStart(2, "0")}</span>}
@@ -43,9 +69,9 @@ export default function Galleria({ progetti, solo = false }: { progetti: Progett
                   <button key={src} className={i === cur[pi] ? "on" : ""} aria-label={`Immagine ${i + 1} di ${p.img.length}`}
                     onMouseEnter={() => setCur((c) => c.map((v, j) => (j === pi ? i : v)))}
                     onFocus={() => setCur((c) => c.map((v, j) => (j === pi ? i : v)))}
-                    onClick={() => setOpen({ p: pi, i })}>
+                    onClick={() => apri(pi, i)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/img/lavori/${src}-s.webp`} srcSet={`/img/lavori/${src}-s.webp 320w, /img/lavori/${src}-t.webp 720w`} sizes="(max-width: 900px) 40vw, 180px" alt="" loading="lazy" />
+                    <img src={`/img/lavori/${src}-q.webp`} alt="" loading="lazy" width={240} height={240} />
                   </button>
                 ))}
               </div>
@@ -55,8 +81,8 @@ export default function Galleria({ progetti, solo = false }: { progetti: Progett
         ))}
       </div>
 
-      {open && (
-        <div className="lbx" role="dialog" aria-modal="true" aria-label={progetti[open.p].titolo} onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}
+      {open && createPortal(
+        <div className="lbx" ref={dlg} role="dialog" aria-modal="true" aria-label={progetti[open.p].titolo} onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}
           onTouchStart={(e) => { x0.current = e.touches[0].clientX; }} onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 40) step(d < 0 ? 1 : -1); }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={open.i} src={`/img/lavori/${progetti[open.p].img[open.i]}.webp`} alt={`Render di progetto: ${progetti[open.p].titolo}`} />
@@ -65,10 +91,11 @@ export default function Galleria({ progetti, solo = false }: { progetti: Progett
             <span className="lbx-btns">
               <button onClick={() => step(-1)} aria-label="Immagine precedente">←</button>
               <button onClick={() => step(1)} aria-label="Immagine successiva">→</button>
-              <button onClick={() => setOpen(null)} aria-label="Chiudi">✕</button>
+              <button onClick={() => setOpen(null)} aria-label="Chiudi la galleria" data-chiudi>✕</button>
             </span>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

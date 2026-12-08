@@ -1,0 +1,28 @@
+# Controlli automatici prima della pubblicazione: lint, tipi, build di produzione e tests/verifica.mjs
+# (collegamenti, redirect, intestazioni, accessibilità WCAG 2.2, galleria, modulo con Supabase finto, guide, sitemap).
+# Su una pull request verso main, un controllo rosso segnala la regressione prima del merge.
+name: Verifica sito
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verifica
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esito-verifica
+          path: tests/ultimo-esito.json
+          if-no-files-found: ignore
