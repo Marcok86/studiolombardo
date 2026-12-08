@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SERVICES.map((s) => ({ url: `${SITE.url}/${s.slug}`, lastModified: now, priority: 0.9 })),
     ...GUIDES.filter((g) => g.reviewed).map((g) => ({ url: `${SITE.url}/guide/${g.slug}`, lastModified: new Date(g.updated), priority: 0.7 })),
     { url: `${SITE.url}/servizi`, lastModified: now, priority: 0.9 },
+    { url: `${SITE.url}/metodo`, lastModified: now, priority: 0.8 },
     { url: `${SITE.url}/studio`, lastModified: now, priority: 0.8 },
     { url: `${SITE.url}/lavori`, lastModified: now, priority: 0.8 },
     { url: `${SITE.url}/privacy`, lastModified: now, priority: 0.2 }

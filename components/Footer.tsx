@@ -37,9 +37,9 @@ export default function Footer() {
           <div>
             <b>Studio</b>
             <Link href="/studio">Lo Studio</Link>
+            <Link href="/metodo">Il metodo</Link>
             <Link href="/lavori">Progetti</Link>
             <Link href="/rilievi-laser-scanner">Rilievi 3D</Link>
-            <Link href="/#faq">Domande frequenti</Link>
             <Link href="/#contatti">Contatti</Link>
           </div>
         </div>

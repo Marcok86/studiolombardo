@@ -9,11 +9,12 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Servizi",
-  description: "Progettazione, pratiche e sanatorie, direzione lavori e sicurezza, computi, rilievi laser SLAM e GNSS, catasto, successioni, due diligence e stime: i servizi dello Studio Tecnico Lombardo.",
+  description: "Progettazione e sviluppo, rilievi laser SLAM e GNSS, conformità, sanatorie e pratiche, paesaggistica e PGT, direzione lavori, sicurezza, computi ed energia: i servizi dello Studio Tecnico Lombardo.",
   alternates: { canonical: "/servizi" }
 };
 
 export default function Servizi() {
+  const n = AREE.reduce((t, a) => t + a.slugs.length, 0);
   const list = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -27,7 +28,7 @@ export default function Servizi() {
         <div className="wrap" style={{ display: "block" }}>
           <p className="crumb"><Link href="/">Home</Link> / Servizi</p>
           <h1>Servizi tecnici per l&apos;edilizia, <em>con un solo referente</em>.</h1>
-          <p className="lead" style={{ maxWidth: "42em" }}>Sei aree, quattordici servizi, un solo referente. Ogni scheda spiega il problema, come lavoriamo, cosa serve per partire e cosa ottieni alla fine. Le prestazioni specialistiche (strutture, impianti, energia) le coordiniamo con professionisti qualificati.</p>
+          <p className="lead" style={{ maxWidth: "42em" }}>Quattro discipline, {n} servizi, un solo referente. Ogni scheda elenca le prestazioni, le fasi dell&apos;incarico come compaiono nei nostri preventivi, cosa serve per partire e cosa ottieni. Le progettazioni specialistiche (strutture, impianti, energia) le coordiniamo con professionisti qualificati.</p>
           <nav className="area-jump" aria-label="Vai all'area">
             {AREE.map((a) => <a key={a.id} href={`#${a.id}`}>{a.title}</a>)}
           </nav>

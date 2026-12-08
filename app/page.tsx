@@ -21,8 +21,8 @@ export default function Home() {
           <div className="sh">
             <p className="lab">01 — Servizi</p>
             <div>
-              <h2>Sei ambiti, <em>un solo referente</em>.</h2>
-              <p>Ogni servizio parte da un problema concreto e arriva a un risultato verificabile. Le prestazioni specialistiche (strutture, impianti, energia) le coordiniamo noi con professionisti qualificati.</p>
+              <h2>Competenze integrate, <em>un solo referente</em>.</h2>
+              <p>Quattro discipline che coprono l&apos;intero processo edilizio, dalla prima verifica all&apos;agibilità. Puoi affidarci tutto il percorso o una singola prestazione; le progettazioni specialistiche le coordiniamo noi con professionisti qualificati.</p>
             </div>
           </div>
           <Indice />

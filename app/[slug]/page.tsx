@@ -9,16 +9,24 @@ import JsonLd from "@/components/JsonLd";
 import { Ico } from "@/components/Ico";
 import { PROGETTI } from "@/lib/progetti";
 import { AREE } from "@/lib/aree";
+import { INCARICHI } from "@/lib/incarichi";
 
 // Progetto del portfolio da mostrare in fondo a ciascun servizio, quando pertinente.
 const CASO: Record<string, string> = {
   "ristrutturare-casa": "appartamento-gallarate",
   "costruire-casa": "villa-tradate",
   "progetto-distribuzione-appartamento": "sottotetto-azzate",
-  "direzione-lavori-sicurezza-cantieri": "complesso-tradate",
+  "direzione-lavori": "complesso-tradate",
   "computo-metrico-contabilita-lavori": "bifamiliare-locate",
-  "stima-costi-ristrutturazione": "appartamento-gallarate"
+  "stima-costi-ristrutturazione": "appartamento-gallarate",
+  "progettazione-architettonica": "bifamiliare-locate",
+  "modellazione-3d-rendering": "complesso-tradate",
+  "sviluppo-immobiliare-imprese": "bifamiliare-vendita",
+  "rilievi-laser-scanner": "sottotetto-azzate"
 };
+
+// Le immagini in /img/ctx sono illustrative (non lavori dello Studio): la didascalia lo dice.
+const didascalia = (src: string) => (src.startsWith("/img/ctx/") ? "Immagine illustrativa" : "Render di progetto");
 
 export const dynamicParams = false;
 export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.slug })); }
@@ -39,6 +47,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const area = AREE.find((a) => a.slugs.includes(s.slug));
   const caso = PROGETTI.find((p) => p.id === CASO[s.slug]);
+  const inc = INCARICHI[s.slug];
+  const foto = inc?.foto && inc.foto.src !== s.image ? inc.foto : null;
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -77,7 +87,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.image} alt={s.imageAlt} />
-            <figcaption>Render di progetto</figcaption>
+            <figcaption>{didascalia(s.image)}</figcaption>
           </figure>
         </div>
       </section>
@@ -98,24 +108,95 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {s.problem.map((p) => <p key={p}>{p}</p>)}
           </div>
           <div className="rv">
-            <h2>Come lavoriamo</h2>
-            <ol className="route num">
-              {s.steps.map((st) => <li key={st[0]}><b>{st[0]}</b><span>{st[1]}</span></li>)}
-            </ol>
+            <h2>Cosa ottieni</h2>
+            <ul className="outcome">{s.outcome.map((o) => <li key={o}>{o}</li>)}</ul>
+            {!inc && (
+              <>
+                <h2 style={{ marginTop: 56 }}>Come lavoriamo</h2>
+                <ol className="route num">
+                  {s.steps.map((st) => <li key={st[0]}><b>{st[0]}</b><span>{st[1]}</span></li>)}
+                </ol>
+              </>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="band" style={{ paddingTop: 0 }}>
-        <div className="wrap svc">
-          <div className="rv">
-            <h2>Cosa ottieni</h2>
-            <ul className="outcome">{s.outcome.map((o) => <li key={o}>{o}</li>)}</ul>
+      {s.offerti && (
+        <section className="band alt" id="prestazioni">
+          <div className="wrap">
+            <div className="sh">
+              <p className="lab">Le prestazioni</p>
+              <div>
+                <h2>{s.motto ?? "Cosa facciamo"}</h2>
+                <p>L&apos;elenco completo di ciò che lo Studio svolge in questo ambito. Le singole prestazioni si combinano nell&apos;incarico in base al tuo caso.</p>
+              </div>
+            </div>
+            {s.offerti.map((g, gi) => (
+              <div className="cat-g" key={gi}>
+                {g.h && <h3>{g.h}</h3>}
+                <ul className="cat">{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              </div>
+            ))}
           </div>
+        </section>
+      )}
+
+      {foto && (
+        <figure className="ctx-fig wrap rv">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={foto.src} alt={foto.alt} loading="lazy" width={1600} height={1075} />
+          <figcaption>{didascalia(foto.src)} · {foto.alt}</figcaption>
+        </figure>
+      )}
+
+      {inc && (
+        <section className="band" id="incarico">
+          <div className="wrap">
+            <div className="sh">
+              <p className="lab">L&apos;incarico</p>
+              <div>
+                <h2>{inc.fasi.length > 4 ? <>{inc.fasi.length} fasi, <em>descritte per iscritto</em>.</> : <>Fase per fase, <em>per iscritto</em>.</>}</h2>
+                <p>Sono le stesse voci del nostro preventivo d&apos;incarico: per ogni fase sai cosa facciamo e cosa ricevi. Il compenso è suddiviso per fasi e i pagamenti seguono l&apos;avanzamento. <Link className="tl-link" href="/metodo">Il metodo dello Studio</Link></p>
+              </div>
+            </div>
+            <ol className="fasi">
+              {inc.fasi.map((f, i) => (
+                <li key={f.t + i} className="rv">
+                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{f.t}</h3>
+                    <p>{f.d}</p>
+                    {f.p && <ul>{f.p.map((x) => <li key={x}>{x}</li>)}</ul>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="aparte">
+              <div>
+                <b>Da valutare a parte</b>
+                <span>Le escludiamo dall&apos;incarico base e le quantifichiamo prima, solo se servono.</span>
+              </div>
+              <ul>{inc.aParte.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="band" style={inc ? { paddingTop: 0 } : undefined}>
+        <div className="wrap svc">
           <div className="rv">
             <h2>Per partire</h2>
             <p>Non serve avere tutto: ti diciamo noi cosa manca e come recuperarlo.</p>
             <div className="docs">{s.docs.map((d) => <span key={d}>{d}</span>)}</div>
+          </div>
+          <div className="rv start-cta">
+            <h2>Il primo passo</h2>
+            <p>Raccontaci l&apos;immobile e l&apos;obiettivo. Ti rispondiamo con il percorso, i documenti utili e un preventivo d&apos;incarico scritto.</p>
+            <div className="cta" style={{ alignItems: "center", gap: 28 }}>
+              <a className="btn green" href="#contatti" data-need={s.need}>Richiedi una valutazione</a>
+              <a className="tl-link" href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
+            </div>
           </div>
         </div>
       </section>

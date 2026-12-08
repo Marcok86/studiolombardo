@@ -19,22 +19,39 @@ export type ServicePage = {
   outcome: string[];
   faqs: Faq[];
   related: string[];
+  motto?: string; // frase-guida della disciplina, sopra il catalogo delle prestazioni
+  offerti?: { h?: string; items: string[] }[]; // catalogo completo delle prestazioni, ricavato dai preventivi d'incarico
 };
 
 export const SERVICES: ServicePage[] = [
   {
     slug: "verifica-conformita-immobile",
     need: "compravendita",
-    label: "Verifica di conformità",
-    promise: "Compra e vendi casa senza sorprese",
-    title: "Verifica di conformità prima di comprare o vendere casa",
-    metaTitle: "Verifica conformità urbanistica e catastale prima del rogito",
+    label: "Stato legittimo e conformità",
+    promise: "Compra, vendi o trasforma un immobile senza sorprese",
+    title: "Stato legittimo e conformità, prima di comprare, vendere o ristrutturare",
+    metaTitle: "Verifica dello stato legittimo e della conformità urbanistica e catastale",
     metaDescription:
-      "Controlliamo titoli edilizi, planimetria catastale e stato reale dell'immobile prima del rogito. Analisi documentali anche a distanza, in tutta Italia.",
+      "Accesso agli atti, visure storiche, rilievo e confronto tra stato di fatto, titoli edilizi e catasto. Relazione scritta sulle difformità e sulle strade per regolarizzarle.",
     lead:
-      "Una difformità scoperta dopo il preliminare costa tempo, soldi e a volte la vendita. Confrontiamo titoli edilizi, catasto e stato reale e ti diciamo, per iscritto, cosa è in regola e cosa no.",
-    image: "/img/bifamiliare.webp",
-    imageAlt: "Render di progetto di una villa bifamiliare a Locate Varesino",
+      "Una difformità scoperta dopo il preliminare costa tempo, soldi e a volte la vendita. Ricostruiamo la storia dell'immobile, lo misuriamo e confrontiamo realtà, titoli edilizi e catasto: ti diciamo per iscritto cosa è in regola e cosa no.",
+    image: "/img/ctx/documenti.webp",
+    imageAlt: "Pratiche edilizie d'archivio e planimetrie catastali sul tavolo dello Studio",
+    motto: "Conoscere un immobile prima di acquistarlo, venderlo o trasformarlo.",
+    offerti: [{ items: [
+      "Accesso agli atti edilizi comunali",
+      "Ricerche documentali e archivistiche",
+      "Acquisizione dei titoli abilitativi pregressi",
+      "Ricostruzione della storia urbanistico-edilizia",
+      "Visure catastali attuali e storiche",
+      "Verifica dello stato legittimo (art. 9-bis D.P.R. 380/2001)",
+      "Verifica della conformità urbanistico-edilizia",
+      "Verifica della corrispondenza catastale",
+      "Confronto tra stato di fatto e stato autorizzato",
+      "Individuazione delle difformità edilizie e catastali",
+      "Valutazione delle procedure di regolarizzazione",
+      "Assistenza tecnica alle compravendite"
+    ] }],
     area: "Province di Como, Varese e Milano; analisi documentale in tutta Italia",
     problem: [
       "Conformità catastale e conformità urbanistica non sono la stessa cosa. La prima riguarda la planimetria depositata al Catasto, la seconda i titoli edilizi rilasciati dal Comune. Un immobile può avere una planimetria aggiornata e, allo stesso tempo, opere mai autorizzate.",
@@ -74,6 +91,18 @@ export const SERVICES: ServicePage[] = [
     image: "/img/complesso.webp",
     imageAlt: "Render di progetto di un complesso residenziale a Tradate",
     area: "Province di Como, Varese e Milano",
+    motto: "Ogni difformità ha la sua strada: prima si capisce quale.",
+    offerti: [{ items: [
+      "Ricostruzione dello stato legittimo",
+      "Classificazione delle difformità edilizie",
+      "Verifica delle tolleranze costruttive ed esecutive",
+      "Accertamento di conformità e sanatorie",
+      "Procedure semplificate del Decreto Salva Casa",
+      "Compatibilità paesaggistica per opere in area vincolata",
+      "Calcolo di sanzioni, oblazioni e oneri",
+      "Progetto di adeguamento o rimozione delle opere non sanabili",
+      "Aggiornamento catastale coerente con lo stato legittimo"
+    ] }],
     problem: [
       "Un tramezzo spostato, una finestra allargata, un sottotetto reso abitabile, una veranda chiusa: sono situazioni frequenti, spesso ereditate da lavori fatti anni fa. Il problema emerge quando si vende, si chiede un mutuo o si avviano nuovi lavori.",
       "Il Decreto Salva Casa ha ampliato le tolleranze e introdotto procedure più semplici per alcune difformità, ma ogni caso va verificato sui titoli reali dell'immobile e sulle regole del Comune."
@@ -111,6 +140,7 @@ export const SERVICES: ServicePage[] = [
     image: "/img/gallarate.webp",
     imageAlt: "Render di progetto di un appartamento ristrutturato a Gallarate",
     area: "Province di Como, Varese e Milano",
+    motto: "Un solo referente, dal rilievo alle chiavi.",
     problem: [
       "Una ristrutturazione mette insieme progetto, burocrazia, imprese e budget. Quando ognuno di questi pezzi ha un referente diverso, le responsabilità si perdono e i tempi si allungano.",
       "Il titolo edilizio dipende da cosa cambia: le opere interne senza modifiche strutturali richiedono di norma una CILA; interventi su strutture, prospetti o volumi richiedono SCIA o permesso di costruire. Lo verifichiamo sul tuo immobile e sul regolamento del tuo Comune."
@@ -148,6 +178,7 @@ export const SERVICES: ServicePage[] = [
     image: "/img/hero.webp",
     imageAlt: "Render di progetto di una villa singola a Tradate",
     area: "Province di Como, Varese e Milano",
+    motto: "Dal lotto alle chiavi, con i costi chiari fin dall'inizio.",
     problem: [
       "Su un lotto edificabile pesano indici del piano del Comune, distanze, vincoli e oneri. Una stima dei costi fatta con forchette generiche al metro quadro può sbagliare di decine di migliaia di euro.",
       "Lo Studio lavora con modelli di costo costruiti su computi metrici di cantieri reali della zona, e segue l'intervento dalla verifica del lotto alla consegna."
@@ -166,24 +197,42 @@ export const SERVICES: ServicePage[] = [
     ],
     faqs: [
       { q: "Quanto costa costruire una casa?", a: "Dipende da superfici, tipologia, finiture e impianti. Le medie nazionali al metro quadro sono forchette larghe: noi partiamo da computi di cantieri reali della zona e ti diamo un quadro economico voce per voce." },
-      { q: "Fate anche i calcoli strutturali?", a: "Le strutture le progetta un ingegnere strutturista della nostra rete; lo Studio coordina tutti i professionisti e resta il tuo unico referente." }
+      { q: "Fate anche i calcoli strutturali?", a: "Le strutture le progetta un ingegnere strutturista della nostra rete; lo Studio coordina tutti i professionisti e resta il tuo unico referente." },
+      { q: "Quali relazioni specialistiche servono?", a: "Di solito relazione energetica (Legge 10), prevenzione del radon, relazione geologica e geotecnica, invarianza idraulica e progetto strutturale con denuncia sismica. Le coordiniamo noi; gli onorari degli specialisti li conosci e li approvi prima." }
     ],
-    related: ["ristrutturare-casa", "rilievi-laser-scanner", "due-diligence-immobiliare"]
+    related: ["progettazione-architettonica", "urbanistica-pgt", "modellazione-3d-rendering"]
   },
   {
     slug: "rilievi-laser-scanner",
     need: "rilievo",
-    label: "Rilievi laser scanner",
+    label: "Laser scanner 3D SLAM",
     promise: "Il tuo edificio misurato in 3D, pronto per il progetto",
-    title: "Rilievi laser scanner SLAM e topografia GNSS RTK",
+    title: "Rilievi laser scanner 3D SLAM, nuvole di punti e restituzione CAD",
     metaTitle: "Rilievo laser scanner SLAM e nuvola di punti",
     metaDescription:
       "Rilievi di edifici con scanner laser palmare SLAM e topografia GNSS RTK: nuvola di punti, piante, sezioni, prospetti DWG. Anche per studi tecnici e imprese.",
     lead:
       "Acquisiamo interi edifici camminando con uno scanner laser palmare e li inquadriamo con il GNSS RTK. Consegniamo nuvola di punti ed elaborati CAD al livello di dettaglio concordato.",
-    image: "/img/azzate.webp",
-    imageAlt: "Render di progetto di un sottotetto recuperato ad Azzate",
+    image: "/img/ctx/rilievo-slam.webp",
+    imageAlt: "Rilievo con laser scanner SLAM palmare in un appartamento da ristrutturare",
     area: "Lombardia; altre regioni su richiesta",
+    motto: "Digitalizziamo la realtà per progettare su misure affidabili.",
+    offerti: [{ items: [
+      "Rilievi architettonici e geometrici",
+      "Rilievi plano-altimetrici",
+      "Rilievi con laser scanner 3D SLAM CHCNAV RS7",
+      "Digitalizzazione di edifici e unità immobiliari",
+      "Acquisizione di nuvole di punti tridimensionali",
+      "Misure dirette integrative",
+      "Registrazione e allineamento delle scansioni",
+      "Post-processing, filtraggio e ottimizzazione dei dati",
+      "Estrazione di sezioni orizzontali e verticali",
+      "Restituzione vettoriale in CAD",
+      "Piante, prospetti e sezioni dello stato di fatto",
+      "Calcolo di superfici e consistenze",
+      "Tavole comparative con progetti e catasto",
+      "Consegna della nuvola in formato .LAS o .E57"
+    ] }],
     problem: [
       "Un progetto su un edificio esistente vale quanto il rilievo da cui parte. Misure incomplete significano varianti, ritardi e sorprese in cantiere.",
       "Con lo scanner laser palmare CHCNAV RS7 acquisiamo ambienti, facciate e coperture in movimento; con i ricevitori GNSS RTK inquadriamo il rilievo e verifichiamo i punti di controllo."
@@ -205,7 +254,7 @@ export const SERVICES: ServicePage[] = [
       { q: "Lavorate per altri studi tecnici?", a: "Sì. Forniamo rilievi e restituzioni a progettisti, imprese e studi tecnici, nel formato e con il livello di dettaglio concordati." },
       { q: "Che precisione ottenete?", a: "Dipende da strumento, ambiente e controllo topografico. La concordiamo per iscritto in base allo scopo del rilievo, invece di promettere un numero valido per tutti i casi." }
     ],
-    related: ["rilievo-topografico-gnss", "ristrutturare-casa", "costruire-casa"]
+    related: ["rilievo-topografico-gnss", "modellazione-3d-rendering", "verifica-conformita-immobile"]
   },
   {
     slug: "successione-immobili",
@@ -247,42 +296,55 @@ export const SERVICES: ServicePage[] = [
     slug: "due-diligence-immobiliare",
     need: "impresa",
     label: "Due diligence immobiliare",
-    promise: "Mantieni il controllo del tuo investimento",
-    title: "Due diligence immobiliare, computi e controllo dei cantieri",
-    metaTitle: "Due diligence immobiliare e computi metrici per investitori e imprese",
+    promise: "Compra, vendi o investi conoscendo davvero l'immobile",
+    title: "Due diligence immobiliare per chi compra, vende o investe",
+    metaTitle: "Due diligence immobiliare tecnica e vendor due diligence",
     metaDescription:
-      "Verifiche tecnico-urbanistiche prima dell'acquisto, computi metrici estimativi, quadri economici, contabilità lavori e coordinamento sicurezza per imprese e investitori.",
+      "Verifiche ipocatastali, rilievo laser scanner e GNSS, stato legittimo, regolarizzazioni catastali e relazione di conformità per il rogito. Anche vendor due diligence prima della vendita.",
     lead:
-      "Per imprese, società immobiliari e investitori: numeri chiari prima di decidere e controllo durante il cantiere. Ti diciamo quanto costa davvero l'operazione e dove sono i rischi.",
+      "Per privati, società e investitori: prima di firmare ricostruiamo la situazione tecnica dell'immobile e ti diciamo dove sono i rischi. Per chi vende, prepariamo l'immobile prima di metterlo sul mercato.",
     image: "/img/complesso.webp",
     imageAlt: "Render di progetto di un complesso residenziale a Tradate",
     area: "Tutta Italia per la parte documentale; Lombardia per sopralluoghi e cantieri",
+    motto: "Decidere sui fatti, non sulle supposizioni.",
+    offerti: [{ items: [
+      "Recupero e analisi della documentazione edilizia e catastale",
+      "Verifiche ipocatastali",
+      "Rilievo laser scanner dei fabbricati e GNSS delle aree esterne",
+      "Attestazione dello stato legittimo",
+      "Relazione tecnica di conformità per il rogito",
+      "Vendor due diligence prima della messa in vendita",
+      "Frazionamenti di aree pertinenziali e regolarizzazioni catastali",
+      "APE delle unità da trasferire",
+      "Fattibilità e costi di trasformazione per investitori"
+    ] }],
     problem: [
-      "In un'operazione immobiliare il margine si difende prima del rogito: difformità non emerse, oneri sottovalutati, tempi autorizzativi lunghi e stime dei lavori troppo ottimistiche possono assorbire l'intero utile.",
-      "Lo Studio analizza titoli, vincoli e stato di fatto, costruisce computi e quadri economici e, a operazione avviata, segue contabilità e sicurezza del cantiere."
+      "In una compravendita il valore si difende prima del rogito: difformità non emerse, aree pertinenziali mai frazionate, planimetrie non aggiornate o vincoli trascurati possono bloccare l'atto o assorbire il margine di un'operazione.",
+      "Lo Studio ricostruisce titoli e passaggi di proprietà, misura l'immobile con laser scanner e GNSS e mette tutto a confronto. Il risultato è una relazione utilizzabile da notaio, banca e controparte, con le regolarizzazioni necessarie già impostate."
     ],
     steps: [
-      ["Due diligence tecnico-urbanistica", "titoli, conformità, vincoli, fattibilità e rischi"],
-      ["Computo metrico e quadro economico", "budget realistico e confronto delle offerte"],
-      ["Coordinamento della sicurezza", "PSC, verifica dei POS, verbali di sopralluogo CSE"],
-      ["Contabilità e avanzamento", "SAL, varianti, chiusura lavori"]
+      ["Documenti e verifiche ipocatastali", "titoli edilizi, atti, visure e mappe"],
+      ["Rilievo", "laser scanner per i fabbricati, GNSS per le aree esterne"],
+      ["Stato legittimo e conformità", "confronto tra realtà, titoli e catasto"],
+      ["Relazione e regolarizzazioni", "criticità, condizioni per l'atto, pratiche catastali"]
     ],
-    docs: ["Documenti dell'immobile o del lotto", "Obiettivo dell'operazione", "Progetti o preventivi esistenti"],
+    docs: ["Documenti dell'immobile o del lotto", "Obiettivo dell'operazione e scadenze", "Bozze di preliminare o di atto, se esistono"],
     outcome: [
       "Una relazione per decidere se procedere, rinegoziare o rinunciare",
-      "Un quadro economico voce per voce",
-      "Un cantiere documentato e in regola"
+      "Le regolarizzazioni catastali impostate prima del rogito",
+      "Per chi vende: un immobile pronto per il mercato, senza sorprese in trattativa"
     ],
     faqs: [
-      { q: "Lavorate da remoto?", a: "La due diligence documentale e i computi sì, in tutta Italia. Sopralluoghi, rilievi e cantieri li seguiamo in Lombardia." },
-      { q: "Fate anche il coordinamento della sicurezza?", a: "Sì, come CSP e CSE ai sensi del D.Lgs. 81/2008, con verbali di sopralluogo e prescrizioni documentate." }
+      { q: "Lavorate da remoto?", a: "La parte documentale sì, in tutta Italia. Sopralluoghi e rilievi li seguiamo in Lombardia; altrove valutiamo caso per caso." },
+      { q: "Cos'è la vendor due diligence?", a: "È la verifica fatta da chi vende, prima di mettere l'immobile sul mercato. Si scoprono e si risolvono le criticità in anticipo, e al rogito si arriva con una relazione di conformità già pronta." },
+      { q: "Valutate anche la convenienza di un investimento?", a: "Sì: oltre alla conformità stimiamo costi e tempi degli interventi necessari, così il prezzo si può confrontare con il valore reale dell'operazione." }
     ],
-    related: ["verifica-conformita-immobile", "costruire-casa", "rilievi-laser-scanner"]
+    related: ["verifica-conformita-immobile", "sviluppo-immobiliare-imprese", "rilievi-laser-scanner"]
   },
   {
     slug: "rilievo-topografico-gnss",
     need: "rilievo",
-    label: "Rilievo topografico GNSS",
+    label: "Topografia GNSS RTK",
     promise: "Il terreno misurato e inquadrato, pronto per progetto e pratiche",
     title: "Rilievo topografico del terreno con GNSS RTK",
     metaTitle: "Rilievo topografico e piano quotato con GNSS RTK",
@@ -290,9 +352,22 @@ export const SERVICES: ServicePage[] = [
       "Rilievi planoaltimetrici di lotti e terreni con ricevitori GNSS RTK collegati alla rete SPIN3: piano quotato in DWG, coordinate e report di qualità punto per punto.",
     lead:
       "Misuriamo lotti, terreni e aree esterne con ricevitori GNSS RTK collegati alla rete di stazioni permanenti. Consegniamo il piano quotato in DWG e, per ogni punto, la precisione ottenuta.",
-    image: "/img/complesso.webp",
-    imageAlt: "Render di progetto di un complesso residenziale a Tradate",
+    image: "/img/ctx/gnss-lotto.webp",
+    imageAlt: "Rilievo GNSS RTK di un lotto edificabile ai margini di un paese",
     area: "Province di Como, Varese e Milano",
+    motto: "Ogni punto misurato, inquadrato e documentato.",
+    offerti: [{ items: [
+      "Rilievi plano-altimetrici di lotti e terreni",
+      "Piani quotati e curve di livello",
+      "Rilievo di confini, recinzioni e fabbricati esistenti",
+      "Ricerca e verifica dei punti fiduciali",
+      "Inquadramento sulla rete di stazioni permanenti SPIN3",
+      "Rilievi celerimetrici con stazione totale",
+      "Tracciamenti e picchettamenti di progetto",
+      "Verifiche di distanze e quote in cantiere",
+      "Report di qualità punto per punto",
+      "Coordinate nel sistema di riferimento richiesto"
+    ] }],
     problem: [
       "Un progetto di nuova costruzione, un piano attuativo o una verifica delle distanze partono dalle quote reali del terreno. Usare la sola mappa catastale o un rilievo vecchio porta a errori su volumi, distanze e scavi.",
       "Lo Studio rileva con ricevitori GNSS CHCNAV i89 collegati in tempo reale alla rete di stazioni permanenti SPIN3. Ogni punto viene registrato con le sue precisioni, così il rilievo resta verificabile anche a distanza di anni."
@@ -319,8 +394,8 @@ export const SERVICES: ServicePage[] = [
   {
     slug: "catasto-frazionamenti-accatastamenti",
     need: "catasto",
-    label: "Frazionamenti e accatastamenti",
-    promise: "Catasto aggiornato, senza intoppi con l'Agenzia",
+    label: "Frazionamenti e tipi mappali",
+    promise: "Mappa e catasto aggiornati, senza intoppi con l'Agenzia",
     title: "Frazionamenti, tipi mappali e accatastamenti",
     metaTitle: "Frazionamento, tipo mappale e accatastamento DOCFA",
     metaDescription:
@@ -330,6 +405,17 @@ export const SERVICES: ServicePage[] = [
     image: "/img/bifamiliare.webp",
     imageAlt: "Render di progetto di una villa bifamiliare a Locate Varesino",
     area: "Province di Como, Varese e Milano",
+    motto: "Mappa, confini e unità immobiliari coerenti con la realtà.",
+    offerti: [{ items: [
+      "Ricerche catastali, mappe e intestazioni",
+      "Frazionamenti di terreni e aree pertinenziali",
+      "Tipi mappali per nuovi fabbricati e ampliamenti",
+      "Atti di aggiornamento PREGEO",
+      "Accatastamento di nuove unità con DOCFA",
+      "Frazionamenti e fusioni di unità immobiliari",
+      "Variazioni per diversa distribuzione o migliore rappresentazione",
+      "Verifica e ricostruzione dei confini"
+    ] }],
     problem: [
       "Il Catasto ha due archivi: Terreni e Fabbricati. Per dividere un terreno o inserire in mappa un nuovo edificio si presenta un atto di aggiornamento con la procedura PREGEO; per accatastare o modificare un'unità immobiliare si usa la procedura DOCFA.",
       "Aggiornare il catasto non rende legittima un'opera. Per questo verifichiamo prima i titoli edilizi: una planimetria nuova su opere non autorizzate crea problemi alla prossima vendita."
@@ -367,6 +453,16 @@ export const SERVICES: ServicePage[] = [
     image: "/img/interni-tradate.webp",
     imageAlt: "Render di progetto degli interni di una villa a Tradate",
     area: "Province di Como, Varese e Milano",
+    motto: "Un parere tecnico motivato, con metodo e fonti dichiarati.",
+    offerti: [{ items: [
+      "Stime del valore di mercato",
+      "Valutazioni per divisioni ereditarie e tra comproprietari",
+      "Valutazioni a supporto di trattative e finanziamenti",
+      "Perizie su difetti, infiltrazioni e danni",
+      "Consulenze tecniche di parte (CTP)",
+      "Perizie asseverate e giurate",
+      "Calcolo di superfici e consistenze"
+    ] }],
     problem: [
       "Una stima per vendere, dividere un'eredità o trattare con la banca e una perizia su un'infiltrazione richiedono metodi diversi. La prima confronta l'immobile con compravendite simili della zona; la seconda ricostruisce cause e responsabilità dai rilievi in sopralluogo.",
       "Il valore della perizia dipende dall'uso che ne farai: un parere informale, una relazione da allegare a un accordo, una consulenza di parte in un procedimento o una perizia asseverata hanno forma e responsabilità diverse."
@@ -463,50 +559,119 @@ export const SERVICES: ServicePage[] = [
     related: ["progetto-distribuzione-appartamento", "ristrutturare-casa", "due-diligence-immobiliare"]
   },
   {
-    slug: "direzione-lavori-sicurezza-cantieri",
-    need: "impresa",
-    label: "Direzione lavori e sicurezza",
-    promise: "Un cantiere controllato, in regola e documentato",
-    title: "Direzione lavori e coordinamento della sicurezza CSP/CSE",
-    metaTitle: "Direzione lavori e coordinatore della sicurezza CSP/CSE",
+    slug: "direzione-lavori",
+    need: "ristrutturare",
+    label: "Direzione lavori",
+    promise: "Un cantiere controllato, come da progetto e da contratto",
+    title: "Direzione lavori e gestione tecnica del cantiere",
+    metaTitle: "Direzione lavori per ristrutturazioni e nuove costruzioni",
     metaDescription:
-      "Direzione lavori e coordinamento della sicurezza in progettazione ed esecuzione (D.Lgs. 81/2008) per privati, imprese e società immobiliari. Incarichi congiunti o separati.",
+      "Cronoprogramma, sopralluoghi documentati, controllo di materiali e lavorazioni, coordinamento di imprese e impiantisti, verifica dei SAL, varianti e chiusura del cantiere.",
     lead:
-      "Seguiamo il cantiere con due incarichi distinti, affidabili insieme o separatamente: la direzione lavori, che controlla che le opere siano eseguite come da progetto, e il coordinamento della sicurezza, che organizza il lavoro di più imprese nello stesso cantiere.",
-    image: "/img/lavori/tcr-25.webp",
-    imageAlt: "Render di progetto di un complesso residenziale a Tradate",
+      "Il direttore dei lavori è il tuo tecnico in cantiere: verifica che le opere corrispondano al progetto, al capitolato e al contratto, coordina imprese e impiantisti e ti dice cosa pagare e quando.",
+    image: "/img/ctx/cantiere-appartamento.webp",
+    imageAlt: "Direttore dei lavori che verifica le nuove tramezzature in un appartamento in ristrutturazione",
     area: "Province di Como, Varese e Milano",
+    motto: "Dal progetto alla sua concreta realizzazione.",
+    offerti: [{ items: [
+      "Direzione lavori architettonica",
+      "Sopralluoghi periodici documentati",
+      "Tracciamento delle opere",
+      "Controllo qualitativo delle lavorazioni",
+      "Verifica dei materiali rispetto al capitolato",
+      "Verifica della conformità delle opere al progetto",
+      "Coordinamento tecnico di imprese e installatori",
+      "Cronoprogramma dei lavori",
+      "Monitoraggio dei tempi di realizzazione",
+      "Gestione tecnica delle varianti in corso d'opera",
+      "Verifica delle lavorazioni prima dei pagamenti a SAL",
+      "Accertamento dell'ultimazione delle opere",
+      "Raccolta di certificazioni e dichiarazioni di conformità",
+      "Verifica conclusiva di conformità delle opere"
+    ] }],
     problem: [
-      "Direzione lavori e sicurezza non sono la stessa prestazione. Il direttore dei lavori verifica che le opere corrispondano al progetto, ai titoli edilizi e al contratto; il coordinatore per la sicurezza organizza e controlla le condizioni di lavoro quando nel cantiere operano più imprese, anche non contemporaneamente.",
-      "Il D.Lgs. 81/2008 pone obblighi precisi in capo al committente: nominare i coordinatori quando ne ricorrono i presupposti e verificare l'idoneità delle imprese. Un incarico scritto chiaro, con ruoli e responsabilità definiti, è il primo strumento di tutela."
+      "In cantiere le decisioni si prendono ogni giorno: una quota da fissare, un materiale da sostituire, un impiantista che deve passare prima del cartongessista. Senza una regia tecnica, ogni scelta la fa chi è presente in quel momento, non necessariamente nel tuo interesse.",
+      "La direzione lavori mette ordine: un programma condiviso, controlli documentati, pagamenti legati a ciò che è stato davvero eseguito. A fine lavori raccoglie certificazioni e dichiarazioni di conformità, indispensabili per chiudere le pratiche."
     ],
     steps: [
-      ["Inquadramento dell'intervento", "titolo edilizio, imprese previste, durata e fasi, per capire quali incarichi servono"],
-      ["Coordinamento in progettazione (CSP)", "piano di sicurezza e coordinamento e fascicolo dell'opera, nei casi previsti"],
-      ["Avvio del cantiere", "verifica dei piani operativi delle imprese, riunione di coordinamento, programma dei sopralluoghi"],
-      ["Esecuzione (DL e CSE)", "sopralluoghi documentati, verbali, gestione delle varianti, stati di avanzamento se affidati"],
-      ["Fine lavori", "documentazione finale di competenza, supporto ad accatastamento e agibilità"]
+      ["Avvio", "cronoprogramma con impresa e impiantisti, verifica dei documenti di cantiere"],
+      ["Controllo delle opere", "sopralluoghi, tracciamenti, verifica di materiali e lavorazioni"],
+      ["Contabilità", "stati di avanzamento verificati prima di ogni pagamento, varianti valutate"],
+      ["Chiusura", "ultimazione, certificazioni, verifica finale di conformità"]
     ],
-    docs: ["Progetto o descrizione dei lavori", "Titolo edilizio, se già rilasciato", "Imprese coinvolte o da selezionare", "Tempi previsti per l'avvio e la durata"],
+    docs: ["Progetto e titolo edilizio", "Contratto e preventivi delle imprese", "Capitolato o descrizione delle finiture", "Tempi desiderati per inizio e fine lavori"],
     outcome: [
-      "Un incarico scritto con prestazioni, responsabilità e calendario dei sopralluoghi",
-      "Verbali di sopralluogo e di coordinamento sempre disponibili per committente e imprese",
-      "Un unico riferimento tecnico in cantiere, anche se il progetto è di un altro professionista"
+      "Un cronoprogramma condiviso con imprese e impiantisti",
+      "Verbali di sopralluogo e SAL verificati prima di ogni pagamento",
+      "A fine lavori: certificazioni raccolte e pratiche pronte per la chiusura"
     ],
     faqs: [
-      { q: "Quando serve il coordinatore per la sicurezza?", a: "In generale quando nel cantiere è prevista la presenza, anche non contemporanea, di più imprese esecutrici. Verifichiamo il tuo caso prima dell'avvio dei lavori, perché la nomina va fatta per tempo." },
-      { q: "Potete seguire solo la sicurezza, o solo la direzione lavori?", a: "Sì. I due incarichi possono essere affidati insieme o separatamente, anche quando il progetto è di un altro professionista." },
-      { q: "Lavorate anche per le imprese?", a: "Sì: affianchiamo imprese e società immobiliari con incarichi, responsabilità e fasi definiti per iscritto, comprese contabilità lavori e stati di avanzamento." },
-      { q: "Ogni quanto venite in cantiere?", a: "La frequenza dei sopralluoghi si concorda nell'incarico in base alle fasi più delicate del lavoro. Ogni sopralluogo è documentato con un verbale." }
+      { q: "Ogni quanto venite in cantiere?", a: "La frequenza dei sopralluoghi si concorda nell'incarico in base alle fasi più delicate del lavoro. Ogni sopralluogo è documentato con un verbale." },
+      { q: "Potete dirigere i lavori di un progetto di un altro tecnico?", a: "Sì, dopo aver esaminato progetto, titolo edilizio e contratti. Assumiamo l'incarico con prestazioni e responsabilità definite per iscritto." },
+      { q: "Chi controlla i pagamenti all'impresa?", a: "Prima di ogni pagamento verifichiamo lo stato di avanzamento rispetto al computo e al contratto. Paghi ciò che è stato eseguito, non ciò che è stato promesso." },
+      { q: "La direzione lavori comprende la sicurezza?", a: "No, sono due incarichi distinti, che si possono affidare insieme o separatamente. Vedi il coordinamento della sicurezza." }
     ],
-    related: ["computo-metrico-contabilita-lavori", "costruire-casa", "ristrutturare-casa"]
+    related: ["coordinamento-sicurezza-cantieri", "computo-metrico-contabilita-lavori", "ristrutturare-casa"]
+  },
+  {
+    slug: "coordinamento-sicurezza-cantieri",
+    need: "impresa",
+    label: "Coordinamento sicurezza",
+    promise: "Un cantiere organizzato e in regola con il D.Lgs. 81/2008",
+    title: "Coordinamento della sicurezza nei cantieri, in progettazione ed esecuzione",
+    metaTitle: "Coordinatore della sicurezza CSP e CSE, PSC e notifica preliminare",
+    metaDescription:
+      "Coordinamento della sicurezza in progettazione ed esecuzione: PSC, stima dei costi della sicurezza, fascicolo dell'opera, notifica preliminare, verifica dei POS, sopralluoghi e verbali.",
+    lead:
+      "Quando in cantiere lavorano più imprese, anche in momenti diversi, il committente deve nominare un coordinatore per la sicurezza. Assumiamo il ruolo in progettazione e in esecuzione, con documenti e sopralluoghi tracciati.",
+    image: "/img/ctx/sicurezza-cantiere.webp",
+    imageAlt: "Coordinatore della sicurezza in un cantiere residenziale con ponteggi e reti di protezione",
+    area: "Province di Como, Varese e Milano",
+    motto: "La sicurezza come parte del modo di costruire.",
+    offerti: [{ items: [
+      "Coordinamento in fase di progettazione (CSP)",
+      "Coordinamento in fase di esecuzione (CSE)",
+      "Piani di Sicurezza e Coordinamento (PSC)",
+      "Analisi e valutazione dei rischi di cantiere",
+      "Analisi delle interferenze tra le lavorazioni",
+      "Stima dei costi della sicurezza",
+      "Fascicolo dell'opera",
+      "Notifica preliminare agli organi di vigilanza",
+      "Verifica di idoneità dei Piani Operativi di Sicurezza",
+      "Sopralluoghi e verbali di coordinamento",
+      "Aggiornamento della documentazione di sicurezza",
+      "Coordinamento di imprese e lavoratori autonomi"
+    ] }],
+    problem: [
+      "Il D.Lgs. 81/2008 attribuisce al committente obblighi precisi: nominare i coordinatori quando ne ricorrono i presupposti, verificare l'idoneità delle imprese, trasmettere la notifica preliminare nei casi previsti. Sono obblighi che restano in capo a chi commissiona i lavori, anche nei cantieri privati.",
+      "Il coordinatore organizza le lavorazioni perché le imprese non si mettano in pericolo a vicenda, verifica i loro piani operativi e controlla in cantiere che le misure previste siano applicate. Ogni sopralluogo produce un verbale, con le eventuali prescrizioni."
+    ],
+    steps: [
+      ["Inquadramento", "imprese previste, durata e fasi: quali incarichi e documenti servono"],
+      ["Progettazione (CSP)", "piano di sicurezza e coordinamento, costi della sicurezza, fascicolo dell'opera"],
+      ["Avvio del cantiere", "notifica preliminare, verifica dei POS, riunione di coordinamento"],
+      ["Esecuzione (CSE)", "sopralluoghi con verbale, aggiornamento del PSC, prescrizioni"]
+    ],
+    docs: ["Progetto o descrizione dei lavori", "Imprese e lavoratori autonomi previsti", "Durata e fasi del cantiere", "Titolo edilizio, se già presentato"],
+    outcome: [
+      "Un piano di sicurezza su misura del cantiere, non un modello generico",
+      "Verbali di sopralluogo e di coordinamento sempre disponibili",
+      "Gli obblighi del committente gestiti nei tempi giusti"
+    ],
+    faqs: [
+      { q: "Quando è obbligatorio il coordinatore?", a: "In generale quando è prevista la presenza, anche non contemporanea, di più imprese esecutrici. Va nominato prima dell'affidamento dei lavori: verifichiamo il tuo caso per tempo." },
+      { q: "Che differenza c'è tra CSP e CSE?", a: "Il CSP prepara in fase di progetto il piano di sicurezza e coordinamento e il fascicolo dell'opera. Il CSE lo applica e lo aggiorna durante i lavori. Nei lavori privati sotto i 100.000 euro non soggetti a permesso di costruire, le funzioni del CSP le svolge il CSE." },
+      { q: "Posso affidarvi solo la sicurezza?", a: "Sì. Il coordinamento è indipendente dalla direzione lavori e può essere affidato anche quando progetto e direzione sono di un altro professionista." },
+      { q: "Lavorate anche per le imprese?", a: "Sì: per imprese e società immobiliari assumiamo il ruolo di coordinatore nei loro cantieri, con incarichi e responsabilità definiti per iscritto." }
+    ],
+    related: ["direzione-lavori", "sviluppo-immobiliare-imprese", "costruire-casa"]
   },
   {
     slug: "computo-metrico-contabilita-lavori",
     need: "impresa",
-    label: "Computi e gestione economica",
+    label: "Gestione economica e appalti",
     promise: "Sai quanto costa, quanto hai speso e quanto manca",
-    title: "Computo metrico, quadro economico e contabilità lavori",
+    title: "Computi metrici, capitolati, appalti e controllo dei costi",
     metaTitle: "Computo metrico estimativo, contabilità lavori e business plan immobiliare",
     metaDescription:
       "Computi metrici estimativi, confronto dei preventivi, quadro economico, business plan immobiliari e controllo dei costi in cantiere. Anche a distanza, in tutta Italia.",
@@ -515,6 +680,23 @@ export const SERVICES: ServicePage[] = [
     image: "/img/lavori/tvs-12.webp",
     imageAlt: "Render di progetto di una villa singola a Tradate, vista dall'alto",
     area: "Tutta Italia, partendo dagli elaborati di progetto",
+    motto: "Conoscere i costi, confrontare le offerte, governare l'investimento.",
+    offerti: [{ items: [
+      "Valutazione economica degli interventi",
+      "Quadri economici di spesa",
+      "Computi metrici estimativi su prezzari CCIAA",
+      "Analisi delle quantità e delle lavorazioni",
+      "Capitolati tecnici e descrittivi",
+      "Definizione delle caratteristiche dei materiali",
+      "Documentazione per le richieste di offerta",
+      "Confronto tecnico-economico dei preventivi",
+      "Assistenza nella scelta delle imprese",
+      "Schemi di contratto d'appalto",
+      "Modalità di contabilizzazione e pagamento a SAL",
+      "Verifica dei costi delle varianti",
+      "Verifica degli stati di avanzamento lavori",
+      "Monitoraggio economico fino al consuntivo"
+    ] }],
     problem: [
       "Due preventivi con lo stesso totale possono comprendere lavori diversi: uno include demolizioni, smaltimenti e assistenze murarie, l'altro no. Senza un computo che misuri le quantità e descriva ogni voce, il confronto tra imprese è solo apparente.",
       "Durante il cantiere varianti e lavorazioni impreviste spostano il totale. Tenere distinti gli importi già spesi, gli impegni presi e i lavori ancora da affidare è l'unico modo per sapere in tempo se il budget regge."
@@ -538,7 +720,374 @@ export const SERVICES: ServicePage[] = [
       { q: "Potete intervenire a cantiere già avviato?", a: "Sì, se possiamo ricostruire le opere eseguite e gli impegni già assunti. Partiamo da contratti, preventivi approvati e ultimi SAL per stimare quanto resta da spendere." },
       { q: "Affiancate anche le imprese che preparano un'offerta?", a: "Sì: verifichiamo le quantità e analizziamo i prezzi in base a materiali, manodopera e mezzi. Acquisita la commessa, le stesse voci servono a seguirne i costi e valutare le varianti." }
     ],
-    related: ["stima-costi-ristrutturazione", "direzione-lavori-sicurezza-cantieri", "due-diligence-immobiliare"]
+    related: ["stima-costi-ristrutturazione", "direzione-lavori", "sviluppo-immobiliare-imprese"]
+  },
+  {
+    slug: "progettazione-architettonica",
+    need: "ristrutturare",
+    label: "Progettazione architettonica",
+    promise: "Dall'idea al progetto, dentro le regole e dentro il budget",
+    title: "Progettazione architettonica di case, appartamenti ed edifici",
+    metaTitle: "Progettazione architettonica: ristrutturazioni, ampliamenti e nuove costruzioni",
+    metaDescription:
+      "Studi di fattibilità, soluzioni distributive, progetto preliminare e definitivo con verifiche urbanistiche, igienico-sanitarie, energetiche e di accessibilità. Coordinamento degli specialisti.",
+    lead:
+      "Un progetto vale se si può realizzare: rispetta le regole, sta nel budget e risponde a come vuoi vivere. Partiamo dal rilievo e dallo stato legittimo, disegniamo con te la soluzione e la verifichiamo punto per punto.",
+    image: "/img/lavori/tvs-01.webp",
+    imageAlt: "Render di progetto di una villa singola a Tradate",
+    area: "Province di Como, Varese e Milano",
+    motto: "Progettiamo spazi, trasformiamo esigenze in soluzioni concrete.",
+    offerti: [{ items: [
+      "Analisi delle esigenze della committenza",
+      "Studi di fattibilità tecnico-edilizia",
+      "Studio delle soluzioni distributive",
+      "Progettazione preliminare e definitiva",
+      "Progetti di ristrutturazione e ampliamento",
+      "Demolizioni e ricostruzioni",
+      "Ridistribuzione degli spazi interni",
+      "Piante, sezioni, prospetti e particolari",
+      "Verifiche igienico-sanitarie e aeroilluminanti",
+      "Accessibilità e barriere architettoniche",
+      "Coordinamento delle progettazioni specialistiche",
+      "Varianti di progetto"
+    ] }],
+    problem: [
+      "Un bel disegno non basta. Altezze minime, rapporti di aerazione e illuminazione, distanze, indici del piano comunale, barriere architettoniche, requisiti energetici e acustici decidono cosa si può davvero costruire. Scoprirlo a pratica depositata significa varianti, ritardi e costi.",
+      "Per questo i nostri progetti nascono da un rilievo affidabile e dalla verifica dello stato legittimo, e vengono controllati sulle norme prima di diventare una pratica. Strutture e impianti li progettano professionisti della nostra rete, coordinati dallo Studio."
+    ],
+    steps: [
+      ["Esigenze e fattibilità", "cosa ti serve, cosa permette l'immobile, quanto si può spendere"],
+      ["Soluzione di massima", "una o più alternative da discutere insieme"],
+      ["Progetto definitivo", "tavole quotate e verifiche normative complete"],
+      ["Specialisti e pratica", "strutture, impianti ed energia coordinati, titolo edilizio"]
+    ],
+    docs: ["Atto di provenienza o dati catastali", "Planimetrie o progetti esistenti", "Le tue esigenze: spazi, stanze, tempi, budget indicativo", "Foto e riferimenti che ti piacciono"],
+    outcome: [
+      "Un progetto quotato, verificato sulle norme e pronto per la pratica",
+      "Soluzioni discusse con te, con una revisione compresa",
+      "Un solo referente anche per strutturista, termotecnico e impiantisti"
+    ],
+    faqs: [
+      { q: "Che differenza c'è tra progetto preliminare e definitivo?", a: "Il preliminare fissa la soluzione e ne verifica la fattibilità, con una prima stima dei costi. Il definitivo la sviluppa in tutte le misure e le verifiche necessarie per ottenere il titolo edilizio." },
+      { q: "Quante revisioni sono comprese?", a: "Le indichiamo per iscritto nell'incarico, di norma una sulla soluzione condivisa. Modifiche sostanziali successive si concordano prima, così non ci sono sorprese." },
+      { q: "Progettate anche strutture e impianti?", a: "Li progettano professionisti abilitati della nostra rete, che coordiniamo noi. Tu hai un solo referente e un progetto coerente in tutte le sue parti." }
+    ],
+    related: ["ristrutturare-casa", "costruire-casa", "modellazione-3d-rendering"]
+  },
+  {
+    slug: "modellazione-3d-rendering",
+    need: "ristrutturare",
+    label: "Modellazione 3D e render",
+    promise: "Vedi la tua casa prima che esista",
+    title: "Modellazione 3D e render fotorealistici",
+    metaTitle: "Render fotorealistici e modellazione 3D di progetti edilizi",
+    metaDescription:
+      "Modelli tridimensionali costruiti su rilievo e progetto, render fotorealistici di interni ed esterni, confronto tra soluzioni, materiali e luce. Per privati, imprese e vendite sulla carta.",
+    lead:
+      "Una pianta dice dove sono le pareti; un render fa capire come si vivrà la casa. Costruiamo il modello 3D sulle misure del rilievo e sul progetto, così le immagini sono fedeli alla realtà.",
+    image: "/img/interni-tradate.webp",
+    imageAlt: "Render di progetto degli interni di una villa a Tradate",
+    area: "Tutta Italia, partendo dagli elaborati di progetto",
+    motto: "Vedere, capire e valutare un progetto prima di costruirlo.",
+    offerti: [{ items: [
+      "Modellazione tridimensionale architettonica",
+      "Modelli ricostruiti da rilievo laser scanner",
+      "Visualizzazione tridimensionale degli ambienti",
+      "Render fotorealistici di interni ed esterni",
+      "Confronto tra soluzioni distributive alternative",
+      "Studio di materiali e finiture",
+      "Simulazione della luce naturale e artificiale",
+      "Arredi fissi e su misura",
+      "Immagini ad alta risoluzione per presentazioni e vendita",
+      "Supporto visivo alle scelte della committenza"
+    ] }],
+    problem: [
+      "Molte scelte si sbagliano perché non si riescono a immaginare: un soggiorno che sulla carta sembra grande, un colore che con la luce da nord cambia, un'altezza che non convince. Correggerle in cantiere costa molto più che correggerle su un modello.",
+      "Il nostro modello nasce dalle misure del rilievo e dalle tavole di progetto, non da un'idea approssimata. Per le imprese diventa anche uno strumento di vendita: immagini credibili per proporre le unità prima che siano costruite."
+    ],
+    steps: [
+      ["Base del modello", "rilievo, tavole di progetto, riferimenti di materiali e arredi"],
+      ["Modello 3D", "geometrie fedeli alle misure, viste concordate"],
+      ["Materiali e luce", "finiture, colori, illuminazione naturale e artificiale"],
+      ["Render", "immagini ad alta risoluzione, con le revisioni concordate"]
+    ],
+    docs: ["Progetto o rilievo, se esistono", "Riferimenti di materiali, colori e arredi", "Gli ambienti o le viste che ti interessano"],
+    outcome: [
+      "Render ad alta risoluzione degli ambienti concordati",
+      "Alternative di materiali e finiture messe a confronto",
+      "Immagini da usare per decidere, presentare o vendere"
+    ],
+    faqs: [
+      { q: "Quante viste sono comprese?", a: "Il numero di viste si concorda nell'incarico in base agli ambienti e allo scopo. Per una ristrutturazione completa lavoriamo di solito sugli ambienti principali." },
+      { q: "Potete fare i render del progetto di un altro tecnico?", a: "Sì, partendo dalle tavole in DWG o in PDF quotato. Se mancano misure affidabili, proponiamo prima un rilievo." },
+      { q: "I render servono anche per vendere?", a: "Sì. Per imprese e sviluppatori prepariamo immagini di esterni e interni da usare in brochure e annunci, coerenti con il capitolato di vendita." }
+    ],
+    related: ["progettazione-architettonica", "rilievi-laser-scanner", "sviluppo-immobiliare-imprese"]
+  },
+  {
+    slug: "pratiche-edilizie-catastali",
+    need: "ristrutturare",
+    label: "Pratiche edilizie e catastali",
+    promise: "Il titolo giusto, depositato e seguito fino alla fine",
+    title: "Pratiche edilizie e catastali, dall'avvio dei lavori all'agibilità",
+    metaTitle: "Pratiche edilizie CILA, SCIA, permesso di costruire, DOCFA e agibilità",
+    metaDescription:
+      "Individuiamo il titolo abilitativo corretto, prepariamo e depositiamo CILA, SCIA e permessi di costruire, gestiamo integrazioni, varianti, fine lavori, DOCFA e segnalazione certificata di agibilità.",
+    lead:
+      "Ogni intervento ha il suo titolo edilizio, e sbagliarlo costa caro. Lo scegliamo sull'immobile e sul regolamento del tuo Comune, lo depositiamo noi come tecnici asseveranti e chiudiamo l'iter con catasto e agibilità.",
+    image: "/img/lavori/bv-01.webp",
+    imageAlt: "Render di progetto di una villa bifamiliare",
+    area: "Province di Como, Varese e Milano; pratiche catastali in tutta Italia",
+    motto: "Gestiamo la parte amministrativa dell'intervento, dall'inizio alla fine.",
+    offerti: [
+      { h: "Pratiche edilizie", items: [
+        "Individuazione del titolo abilitativo",
+        "Comunicazioni di inizio lavori asseverate (CILA)",
+        "Segnalazioni certificate di inizio attività (SCIA)",
+        "Permessi di costruire",
+        "Relazioni tecniche asseverate",
+        "Elaborati grafici autorizzativi",
+        "Presentazione telematica allo sportello del Comune",
+        "Gestione delle integrazioni documentali",
+        "Varianti in corso d'opera",
+        "Comunicazioni di fine lavori",
+        "Segnalazioni certificate di agibilità (SCA)"
+      ] },
+      { h: "Pratiche catastali", items: [
+        "Ricerche e consultazioni catastali",
+        "Planimetrie ed elaborati planimetrici",
+        "Aggiornamento delle planimetrie",
+        "Denunce di variazione con DOCFA",
+        "Consistenze, classamento e proposta di rendita",
+        "Tipi mappali e frazionamenti con PREGEO",
+        "Presentazione telematica degli atti di aggiornamento"
+      ] }
+    ],
+    problem: [
+      "CILA, SCIA, SCIA alternativa al permesso, permesso di costruire: la scelta dipende dal tipo di opere, da cosa cambia nell'edificio e dalle regole locali. Una pratica sbagliata può essere dichiarata inefficace, con lavori da sospendere e sanzioni.",
+      "Anche la chiusura conta: fine lavori, aggiornamento catastale, dichiarazioni di conformità degli impianti, APE e agibilità. Se manca un pezzo, il problema riemerge alla prima vendita o alla prima richiesta di mutuo."
+    ],
+    steps: [
+      ["Inquadramento", "opere previste, stato legittimo, regolamento comunale e vincoli"],
+      ["Pratica edilizia", "modulistica, relazione asseverata, elaborati e deposito telematico"],
+      ["Iter", "integrazioni, varianti, rapporti con l'Ufficio Tecnico"],
+      ["Chiusura", "fine lavori, DOCFA, APE e agibilità"]
+    ],
+    docs: ["Indirizzo e dati catastali dell'immobile", "Descrizione dei lavori previsti o già eseguiti", "Titoli edilizi precedenti, se li hai", "Eventuale delibera condominiale"],
+    outcome: [
+      "Il titolo edilizio corretto per il tuo intervento",
+      "Una pratica depositata e seguita fino alla conclusione",
+      "Catasto, fine lavori e agibilità chiusi in modo coerente"
+    ],
+    faqs: [
+      { q: "CILA, SCIA o permesso di costruire?", a: "Dipende da cosa cambia. Opere interne senza toccare le strutture: di norma CILA. Strutture, prospetti, volumi o destinazione d'uso: SCIA o permesso di costruire. La risposta definitiva arriva dopo aver visto immobile, titoli e regolamento comunale." },
+      { q: "Quando serve la segnalazione di agibilità?", a: "Per le nuove costruzioni e per gli interventi che incidono su sicurezza, igiene, salubrità o risparmio energetico. Lo verifichiamo già in fase di progetto, così i documenti necessari si raccolgono durante i lavori." },
+      { q: "Gestite anche immobili lontani?", a: "Gli adempimenti catastali sì, per via telematica in tutta Italia. Le pratiche edilizie richiedono di norma un sopralluogo: valutiamo caso per caso." }
+    ],
+    related: ["sanatoria-edilizia", "catasto-frazionamenti-accatastamenti", "efficienza-energetica-ape"]
+  },
+  {
+    slug: "efficienza-energetica-ape",
+    need: "ristrutturare",
+    label: "Energia e certificazioni",
+    promise: "Classe energetica e documenti in regola, con certificatori indipendenti",
+    title: "Efficienza energetica, APE e relazioni Legge 10",
+    metaTitle: "APE, relazione Legge 10 e riqualificazione energetica degli edifici",
+    metaDescription:
+      "Attestati di prestazione energetica tramite certificatori accreditati e indipendenti, relazioni Legge 10, diagnosi energetiche e distacco dal riscaldamento centralizzato, coordinati dallo Studio.",
+    lead:
+      "Classe energetica, relazione Legge 10, diagnosi: documenti obbligatori in molti interventi e decisivi per scegliere dove investire. Li coordiniamo con certificatori e termotecnici qualificati, nel rispetto dei requisiti di indipendenza.",
+    image: "/img/ctx/copertura.webp",
+    imageAlt: "Rifacimento di una copertura con nuovo isolamento termico",
+    area: "Lombardia",
+    motto: "Conoscere e migliorare le prestazioni energetiche degli edifici.",
+    offerti: [{ items: [
+      "Valutazione delle prestazioni energetiche",
+      "Attestati di prestazione energetica (APE)",
+      "Determinazione della classe energetica",
+      "Raccolta e analisi della documentazione degli impianti",
+      "Registrazione nel catasto energetico regionale CENED",
+      "Relazioni tecniche Legge 10",
+      "Diagnosi energetiche",
+      "Verifiche termo-idrauliche",
+      "Fattibilità del distacco dal riscaldamento centralizzato",
+      "Coordinamento dei termotecnici e dei certificatori"
+    ] }],
+    problem: [
+      "L'Attestato di Prestazione Energetica serve per vendere, affittare e chiudere molti interventi edilizi. In Lombardia va registrato nel catasto energetico regionale CENED e, nei casi previsti dalle regole regionali, deve essere redatto da un certificatore indipendente da chi ha progettato o diretto i lavori.",
+      "Per questo lo Studio non si autocertifica: incarica e coordina certificatori accreditati e termotecnici, raccoglie la documentazione degli impianti e inserisce l'APE nella chiusura della pratica. Tu hai un solo referente, e i requisiti di legge restano rispettati."
+    ],
+    steps: [
+      ["Documenti", "dati catastali, impianti, progetto e lavori previsti"],
+      ["Professionista indipendente", "incarico al certificatore o al termotecnico qualificato"],
+      ["Sopralluogo e calcolo", "classe energetica o relazione tecnica"],
+      ["Registrazione", "inserimento nel catasto energetico e allegato alla pratica"]
+    ],
+    docs: ["Dati catastali dell'immobile", "Libretto e documentazione degli impianti", "Progetto o descrizione dei lavori, se previsti"],
+    outcome: [
+      "APE registrato nel catasto energetico regionale",
+      "Relazioni energetiche coerenti con il progetto",
+      "Un quadro chiaro degli interventi che migliorano la classe"
+    ],
+    faqs: [
+      { q: "Perché l'APE non lo firma direttamente lo Studio?", a: "Quando lo Studio ha progettato o diretto i lavori, le regole regionali chiedono un certificatore indipendente. Lo incarichiamo e coordiniamo noi: il documento è valido e tu non devi cercare nessuno." },
+      { q: "Serve l'APE per vendere o affittare?", a: "Sì: va consegnato e allegato agli atti di vendita e ai contratti di locazione, salvo i casi esclusi dalla legge. La classe energetica va indicata anche negli annunci." },
+      { q: "Posso staccarmi dal riscaldamento centralizzato?", a: "In alcuni casi sì, ma servono verifiche tecniche e una relazione che dimostri che il distacco non crea squilibri all'impianto condominiale. È una prestazione specialistica che valutiamo a parte." }
+    ],
+    related: ["pratiche-edilizie-catastali", "ristrutturare-casa", "verifica-conformita-immobile"]
+  },
+  {
+    slug: "autorizzazione-paesaggistica",
+    need: "ristrutturare",
+    label: "Paesaggistica e vincoli",
+    promise: "Lavori in area vincolata, con l'autorizzazione giusta",
+    title: "Autorizzazione paesaggistica e interventi in aree vincolate",
+    metaTitle: "Autorizzazione paesaggistica semplificata e ordinaria, relazione paesaggistica",
+    metaDescription:
+      "Analisi dei vincoli, relazione paesaggistica, simulazioni dell'intervento e iter semplificato (D.P.R. 31/2017) o ordinario. Accertamento di compatibilità per opere già eseguite.",
+    lead:
+      "In un parco, vicino a un fiume o in un'area tutelata, anche rifare un tetto o cambiare i serramenti può richiedere un'autorizzazione paesaggistica. Verifichiamo i vincoli e prepariamo una pratica completa, che regga al primo esame.",
+    image: "/img/ctx/paesaggio.webp",
+    imageAlt: "Casa rurale ai margini di un parco fluviale",
+    area: "Lombardia",
+    motto: "Costruire bene dove il paesaggio è tutelato.",
+    offerti: [{ items: [
+      "Verifica dei vincoli paesaggistici e territoriali",
+      "Lettura dei piani dei parchi e della pianificazione sovracomunale",
+      "Relazione paesaggistica",
+      "Documentazione fotografica con punti di ripresa",
+      "Simulazioni dell'intervento nel contesto",
+      "Studio di materiali, colori e finiture compatibili",
+      "Autorizzazione paesaggistica semplificata (D.P.R. 31/2017)",
+      "Autorizzazione paesaggistica ordinaria",
+      "Accertamento di compatibilità (art. 167 D.Lgs. 42/2004)",
+      "Rapporti con Comune, Commissione per il paesaggio ed enti gestori"
+    ] }],
+    problem: [
+      "Sui territori tutelati si sommano regole diverse: il vincolo paesaggistico, il piano del parco, le norme del Comune e talvolta vincoli di altra natura, come quelli aeroportuali. Ogni ente può chiedere materiali, colori e soluzioni specifiche.",
+      "Molti interventi minori seguono una procedura semplificata, altri quella ordinaria, alcuni sono esclusi. Capirlo prima evita mesi di attesa e progetti da rifare. Se le opere sono già state eseguite senza autorizzazione, serve un accertamento di compatibilità, possibile solo in casi limitati."
+    ],
+    steps: [
+      ["Vincoli", "quali tutele gravano sull'immobile e quali enti sono coinvolti"],
+      ["Procedura", "esclusione, autorizzazione semplificata od ordinaria"],
+      ["Relazione e simulazioni", "contesto, progetto, materiali, fotoinserimenti"],
+      ["Iter", "deposito, integrazioni, parere e conclusione"]
+    ],
+    docs: ["Indirizzo e dati catastali", "Descrizione dell'intervento", "Foto dell'edificio e del contesto", "Titoli edilizi precedenti, se li hai"],
+    outcome: [
+      "Il quadro completo dei vincoli sul tuo immobile",
+      "Una pratica paesaggistica completa e motivata",
+      "Un progetto compatibile, da realizzare senza sorprese"
+    ],
+    faqs: [
+      { q: "Serve l'autorizzazione anche per rifare il tetto?", a: "Se l'immobile è in area vincolata e l'intervento cambia l'aspetto esteriore, spesso sì, almeno in forma semplificata. Se invece si ripristinano forme, materiali e colori esistenti, l'intervento può rientrare tra quelli esclusi. Lo verifichiamo sul tuo caso." },
+      { q: "Quanto tempo serve?", a: "Dipende dalla procedura e dagli enti coinvolti: la semplificata ha tempi più brevi dell'ordinaria. Te li indichiamo all'inizio, insieme alla procedura applicabile." },
+      { q: "Si può regolarizzare un'opera già fatta in area vincolata?", a: "Solo nei casi limitati previsti dalla legge, con l'accertamento di compatibilità paesaggistica. Verifichiamo prima se l'opera rientra in questi casi." }
+    ],
+    related: ["sanatoria-edilizia", "urbanistica-pgt", "ristrutturare-casa"]
+  },
+  {
+    slug: "urbanistica-pgt",
+    need: "impresa",
+    label: "Urbanistica e PGT",
+    promise: "Sai cosa puoi costruire, e come chiederlo al Comune",
+    title: "Analisi urbanistiche, istanze e osservazioni al PGT",
+    metaTitle: "Analisi urbanistica del lotto, istanze e osservazioni al PGT",
+    metaDescription:
+      "Capacità edificatoria, lettura di PGT, vincoli e regolamenti, istanze e osservazioni alle varianti del piano comunale con relazione urbanistica e rapporti con l'Ufficio Tecnico.",
+    lead:
+      "Il Piano di Governo del Territorio decide cosa si può costruire su ogni area. Lo leggiamo per te, valutiamo le possibilità del tuo terreno o edificio e, quando il Comune avvia una variante, prepariamo istanze e osservazioni motivate.",
+    image: "/img/ctx/pgt.webp",
+    imageAlt: "Tavola di azzonamento urbanistico sul tavolo di lavoro",
+    area: "Lombardia",
+    motto: "Capire cosa si può fare su un'area, e chiederlo nel modo giusto.",
+    offerti: [{ items: [
+      "Capacità edificatoria di lotti e immobili",
+      "Lettura di PGT, regolamento edilizio e vincoli sovracomunali",
+      "Verifica di distanze, altezze, indici e destinazioni",
+      "Studi di fattibilità per nuove costruzioni e ampliamenti",
+      "Istanze e osservazioni alle varianti del PGT",
+      "Relazioni urbanistiche a supporto delle richieste",
+      "Rilievo del lotto e dello stato dei luoghi",
+      "Rilievi e analisi per piani attuativi",
+      "Interlocuzione con l'Ufficio Tecnico comunale"
+    ] }],
+    problem: [
+      "Indici, destinazioni d'uso, ambiti di trasformazione, fasce di rispetto: la classificazione di un'area nel PGT ne determina il valore. Un terreno può essere edificabile solo in parte, o con regole che ne cambiano la convenienza.",
+      "Quando il Comune avvia una variante generale si apre una finestra per chiedere modifiche: riclassificazioni, correzioni, coerenza con lo stato dei luoghi. Un'istanza argomentata sul piano tecnico e depositata nei termini ha molte più possibilità di essere considerata."
+    ],
+    steps: [
+      ["Analisi", "classificazione dell'area, indici, vincoli, stato dei luoghi"],
+      ["Fattibilità", "cosa si può fare oggi e cosa ha senso chiedere"],
+      ["Istanza o osservazione", "relazione urbanistica, elaborati, deposito nei termini"],
+      ["Confronto con il Comune", "incontri e chiarimenti con l'Ufficio Tecnico"]
+    ],
+    docs: ["Estratto di mappa o dati catastali dell'area", "Obiettivo: costruire, vendere, valorizzare", "Eventuali avvisi del Comune sulla variante"],
+    outcome: [
+      "Una risposta chiara su cosa si può costruire",
+      "Un'istanza o un'osservazione motivata, depositata nei termini",
+      "Elementi tecnici per decidere se comprare, vendere o attendere"
+    ],
+    faqs: [
+      { q: "Posso chiedere che il mio terreno diventi edificabile?", a: "Puoi presentare un'istanza o un'osservazione durante la variante del PGT. La decisione spetta al Comune: noi la rendiamo tecnicamente motivata e coerente con gli obiettivi del piano." },
+      { q: "Quando si presentano le osservazioni?", a: "Nei termini fissati dal Comune dopo l'adozione della variante; le istanze preliminari si presentano invece all'avvio del procedimento. Conviene muoversi appena il Comune pubblica l'avviso." },
+      { q: "Fate lo studio di fattibilità prima di comprare un terreno?", a: "Sì: verifichiamo indici, vincoli, distanze e oneri e ti diciamo cosa si può realisticamente costruire, prima che tu firmi." }
+    ],
+    related: ["costruire-casa", "rilievo-topografico-gnss", "sviluppo-immobiliare-imprese"]
+  },
+  {
+    slug: "sviluppo-immobiliare-imprese",
+    need: "impresa",
+    label: "Sviluppo immobiliare per imprese",
+    promise: "Dal lotto alle unità pronte al rogito, con un solo studio tecnico",
+    title: "Assistenza tecnica a imprese e sviluppatori immobiliari",
+    metaTitle: "Assistenza tecnica per imprese edili e operazioni di sviluppo immobiliare",
+    metaDescription:
+      "Fattibilità e piano economico, progetto e permessi, render per la vendita, direzione lavori e sicurezza, capitolato di vendita, frazionamenti, accatastamenti e agibilità delle unità.",
+    lead:
+      "Per imprese edili e società immobiliari seguiamo l'operazione per intero: dalla fattibilità del lotto alla consegna delle unità, con i documenti che servono per vendere e rogitare.",
+    image: "/img/lavori/tcr-25.webp",
+    imageAlt: "Render di progetto di un complesso residenziale a Tradate",
+    area: "Lombardia",
+    motto: "Un partner tecnico per chi costruisce e vende.",
+    offerti: [{ items: [
+      "Studi di fattibilità e piano economico di massima",
+      "Rilievi topografici GNSS del lotto",
+      "Progettazione preliminare e definitiva",
+      "Coordinamento delle progettazioni specialistiche",
+      "Permessi di costruire e SCIA",
+      "Render di esterni e interni per la vendita",
+      "Computi metrici, capitolati e confronto delle offerte",
+      "Direzione lavori e coordinamento della sicurezza",
+      "Assistenza tecnica nelle fasi critiche del cantiere",
+      "Capitolato di vendita e supporto a proposte e preliminari",
+      "Gestione tecnica delle personalizzazioni degli acquirenti",
+      "Tipi mappali, frazionamenti e accatastamenti delle unità",
+      "APE delle unità tramite certificatori indipendenti",
+      "Fine lavori e segnalazione certificata di agibilità"
+    ] }],
+    problem: [
+      "In un'operazione immobiliare tecnica e vendita corrono insieme: le unità si propongono sulla carta, gli acquirenti chiedono personalizzazioni, il cantiere deve chiudersi con catasto, APE e agibilità prima dei rogiti. Ogni ritardo tecnico pesa sui ricavi.",
+      "Lo Studio affianca l'impresa in tutte le fasi con un unico referente: progetto e titoli, costi e capitolati, cantiere e sicurezza, poi frazionamenti, accatastamento delle singole unità e agibilità."
+    ],
+    steps: [
+      ["Fattibilità", "rilievo del lotto, verifica urbanistica, piano economico"],
+      ["Progetto e permessi", "progetto completo, specialisti coordinati, titolo edilizio"],
+      ["Vendita sulla carta", "render, capitolato di vendita, supporto tecnico agli acquirenti"],
+      ["Cantiere e consegna", "direzione lavori, sicurezza, accatastamenti, APE, agibilità"]
+    ],
+    docs: ["Dati del lotto o dell'immobile", "Obiettivo dell'operazione e tempi", "Progetti o studi già disponibili"],
+    outcome: [
+      "Un unico referente tecnico per tutta l'operazione",
+      "Documentazione pronta per vendere sulla carta",
+      "Unità accatastate, certificate e agibili per i rogiti"
+    ],
+    faqs: [
+      { q: "Potete entrare in un'operazione già avviata?", a: "Sì, dopo aver esaminato progetto, titoli e stato del cantiere. Definiamo per iscritto quali fasi assumiamo e con quali responsabilità." },
+      { q: "Seguite anche la parte commerciale?", a: "Non facciamo intermediazione. Prepariamo il capitolato di vendita e affianchiamo tecnicamente impresa e acquirenti su proposte, preliminari e personalizzazioni." },
+      { q: "Lavorate con professionisti esterni?", a: "Sì: strutturisti, geologi, termotecnici e certificatori della nostra rete, coordinati dallo Studio. I loro onorari vengono quantificati e approvati prima dell'incarico." }
+    ],
+    related: ["costruire-casa", "computo-metrico-contabilita-lavori", "due-diligence-immobiliare"]
   }
 ];
 

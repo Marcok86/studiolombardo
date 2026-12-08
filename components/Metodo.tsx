@@ -1,10 +1,7 @@
-const PH = [
-  ["Ascolto e rilievo", "Partiamo dall'immobile com'è davvero: sopralluogo, documenti, accesso agli atti e, quando serve, rilievo laser SLAM e GNSS."],
-  ["Progetto", "Disegniamo la soluzione dentro le regole: piano del Comune, vincoli, strutture, costi. Ti diciamo prima cosa è possibile e cosa no."],
-  ["Pratiche", "Scegliamo il titolo edilizio giusto e lo depositiamo noi. Con Comune, Catasto ed enti dialoghiamo direttamente."],
-  ["Cantiere e consegna", "Direzione lavori, sicurezza, contabilità. Poi fine lavori, catasto aggiornato e agibilità: un immobile in regola, documentato."]
-];
+import Link from "next/link";
+import { METODO } from "@/lib/metodo";
 
+// Il metodo in otto passaggi, versione breve per la home. Il dettaglio è su /metodo.
 export default function Metodo() {
   return (
     <section className="band alt" id="metodo" aria-label="Il metodo">
@@ -12,19 +9,20 @@ export default function Metodo() {
         <div className="sh">
           <p className="lab">03 — Metodo</p>
           <div>
-            <h2>Quattro passaggi, <em>un solo referente</em>.</h2>
-            <p>Dal primo sopralluogo alla consegna seguiamo ogni fase noi, così niente si perde tra un professionista e l&apos;altro.</p>
+            <h2>Un unico partner, <em>dall&apos;analisi alla consegna</em>.</h2>
+            <p>Otto passaggi, gli stessi dei nostri preventivi d&apos;incarico. Puoi affidarci l&apos;intero percorso o solo le fasi che ti servono: ognuna ha un risultato preciso.</p>
           </div>
         </div>
-        <div className="mt">
-          {PH.map((p, j) => (
-            <div className="rv" key={p[0]} style={{ transitionDelay: `${j * 90}ms` }}>
-              <span className="n">0{j + 1}</span>
-              <h3>{p[0]}</h3>
-              <p>{p[1]}</p>
-            </div>
+        <ol className="mt">
+          {METODO.map((p, j) => (
+            <li className="rv" key={p.id} style={{ transitionDelay: `${(j % 4) * 80}ms` }}>
+              <span className="n">{String(j + 1).padStart(2, "0")}</span>
+              <h3><Link href={`/metodo#${p.id}`}>{p.t}</Link></h3>
+              <p>{p.short}</p>
+            </li>
           ))}
-        </div>
+        </ol>
+        <div className="more"><Link className="tl-link" href="/metodo">Il metodo nel dettaglio</Link></div>
       </div>
     </section>
   );

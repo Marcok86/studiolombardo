@@ -65,18 +65,19 @@ export default function Nav() {
                 {AREE.map((a) => (
                   <div className="mega-col" key={a.id}>
                     <Link className="mega-h" href={`/servizi#${a.id}`}>{a.title}</Link>
-                    {a.slugs.map((sl) => <Link key={sl} href={`/${sl}`}>{findService(sl)!.label}</Link>)}
+                    {a.menu.map((sl) => <Link key={sl} href={`/${sl}`}>{findService(sl)!.label}</Link>)}
+                    {a.slugs.length > a.menu.length && <Link className="mega-more" href={`/servizi#${a.id}`}>Tutta l&apos;area →</Link>}
                   </div>
                 ))}
                 <div className="mega-foot">
-                  <span>Non sai da dove partire? Descrivi l&apos;immobile, ti indichiamo noi il percorso.</span>
+                  <span>Non sai da dove partire? Descrivi l&apos;immobile, ti indichiamo noi il percorso. <Link href="/metodo">Come lavoriamo</Link></span>
                   <Link href="/servizi">Tutti i servizi →</Link>
                 </div>
               </div>
             </div>
           </div>
+          <Link href="/metodo">Metodo</Link>
           <Link href="/lavori">Progetti</Link>
-          <Link href="/rilievi-laser-scanner">Rilievi 3D</Link>
           <Link href="/studio">Lo Studio</Link>
           <Link className="btn green" href={contatti}>Contatti</Link>
         </nav>
@@ -101,6 +102,7 @@ export default function Nav() {
             </div>
           ))}
           <Link className="mm-big" href="/servizi">Tutti i servizi</Link>
+          <Link className="mm-big" href="/metodo">Il metodo</Link>
           <Link className="mm-big" href="/lavori">Progetti</Link>
           <Link className="mm-big" href="/studio">Lo Studio</Link>
           <div className="mm-cta">
