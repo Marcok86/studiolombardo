@@ -25,7 +25,7 @@
  },
  "/due-diligence-immobiliare": {
   "data": "2026-12-08",
-  "impronta": "a4d15f036541af2f"
+  "impronta": "86cc7215ab58d4e6"
  },
  "/efficienza-energetica-ape": {
   "data": "2026-12-08",
@@ -33,7 +33,7 @@
  },
  "/": {
   "data": "2026-12-08",
-  "impronta": "5492e7070c5cb030"
+  "impronta": "ab0a68cc158dcbaa"
  },
  "/lavori": {
   "data": "2026-12-08",
@@ -65,7 +65,7 @@
  },
  "/metodo": {
   "data": "2026-12-08",
-  "impronta": "d37acf0bb6bc8b85"
+  "impronta": "f559390198dfd7c6"
  },
  "/modellazione-3d-rendering": {
   "data": "2026-12-08",
@@ -93,7 +93,7 @@
  },
  "/rilievi-laser-scanner": {
   "data": "2026-12-08",
-  "impronta": "0a0fd4eaeefcc78d"
+  "impronta": "c4dfe1bae052e6dc"
  },
  "/rilievo-topografico-gnss": {
   "data": "2026-12-08",
@@ -133,6 +133,6 @@
  },
  "/verifica-conformita-immobile": {
   "data": "2026-12-08",
-  "impronta": "c67fc4ce2565be2f"
+  "impronta": "22007c638676dc28"
  }
 }

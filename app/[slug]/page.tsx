@@ -11,6 +11,7 @@ import { PROGETTI } from "@/lib/progetti";
 import { AREE } from "@/lib/aree";
 import { INCARICHI } from "@/lib/incarichi";
 import { resp } from "@/lib/immagini";
+import { didascaliaImmagine } from "@/lib/immagini-editoriali";
 import { SCHEDE } from "@/lib/schede";
 import { visibile } from "@/lib/bozze";
 import { RILIEVO_PASSI } from "@/lib/rilievo";
@@ -29,9 +30,6 @@ const CASO: Record<string, string> = {
   "sviluppo-immobiliare-imprese": "bifamiliare-vendita",
   "rilievi-laser-scanner": "sottotetto-azzate"
 };
-
-// Le immagini in /img/ctx sono illustrative (non lavori dello Studio): la didascalia lo dice.
-const didascalia = (src: string) => (src.startsWith("/img/ctx/") ? "Immagine illustrativa" : "Render di progetto");
 
 export const dynamicParams = false;
 export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.slug })); }
@@ -94,7 +92,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img {...resp(s.image, "(max-width: 900px) calc(100vw - 40px), 42vw")} alt={s.imageAlt} fetchPriority="high" />
-            <figcaption>{didascalia(s.image)}</figcaption>
+            <figcaption>{didascaliaImmagine(s.image)}</figcaption>
           </figure>
         </div>
       </section>
@@ -166,7 +164,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <figure className="ctx-fig wrap rv">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img {...resp(foto.src, "(max-width: 1320px) calc(100vw - 40px), 1220px")} alt={foto.alt} loading="lazy" width={1600} height={1075} />
-          <figcaption>{didascalia(foto.src)} · {foto.alt}</figcaption>
+          <figcaption>{foto.didascalia ?? `${didascaliaImmagine(foto.src)} · ${foto.alt}`}</figcaption>
         </figure>
       )}
 

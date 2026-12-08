@@ -1,3 +1,5 @@
+import { FOTO_RILIEVO_SLAM } from "./immagini-editoriali";
+
 // Il metodo dello Studio in otto passaggi. Ricavato dalle quindici prestazioni del preventivo d'incarico
 // per una ristrutturazione completa, raggruppate per momento del progetto.
 export type Passo = {
@@ -31,8 +33,8 @@ export const METODO: Passo[] = [
     d: "Misuriamo l'immobile com'è davvero, con strumentazione di proprietà dello Studio: scanner laser palmare CHCNAV RS7 per gli edifici, ricevitore GNSS CHCNAV i89 per lotti e aree esterne. Dalla nuvola di punti ricaviamo i disegni su cui si lavora.",
     fasi: ["Rilievo laser scanner SLAM e misure dirette", "Inquadramento GNSS RTK sulla rete SPIN3", "Elaborazione della nuvola e restituzione in CAD"],
     ricevi: ["Piante, sezioni e prospetti quotati", "La nuvola di punti in formato aperto"],
-    img: "/img/ctx/rilievo-slam.webp",
-    alt: "Rilievo con laser scanner SLAM palmare in un appartamento",
+    img: FOTO_RILIEVO_SLAM.src,
+    alt: FOTO_RILIEVO_SLAM.alt,
     servizi: ["rilievi-laser-scanner", "rilievo-topografico-gnss"]
   },
   {

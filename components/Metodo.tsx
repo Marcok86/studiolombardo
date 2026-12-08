@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { METODO } from "@/lib/metodo";
 import { resp } from "@/lib/immagini";
+import { didascaliaImmagine } from "@/lib/immagini-editoriali";
 
 // Il metodo in otto passaggi: passando su un passaggio cambia l'immagine e si apre la descrizione breve.
 export default function Metodo() {
@@ -26,7 +27,7 @@ export default function Metodo() {
               <img key={p.id} {...resp(p.img.replace(".webp", "-m.webp"), "(max-width: 900px) calc(100vw - 40px), 48vw")} alt={p.alt} className={k === a ? "on" : ""} loading="lazy" aria-hidden={k !== a} />
             ))}
             <figcaption>{String(a + 1).padStart(2, "0")} · {METODO[a].t}</figcaption>
-            <figcaption className="hint">{METODO[a].img.startsWith("/img/ctx/") ? "Immagine illustrativa" : "Render di progetto"}</figcaption>
+            <figcaption className="hint">{didascaliaImmagine(METODO[a].img)}</figcaption>
           </figure>
           <ol>
             {METODO.map((p, k) => (
