@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import { METODO, REGOLE } from "@/lib/metodo";
 import { findService } from "@/lib/pages";
 import { SITE, breadcrumbLd } from "@/lib/site";
+import { resp } from "@/lib/immagini";
 
 export const metadata: Metadata = {
   title: "Il metodo",
@@ -46,7 +47,7 @@ export default function Metodo() {
               <li key={p.id} id={p.id} className="rv">
                 <figure>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.img.replace(".webp", "-m.webp")} alt={p.alt} loading={i < 2 ? "eager" : "lazy"} width={1100} height={740} />
+                  <img {...resp(p.img.replace(".webp", "-m.webp"), "(max-width: 900px) calc(100vw - 66px), 45vw")} alt={p.alt} loading={i < 2 ? "eager" : "lazy"} width={1100} height={740} />
                   <figcaption>{didascalia(p.img)}</figcaption>
                 </figure>
                 <div className="mp-b">

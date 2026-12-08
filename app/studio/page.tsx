@@ -4,6 +4,7 @@ import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
 import { Ico } from "@/components/Ico";
 import { SITE, breadcrumbLd } from "@/lib/site";
+import { resp } from "@/lib/immagini";
 
 export const metadata: Metadata = {
   title: "Lo Studio",
@@ -67,7 +68,7 @@ export default function Studio() {
           <div className="ppl">
             <article className="ppl-card rv">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/marco.webp" alt="Geom. Marco Lombardo" width={800} height={1000} loading="lazy" />
+              <img {...resp("/img/marco.webp", "(max-width: 600px) calc(100vw - 70px), (max-width: 960px) 50vw, 33vw")} alt="Geom. Marco Lombardo" width={800} height={1000} loading="lazy" />
               <div>
                 <p className="eyebrow">Titolare</p>
                 <h3>Geom. Marco Lombardo</h3>

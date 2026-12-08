@@ -10,6 +10,7 @@ import { Ico } from "@/components/Ico";
 import { PROGETTI } from "@/lib/progetti";
 import { AREE } from "@/lib/aree";
 import { INCARICHI } from "@/lib/incarichi";
+import { resp } from "@/lib/immagini";
 
 // Progetto del portfolio da mostrare in fondo a ciascun servizio, quando pertinente.
 const CASO: Record<string, string> = {
@@ -86,7 +87,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.image} alt={s.imageAlt} />
+            <img {...resp(s.image, "(max-width: 900px) calc(100vw - 40px), 42vw")} alt={s.imageAlt} fetchPriority="high" />
             <figcaption>{didascalia(s.image)}</figcaption>
           </figure>
         </div>
@@ -145,7 +146,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {foto && (
         <figure className="ctx-fig wrap rv">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={foto.src} alt={foto.alt} loading="lazy" width={1600} height={1075} />
+          <img {...resp(foto.src, "(max-width: 1320px) calc(100vw - 40px), 1220px")} alt={foto.alt} loading="lazy" width={1600} height={1075} />
           <figcaption>{didascalia(foto.src)} · {foto.alt}</figcaption>
         </figure>
       )}
@@ -213,7 +214,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="wrap">
             <Link className="svc-case" href={`/lavori#${caso.id}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/img/lavori/${caso.img[0]}-m.webp`} alt={`Render di progetto: ${caso.titolo}, ${caso.luogo}`} loading="lazy" width={1100} height={620} />
+              <img {...resp(`/img/lavori/${caso.img[0]}-m.webp`, "(max-width: 800px) calc(100vw - 40px), 58vw")} alt={`Render di progetto: ${caso.titolo}, ${caso.luogo}`} loading="lazy" width={1100} height={620} />
               <span className="svc-case-b">
                 <small>Un progetto dello Studio · {caso.luogo}</small>
                 <b>{caso.titolo}</b>

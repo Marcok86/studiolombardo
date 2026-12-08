@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AREE } from "@/lib/aree";
 import { findService } from "@/lib/pages";
+import { resp } from "@/lib/immagini";
 
 // Le quattro discipline come schede: immagine, numero, titolo, frase e le voci principali.
 export default function Discipline() {
@@ -10,7 +11,7 @@ export default function Discipline() {
         <div key={a.id} className="rv" style={{ transitionDelay: `${i * 80}ms` }}>
           <div className="im">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={a.img} alt={a.alt} loading="lazy" width={1100} height={740} />
+            <img {...resp(a.img, "(max-width: 600px) calc(100vw - 40px), (max-width: 1080px) 50vw, 25vw")} alt={a.alt} loading="lazy" width={1100} height={740} />
           </div>
           <div className="bd">
             <span className="n">{String(i + 1).padStart(2, "0")}</span>

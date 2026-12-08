@@ -6,6 +6,7 @@ import ProgettiHome from "@/components/home/ProgettiHome";
 import Metodo from "@/components/Metodo";
 import ScanViewer from "@/components/ScanViewer";
 import ContactBand from "@/components/ContactBand";
+import { resp } from "@/lib/immagini";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -80,7 +81,7 @@ export default function Home() {
           <div className="sd">
             <figure className="rv">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/marco.webp" alt="Geom. Marco Lombardo" width={800} height={1000} loading="lazy" />
+              <img {...resp("/img/marco.webp", "(max-width: 900px) min(420px, calc(100vw - 40px)), 30vw")} alt="Geom. Marco Lombardo" width={800} height={1000} loading="lazy" />
               <figcaption><b>Geom. Marco Lombardo</b>Titolare · Albo dei Geometri di Como n. 2793</figcaption>
             </figure>
             <div className="rv">

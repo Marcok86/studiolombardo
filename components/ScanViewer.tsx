@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
+import type * as T from "three";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const VERT = `uniform float uMode,uCut,uPx;attribute vec3 aCol;attribute float aI;varying vec3 vC;varying float vK;
@@ -52,13 +52,25 @@ export default function ScanViewer() {
   const modeRef = useRef(0);
   const [mode, setMode] = useState(0);
   const [count, setCount] = useState("");
+  const [stato, setStato] = useState<"attesa" | "pronto" | "statico">("attesa");
   useEffect(() => {
+    // La libreria 3D (circa 530 KB) si scarica solo quando la sezione si avvicina allo schermo.
+    const el0 = box.current!;
+    let stop: (() => void) | undefined, gone = false;
+    const lazy = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      lazy.disconnect();
+      import("three").then((THREE) => { if (!gone) stop = run(THREE); }).catch(() => setStato("statico"));
+    }, { rootMargin: "400px 0px" });
+    lazy.observe(el0);
+    return () => { gone = true; lazy.disconnect(); stop?.(); };
+
+  function run(THREE: typeof T): (() => void) | undefined {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let R: THREE.WebGLRenderer;
-    try { R = new THREE.WebGLRenderer({ canvas: cv.current!, antialias: true, alpha: true }); } catch { return; }
+    let R: T.WebGLRenderer;
+    // senza WebGL resta l'immagine fissa della stessa nuvola
+    try { R = new THREE.WebGLRenderer({ canvas: cv.current!, antialias: true, alpha: true }); } catch { setStato("statico"); return; }
     const { n, pos, col, inten } = buildCloud();
-    // sincronizza l'etichetta con la nuvola appena generata dentro il contesto WebGL (sistema esterno)
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCount(n.toLocaleString("it-IT") + " punti");
     const G = new THREE.BufferGeometry();
     G.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -92,16 +104,20 @@ export default function ScanViewer() {
       R.render(S, cam);
     };
     loop();
+    setStato("pronto");
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); G.dispose(); M.dispose(); TG.dispose(); LM.dispose(); R.dispose(); };
+  }
   }, []);
   const pick = (m: number) => { modeRef.current = m; setMode(m); };
   return (
-    <div className="scan" ref={box} data-cur="Ruota">
+    <div className={`scan ${stato}`} ref={box} data-cur="Ruota">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="scan-ph" src="/img/scan-statica.webp" alt="" aria-hidden="true" width={960} height={768} loading="lazy" />
       <canvas ref={cv} role="img" aria-label="Nuvola di punti illustrativa di un edificio, ruotabile trascinando" />
-      <div className="lbl t"><span>Trascina per ruotare</span><span>{count}</span></div>
-      <div className="modes" role="group" aria-label="Visualizzazione">
+      <div className="lbl t"><span>{stato === "statico" ? "Anteprima fissa" : "Trascina per ruotare"}</span><span>{count}</span></div>
+      {stato !== "statico" && <div className="modes" role="group" aria-label="Visualizzazione">
         {MODES.map((m, i) => <button key={m} type="button" aria-pressed={mode === i} onClick={() => pick(i)}>{m}</button>)}
-      </div>
+      </div>}
       <div className="lbl b"><span className="legend"><i />quota</span><span>Modello dimostrativo di nuvola di punti</span></div>
     </div>
   );

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { METODO } from "@/lib/metodo";
+import { resp } from "@/lib/immagini";
 
 // Il metodo in otto passaggi: passando su un passaggio cambia l'immagine e si apre la descrizione breve.
 export default function Metodo() {
@@ -22,7 +23,7 @@ export default function Metodo() {
           <figure className="mx-fig">
             {METODO.map((p, k) => seen.includes(k) && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.id} src={p.img.replace(".webp", "-m.webp")} alt={p.alt} className={k === a ? "on" : ""} loading="lazy" aria-hidden={k !== a} />
+              <img key={p.id} {...resp(p.img.replace(".webp", "-m.webp"), "(max-width: 900px) calc(100vw - 40px), 48vw")} alt={p.alt} className={k === a ? "on" : ""} loading="lazy" aria-hidden={k !== a} />
             ))}
             <figcaption>{String(a + 1).padStart(2, "0")} · {METODO[a].t}</figcaption>
             <figcaption className="hint">{METODO[a].img.startsWith("/img/ctx/") ? "Immagine illustrativa" : "Render di progetto"}</figcaption>

@@ -55,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyCta />
         <main id="main">{children}</main>
         <Footer />
+        {/* prima dell'avvio di React: ciò che è già sullo schermo compare subito, la comparsa animata resta solo sotto la piega */}
+        <script dangerouslySetInnerHTML={{ __html: "document.querySelectorAll('.rv').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in','now')})" }} />
       </body>
     </html>
   );

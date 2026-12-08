@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { resp } from "@/lib/immagini";
 
 // Apertura a tutto schermo: render dei progetti dello Studio in dissolvenza lenta (ferma con "riduci movimento"),
 // titolo grande e barra dei numeri sovrapposta. La didascalia dice sempre cosa si sta guardando.
@@ -30,7 +31,7 @@ export default function EdHero() {
         <div className="hx-img">
           {SLIDES.map((x, k) => (k === 0 || ready || k === i) && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={x.src} src={`/img/lavori/${x.src}.webp`} alt={`Render di progetto: ${x.t}, ${x.l}`} className={k === i ? "on" : ""}
+            <img key={x.src} {...resp(`/img/lavori/${x.src}.webp`, "max(100vw, 141svh)")} alt={`Render di progetto: ${x.t}, ${x.l}`} className={k === i ? "on" : ""}
               fetchPriority={k === 0 ? "high" : "low"} aria-hidden={k !== i} />
           ))}
         </div>

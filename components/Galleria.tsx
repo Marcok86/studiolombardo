@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Progetto } from "@/lib/progetti";
+import { resp } from "@/lib/immagini";
 
 // Schede caso con galleria: immagine principale che cambia passando sulle miniature, visore a tutto schermo
 // con frecce, tastiera (← → Esc) e scorrimento al tocco.
@@ -23,10 +24,10 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
       <div className="cases">
         {progetti.map((p, pi) => (
           <article className="case rv" id={p.id} key={p.id}>
-            <button className="case-main" onClick={() => setOpen({ p: pi, i: cur[pi] })} aria-label={`Apri la galleria: ${p.titolo}`}>
+            <button className="case-main" onClick={() => setOpen({ p: pi, i: cur[pi] })}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/img/lavori/${p.img[cur[pi]]}-m.webp`} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} width={1100} height={620} loading={pi < 1 ? "eager" : "lazy"} fetchPriority={pi < 1 ? "high" : "auto"} />
-              <span className="case-n">{String(pi + 1).padStart(2, "0")}</span>
+              <img {...resp(`/img/lavori/${p.img[cur[pi]]}-m.webp`, "(max-width: 900px) calc(100vw - 40px), 60vw")} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} width={1100} height={620} loading={pi < 1 ? "eager" : "lazy"} fetchPriority={pi < 1 ? "high" : "auto"} />
+              <span className="case-n" aria-hidden="true">{String(pi + 1).padStart(2, "0")}</span>
               <span className="case-zoom">Apri la galleria · {p.img.length} immagini</span>
             </button>
             <div className="case-body">
@@ -42,7 +43,7 @@ export default function Galleria({ progetti }: { progetti: Progetto[] }) {
                     onFocus={() => setCur((c) => c.map((v, j) => (j === pi ? i : v)))}
                     onClick={() => setOpen({ p: pi, i })}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/img/lavori/${src}-t.webp`} alt="" loading="lazy" />
+                    <img src={`/img/lavori/${src}-s.webp`} srcSet={`/img/lavori/${src}-s.webp 320w, /img/lavori/${src}-t.webp 720w`} sizes="(max-width: 900px) 40vw, 180px" alt="" loading="lazy" />
                   </button>
                 ))}
               </div>

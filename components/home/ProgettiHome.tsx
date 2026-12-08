@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PROGETTI } from "@/lib/progetti";
+import { resp } from "@/lib/immagini";
 
 // Quattro progetti in una composizione asimmetrica, didascalie sobrie.
 const SCELTI: [string, string, string][] = [
@@ -18,7 +19,7 @@ export default function ProgettiHome() {
           <Link key={id} href={`/lavori#${id}`} className={`${cls} rv`}>
             <div className="im">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/img/lavori/${img}-m.webp`} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} loading="lazy" />
+              <img {...resp(`/img/lavori/${img}-m.webp`, "(max-width: 800px) calc(100vw - 40px), 58vw")} alt={`Render di progetto: ${p.titolo}, ${p.luogo}`} loading="lazy" />
             </div>
             <div className="c"><b>{p.titolo}</b><span>{p.luogo}<br />{p.tipo}</span></div>
           </Link>
