@@ -132,7 +132,8 @@ try {
   await f.goto(BASE + "/ristrutturare-casa", { waitUntil: "networkidle" });
   ok("Modulo", "Nella scheda servizio il servizio è preselezionato", (await f.locator("#contatti input[name=need]:checked").getAttribute("value")) === "ristrutturare");
   await f.locator("#contatti button[type=submit]").click();
-  ok("Modulo", "Dopo «Avanti» il focus va al primo campo", await f.evaluate(() => document.activeElement?.id === "f-comune"));
+  const focusOk = await f.waitForFunction(() => document.activeElement?.id === "f-comune", null, { timeout: 3000 }).then(() => true, () => false);
+  ok("Modulo", "Dopo «Avanti» il focus va al primo campo", focusOk, await f.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await f.fill("#f-comune", "Tradate (VA)"); await f.fill("#f-desc", "Prova automatica: ristrutturazione bagno");
   await f.locator("#contatti button[type=submit]").click();
   await f.fill("#f-nome", "PROVA AUTOMATICA"); await f.fill("#f-mail", "prova@example.com"); await f.check("#f-priv");
