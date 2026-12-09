@@ -92,44 +92,44 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Scopo della perizia", "Numero e tipologia degli immobili", "Documentazione disponibile", "Eventuale asseverazione o giuramento"]
   },
   "progetto-distribuzione-appartamento": {
-    validato: false,
+    validato: true,
     perChi: ["Chi valuta un acquisto e vuole capire come distribuire gli spazi", "Chi vuole confrontare più soluzioni prima di ristrutturare", "Famiglie che devono adattare la casa a nuove esigenze"],
     quando: ["Prima di acquistare un appartamento da modificare", "Prima di richiedere preventivi alle imprese", "Prima di definire il progetto di ristrutturazione"],
-    rischi: ["Acquisto di un immobile inadatto alle esigenze di chi lo abita", "Lavori avviati su una distribuzione degli spazi ancora da verificare", "Demolizioni e rifacimenti evitabili"],
-    consegne: ["Rilievo dell'appartamento o verifica della planimetria esistente", "Proposte distributive da confrontare in base alle tue esigenze", "Tavola arredata e quotata della soluzione scelta", "Indicazioni sulla fattibilità e sulle pratiche edilizie da prevedere"],
-    tempiCosti: ["Superficie e numero di ambienti", "Numero di soluzioni distributive da studiare", "Estensione del rilievo necessario", "Sviluppo di render o modello 3D, da concordare a parte"]
+    rischi: ["Acquisto di un immobile inadatto alle esigenze di chi lo abiterà", "Lavori avviati su una distribuzione degli spazi ancora da verificare", "Demolizioni e rifacimenti che si potevano evitare"],
+    consegne: ["Rilievo dell'appartamento o verifica della planimetria esistente", "Soluzioni distributive alternative, confrontate sulle tue esigenze", "Tavola arredata e quotata della soluzione scelta", "Indicazioni sulla fattibilità e sulle pratiche edilizie da prevedere"],
+    tempiCosti: ["Superficie e numero di ambienti", "Numero di soluzioni distributive da studiare", "Estensione del rilievo necessario", "Eventuali render o modello 3D, concordati a parte"]
   },
   "stima-costi-ristrutturazione": {
-    validato: false,
-    perChi: ["Chi vuole valutare la spesa prima di decidere", "Chi deve chiedere un mutuo o un finanziamento", "Chi vuole confrontare preventivi per la ristrutturazione"],
+    validato: true,
+    perChi: ["Chi vuole conoscere la spesa prevista prima di decidere", "Chi deve richiedere un mutuo o un finanziamento", "Chi vuole confrontare preventivi per la ristrutturazione"],
     quando: ["Prima di acquistare una casa da ristrutturare", "Prima di contattare le imprese", "Quando i preventivi ricevuti differiscono in modo significativo"],
-    rischi: ["Spesa superiore al budget disponibile a lavori iniziati", "Preventivi costruiti su lavorazioni o ipotesi diverse", "Varianti e lavorazioni aggiuntive prive di una previsione di spesa"],
+    rischi: ["Spesa superiore al budget disponibile a lavori iniziati", "Preventivi formulati su lavorazioni o ipotesi diverse", "Varianti e lavorazioni aggiuntive prive di una previsione di spesa"],
     consegne: ["Stima preliminare suddivisa per categorie di lavoro", "Intervallo di costo con le ipotesi e le voci considerate", "Indicazioni sulle priorità e sulle alternative d'intervento", "Quadro delle spese tecniche, degli oneri e degli imprevisti"],
-    tempiCosti: ["Superficie e lavori previsti", "Livello delle finiture", "Stato di impianti e strutture", "Livello di dettaglio richiesto per la stima"]
+    tempiCosti: ["Superficie e tipologia dei lavori previsti", "Livello delle finiture", "Stato di conservazione di impianti e strutture", "Livello di dettaglio richiesto per la stima"]
   },
   "direzione-lavori": {
-    validato: false,
-    perChi: ["Committenti privati che devono realizzare opere autorizzate", "Imprese e sviluppatori immobiliari che affidano la direzione lavori", "Condomini che eseguono lavori sulle parti comuni"],
-    quando: ["Dall'avvio alla chiusura del cantiere", "Quando il titolo edilizio prevede la direzione lavori", "Quando occorre controllare opere, tempi e costi"],
-    rischi: ["Opere eseguite in difformità dal progetto", "Contestazioni con l'impresa sulla contabilità dei lavori", "Documentazione di fine lavori incompleta"],
+    validato: true,
+    perChi: ["Committenti privati che devono realizzare opere autorizzate", "Imprese e operatori immobiliari che affidano la direzione lavori", "Condomini che realizzano interventi sulle parti comuni"],
+    quando: ["Per tutta la durata del cantiere, dall'inizio alla fine lavori", "Quando il titolo edilizio richiede la nomina del direttore dei lavori", "Quando occorre controllare opere, tempi e costi"],
+    rischi: ["Opere eseguite in difformità dal progetto", "Contestazioni con l'impresa sulla contabilità dei lavori", "Documentazione di fine lavori incompleta per agibilità e catasto"],
     consegne: ["Verbali dei sopralluoghi e delle verifiche in cantiere", "Contabilità dei lavori e verifica dei SAL prima di ogni pagamento", "Comunicazioni di inizio e fine lavori", "Elaborati di variante, quando necessari in corso d'opera"],
-    tempiCosti: ["Durata e dimensione del cantiere", "Numero di imprese coinvolte", "Frequenza dei sopralluoghi", "Numero di stati di avanzamento da verificare"]
+    tempiCosti: ["Durata ed entità del cantiere", "Numero di imprese coinvolte", "Frequenza dei sopralluoghi", "Numero di stati di avanzamento da verificare"]
   },
   "coordinamento-sicurezza-cantieri": {
-    validato: false,
-    perChi: ["Committenti di lavori in cui operano più imprese", "Imprese e condomini che organizzano lavori con più soggetti", "Responsabili dei lavori che devono nominare i coordinatori"],
-    quando: ["Quando sono previste più imprese, anche in fasi diverse", "Quando si definiscono le misure di sicurezza in fase di progetto", "Durante i lavori, per coordinare imprese e lavorazioni"],
-    rischi: ["Sanzioni per omissioni negli adempimenti di sicurezza", "Rischi da interferenze tra lavorazioni prive di coordinamento", "Sospensione delle lavorazioni in caso di pericolo grave e imminente"],
+    validato: true,
+    perChi: ["Committenti di lavori in cui operano più imprese", "Amministratori di condominio che commissionano lavori sulle parti comuni", "Responsabili dei lavori che devono nominare i coordinatori"],
+    quando: ["Quando è prevista la presenza di più imprese, anche non contemporanea", "In fase di progettazione, per la redazione del PSC", "Durante i lavori, per coordinare imprese e lavorazioni"],
+    rischi: ["Sanzioni a carico del committente per gli obblighi non adempiuti", "Interferenze tra lavorazioni non coordinate e rischi per i lavoratori", "Titolo edilizio sospeso se mancano PSC o notifica, quando previsti"],
     consegne: ["Piano di sicurezza e coordinamento con la stima dei costi della sicurezza", "Fascicolo con le caratteristiche dell'opera, per la manutenzione futura", "Verbali di sopralluogo con le prescrizioni alle imprese", "Verbali di coordinamento con l'esito della verifica dei POS"],
-    tempiCosti: ["Durata e complessità del cantiere", "Numero di imprese coinvolte", "Frequenza dei sopralluoghi", "Lavorazioni a rischio particolare come lavori in quota o scavi"]
+    tempiCosti: ["Durata e complessità del cantiere", "Numero di imprese coinvolte", "Frequenza dei sopralluoghi", "Lavorazioni a rischio particolare, come lavori in quota o scavi"]
   },
   "computo-metrico-contabilita-lavori": {
-    validato: false,
-    perChi: ["Committenti che devono confrontare le offerte delle imprese", "Imprese e sviluppatori che devono programmare la spesa", "Condomini che devono valutare lavori sulle parti comuni"],
-    quando: ["Prima di affidare i lavori a un'impresa", "Durante i lavori, per verificare gli stati di avanzamento", "A fine lavori, per verificare il conto finale"],
-    rischi: ["Offerte basate su quantità o prestazioni diverse", "Pagamenti senza riscontro sulle lavorazioni eseguite", "Contestazioni sul conto finale"],
-    consegne: ["Computo metrico estimativo con quantità e prezzi unitari", "Capitolato descrittivo e quadro economico dell'intervento", "Quadro comparativo delle offerte delle imprese", "Stati di avanzamento e conto finale per la contabilità dei lavori"],
-    tempiCosti: ["Dimensione dell'intervento", "Livello di dettaglio del progetto disponibile", "Numero di stati di avanzamento da verificare", "Numero di imprese coinvolte"]
+    validato: true,
+    perChi: ["Committenti che devono confrontare le offerte delle imprese", "Imprese e operatori immobiliari che devono programmare la spesa", "Condomini che devono valutare lavori sulle parti comuni"],
+    quando: ["Prima di affidare i lavori a un'impresa", "Durante i lavori, per verificare gli stati di avanzamento", "A fine lavori, per il controllo del conto finale"],
+    rischi: ["Offerte non confrontabili perché basate su quantità o lavorazioni diverse", "Pagamenti non riscontrati sulle lavorazioni effettivamente eseguite", "Contestazioni con l'impresa sul conto finale"],
+    consegne: ["Computo metrico estimativo con quantità e prezzi unitari", "Capitolato descrittivo e quadro economico dell'intervento", "Quadro comparativo delle offerte delle imprese", "Contabilità a stati di avanzamento e conto finale dei lavori"],
+    tempiCosti: ["Entità dell'intervento", "Livello di dettaglio del progetto disponibile", "Numero di stati di avanzamento da verificare", "Numero di imprese coinvolte"]
   },
   "progettazione-architettonica": {
     validato: false,
