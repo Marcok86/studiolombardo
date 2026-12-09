@@ -181,8 +181,8 @@ export const INCARICHI: Record<string, Incarico> = {
       RESTITUZIONE,
       STATO_LEGITTIMO,
       { t: "Regolarizzazione catastale", d: "Frazionamenti, fusioni e migliori rappresentazioni grafiche con DOCFA, dove servono." },
-      { t: "Relazione tecnica di conformità", d: "Quadro urbanistico-edilizio e catastale, criticità e condizioni per l'operazione." },
-      { t: "Fattibilità e costi dell'intervento", d: "Per chi investe: cosa si può fare sull'immobile, quanto costa e in quali tempi." }
+      { t: "Relazione tecnica asseverata di conformità", d: "Quadro urbanistico-edilizio e catastale, criticità e condizioni per l'operazione." },
+      { t: "Fattibilità e costi dell'intervento", d: "Su richiesta, per chi investe: cosa si può fare sull'immobile, quanto costa e in quali tempi." }
     ],
     aParte: ["Sanatorie e titoli edilizi conseguenti alla verifica", "APE delle singole unità, se richiesti"],
     foto: FOTO_RILIEVO_SLAM

@@ -53,43 +53,43 @@ export const SCHEDE: Record<string, Scheda> = {
   },
   "successione-immobili": {
     validato: false,
-    perChi: ["Eredi che devono presentare la dichiarazione di successione", "Eredi che vivono lontano dagli immobili", "Chi deve dividere o vendere un immobile ereditato"],
-    quando: ["Dopo il decesso, entro i termini previsti per la dichiarazione", "Prima di vendere o dividere l'immobile ereditato", "Quando il catasto non riporta i dati corretti"],
-    rischi: ["Sanzioni per ritardi o omissioni", "Volture non eseguite e intestazioni non aggiornate", "Vendite rallentate da difformità ereditate"],
-    consegne: ["Dichiarazione di successione presentata", "Volture catastali", "Verifica della situazione catastale degli immobili", "Indicazioni sui passi successivi: vendita, divisione, regolarizzazione"],
-    tempiCosti: ["Numero di immobili e di eredi", "Presenza di un testamento", "Situazione catastale degli immobili", "Immobili in comuni o province diversi"]
+    perChi: ["Eredi che devono presentare la dichiarazione di successione", "Eredi che gestiscono a distanza gli immobili in successione", "Chi deve dividere o vendere un immobile ereditato"],
+    quando: ["Dopo il decesso, entro i termini previsti per la dichiarazione", "Prima di vendere o dividere l'immobile ereditato", "Quando occorre verificare le intestazioni o i dati catastali"],
+    rischi: ["Sanzioni per ritardi o omissioni nella dichiarazione", "Ritardi nell'intestazione catastale degli immobili agli eredi", "Difformità degli immobili che rallentano la vendita"],
+    consegne: ["Dichiarazione di successione e relativa ricevuta di presentazione", "Visure catastali aggiornate dopo la voltura", "Esito della verifica catastale degli immobili in successione", "Indicazioni tecniche per vendita, divisione o regolarizzazione"],
+    tempiCosti: ["Numero di immobili e di eredi", "Presenza di un testamento", "Situazione catastale degli immobili", "Immobili situati in più comuni o province"]
   },
   "due-diligence-immobiliare": {
     validato: false,
-    perChi: ["Investitori e imprese che acquistano immobili o lotti", "Proprietari che preparano una vendita importante", "Consulenti che chiedono un quadro tecnico completo"],
-    quando: ["Prima di un'offerta vincolante", "Prima della firma di preliminari o accordi", "Quando un immobile ha una storia complessa"],
-    rischi: ["Costi nascosti che emergono dopo l'acquisto", "Valori sovrastimati per vincoli o difformità", "Tempi dell'operazione che saltano"],
-    consegne: ["Rapporto tecnico su conformità edilizia, catastale e urbanistica", "Quadro dei vincoli", "Elenco delle criticità con tempi e costi stimati per risolverle", "Documentazione raccolta e ordinata per la trattativa"],
-    tempiCosti: ["Numero e dimensione degli immobili", "Documentazione già disponibile", "Tempi degli enti per l'accesso agli atti", "Profondità dell'analisi richiesta"]
+    perChi: ["Investitori e imprese che valutano l'acquisto di immobili o lotti", "Proprietari che preparano la vendita di un immobile", "Consulenti che richiedono un quadro tecnico completo"],
+    quando: ["Prima di presentare un'offerta vincolante", "Prima di sottoscrivere un preliminare o altri accordi", "Quando occorre ricostruire una storia edilizia complessa"],
+    rischi: ["Costi imprevisti che emergono dopo l'acquisto", "Valore dell'immobile sovrastimato per vincoli o difformità trascurati", "Ritardi nella conclusione dell'operazione immobiliare"],
+    consegne: ["Relazione asseverata sulla conformità urbanistico-edilizia e catastale", "Quadro dei vincoli che interessano l'immobile", "Criticità rilevate, soluzioni possibili e, su richiesta, tempi e costi", "Documentazione tecnica ordinata per la trattativa"],
+    tempiCosti: ["Numero e dimensione degli immobili", "Documentazione già disponibile", "Tempi degli enti per l'accesso agli atti", "Livello di approfondimento dell'analisi"]
   },
   "rilievo-topografico-gnss": {
     validato: false,
-    perChi: ["Proprietari di lotti da progettare o frazionare", "Progettisti che hanno bisogno di un piano quotato", "Imprese e lottizzanti per piani attuativi"],
-    quando: ["Prima del progetto di un nuovo edificio", "Prima di un frazionamento o di un piano attuativo", "Quando confini e quote vanno verificati"],
-    rischi: ["Progetti costruiti su quote e superfici sbagliate", "Contestazioni sui confini", "Pratiche respinte per dati non coerenti"],
-    consegne: ["Piano quotato in DWG e PDF", "Elenco dei punti con le coordinate", "Relazione su metodo e precisioni", "Inquadramento sulla mappa catastale"],
-    tempiCosti: ["Estensione e accessibilità del lotto", "Vegetazione e ricezione del segnale satellitare", "Numero di punti e dettagli richiesti", "Inquadramento catastale"]
+    perChi: ["Proprietari che devono verificare o frazionare un terreno", "Progettisti a cui serve un piano quotato", "Imprese e operatori che predispongono piani attuativi"],
+    quando: ["Prima del progetto di un nuovo edificio", "Prima di un frazionamento o di un piano attuativo", "Quando occorre verificare i confini o le quote del terreno"],
+    rischi: ["Errori di progetto dovuti a quote o superfici errate", "Contestazioni sulla posizione dei confini", "Ritardi nelle pratiche per dati di rilievo incoerenti"],
+    consegne: ["Piano quotato in DWG e PDF", "Elenco dei punti con coordinate e metriche di qualità", "Relazione tecnica su metodologia e precisione del rilievo", "Inquadramento catastale per frazionamenti, tipi mappali o verifica confini"],
+    tempiCosti: ["Estensione e accessibilità del lotto", "Vegetazione e condizioni di ricezione del segnale satellitare", "Numero di punti da rilevare e dettaglio richiesto", "Necessità di inquadrare il rilievo nella mappa catastale"]
   },
   "catasto-frazionamenti-accatastamenti": {
     validato: false,
-    perChi: ["Proprietari che devono vendere o dividere", "Chi ha concluso lavori che cambiano l'immobile", "Eredi che dividono un terreno o un fabbricato"],
-    quando: ["Dopo lavori che modificano planimetria o consistenza", "Prima di vendere una parte di un lotto", "Quando mappa o planimetria non corrispondono alla realtà"],
-    rischi: ["Atti di vendita rinviati", "Planimetrie non conformi al momento del rogito", "Rendite errate e imposte calcolate male"],
-    consegne: ["Rilievo dell'area o dell'immobile", "Pratica Pregeo o Docfa presentata all'Agenzia delle Entrate", "Nuove planimetrie e visure aggiornate", "Ricevute di approvazione"],
-    tempiCosti: ["Tipo di pratica: tipo mappale, frazionamento, accatastamento, variazione", "Numero di unità", "Rilievo topografico necessario", "Tributi catastali dovuti"]
+    perChi: ["Proprietari che preparano la vendita o la divisione di un immobile", "Chi ha ultimato lavori che modificano l'immobile", "Eredi che dividono un terreno o un fabbricato"],
+    quando: ["Dopo lavori che modificano planimetria o consistenza", "Prima di vendere una porzione di terreno", "Quando mappa o planimetria discordano dallo stato dei luoghi"],
+    rischi: ["Rogito rinviato per dati catastali non aggiornati", "Planimetrie discordanti dallo stato dei luoghi al momento del rogito", "Rendita catastale errata con effetti sul calcolo delle imposte"],
+    consegne: ["Rilievo dell'area o dell'immobile", "Atto PREGEO o dichiarazione DOCFA presentati all'Agenzia delle Entrate", "Ricevute di presentazione e registrazione della pratica", "Visure aggiornate e documentazione catastale conseguente"],
+    tempiCosti: ["Tipo di pratica: frazionamento, tipo mappale, accatastamento o variazione", "Numero di unità immobiliari interessate", "Necessità del rilievo topografico", "Tributi catastali dovuti"]
   },
   "perizie-stime-immobiliari": {
     validato: false,
-    perChi: ["Privati che devono conoscere il valore di un immobile", "Eredi e comproprietari in una divisione", "Avvocati e parti in una controversia tecnica", "Imprese per bilanci e operazioni"],
-    quando: ["Prima di vendere, comprare o dividere", "In una successione o in una separazione", "In una controversia tecnica"],
-    rischi: ["Prezzi fuori mercato", "Divisioni contestate", "Posizioni deboli in una trattativa o in giudizio"],
-    consegne: ["Perizia scritta con metodo e comparabili", "Documentazione fotografica", "Asseverazione o giuramento, se richiesti", "Allegati tecnici e catastali"],
-    tempiCosti: ["Scopo della perizia", "Numero e tipologia degli immobili", "Documenti disponibili", "Necessità di giuramento"]
+    perChi: ["Privati che devono conoscere il valore di un immobile", "Eredi e comproprietari che affrontano una divisione", "Avvocati e parti coinvolte in una controversia tecnica", "Imprese che valutano immobili per bilanci o operazioni"],
+    quando: ["Prima di vendere, acquistare o dividere un immobile", "In una successione o in una separazione", "Quando una controversia richiede un riscontro tecnico"],
+    rischi: ["Valore stimato senza riferimenti di mercato", "Contestazioni nella divisione tra comproprietari", "Trattative o controversie prive di un riscontro tecnico"],
+    consegne: ["Relazione tecnica con il metodo e, per le stime, i comparabili di mercato", "Documentazione fotografica dell'immobile", "Allegati tecnici e catastali", "Relazione asseverata o giurata, se concordata a parte"],
+    tempiCosti: ["Scopo della perizia", "Numero e tipologia degli immobili", "Documentazione disponibile", "Eventuale asseverazione o giuramento"]
   },
   "progetto-distribuzione-appartamento": {
     validato: false,
