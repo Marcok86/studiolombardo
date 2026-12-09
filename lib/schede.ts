@@ -13,26 +13,26 @@ export type Scheda = {
 export const SCHEDE: Record<string, Scheda> = {
   "verifica-conformita-immobile": {
     validato: false,
-    perChi: ["Chi sta per comprare casa e vuole sapere cosa acquista", "Chi vende e vuole arrivare al rogito senza contestazioni", "Chi deve ristrutturare e ha bisogno di uno stato legittimo certo", "Agenzie e consulenti che chiedono un parere tecnico"],
+    perChi: ["Chi sta per comprare casa e vuole sapere cosa acquista", "Chi vende e vuole chiarire la situazione dell'immobile", "Chi deve ristrutturare e vuole verificare lo stato legittimo", "Agenzie e consulenti che chiedono un parere tecnico"],
     quando: ["Prima di firmare la proposta d'acquisto o il preliminare", "Prima di mettere in vendita l'immobile", "Prima di progettare lavori o presentare un titolo edilizio", "Quando planimetria e stato reale non coincidono"],
-    rischi: ["Difformità scoperte dopo il preliminare, con la trattativa da riaprire", "Costi di regolarizzazione che nessuno aveva messo in conto", "Lavori fermi perché lo stato di partenza non è legittimo"],
-    consegne: ["Relazione tecnica scritta sullo stato legittimo", "Confronto tra stato di fatto, titoli edilizi e catasto", "Elenco delle difformità con le possibili strade di regolarizzazione", "Rilievo dell'immobile, se previsto nell'incarico"],
+    rischi: ["Difformità scoperte dopo il preliminare, con la trattativa da riaprire", "Costi di regolarizzazione che nessuno aveva messo in conto", "Ritardi nei lavori se lo stato legittimo è da chiarire"],
+    consegne: ["Relazione tecnica scritta sullo stato legittimo", "Confronto tra stato di fatto, titoli edilizi e catasto", "Elenco delle difformità con le possibili strade di regolarizzazione", "Esito del sopralluogo o del rilievo svolto in ogni verifica"],
     tempiCosti: ["Tempi del Comune per l'accesso agli atti", "Numero e anzianità delle pratiche da ricostruire", "Dimensione dell'immobile e necessità di un rilievo completo", "Scadenze di preliminare o rogito"]
   },
   "sanatoria-edilizia": {
     validato: false,
     perChi: ["Proprietari che hanno scoperto opere non autorizzate", "Chi deve vendere un immobile con difformità", "Eredi di immobili con una storia edilizia incompleta", "Chi ha ricevuto una richiesta di chiarimenti dal Comune"],
     quando: ["Quando una verifica ha trovato differenze tra stato reale e titoli", "Prima di una compravendita o di una divisione", "Prima di nuovi lavori sullo stesso immobile"],
-    rischi: ["Immobile difficile da vendere o da dare in garanzia per un mutuo", "Sanzioni e, nei casi più gravi, ordini di ripristino", "Nuovi lavori non autorizzabili finché la difformità resta"],
-    consegne: ["Analisi della difformità e della procedura applicabile", "Elaborati grafici dello stato autorizzato e di quello attuale", "Pratica di regolarizzazione depositata e seguita fino alla conclusione", "Aggiornamento catastale, se necessario"],
-    tempiCosti: ["Tipo ed entità della difformità", "Procedura applicabile e tempi di istruttoria del Comune", "Sanzioni e oneri dovuti al Comune, che si aggiungono al compenso tecnico", "Pareri di altri enti, se l'immobile ha vincoli"]
+    rischi: ["Immobile difficile da vendere o da dare in garanzia per un mutuo", "Sanzioni e, nei casi più gravi, ordini di ripristino", "Ritardi nelle nuove pratiche finché la difformità resta da chiarire"],
+    consegne: ["Quadro dello stato legittimo con il rilievo delle difformità", "Valutazione di procedura, metodo e costi da discutere con te", "Elaborati e pratica seguita, se attuabile e concordata", "Indicazioni su demolizioni, modifiche o adeguamenti nei casi non sanabili"],
+    tempiCosti: ["Tipo ed entità della difformità", "Procedura, istruttoria del Comune ed eventuale aggiornamento catastale", "Sanzioni e oneri dovuti al Comune, oltre al compenso tecnico", "Pareri di altri enti, se l'immobile ha vincoli"]
   },
   "ristrutturare-casa": {
     validato: false,
-    perChi: ["Chi ha comprato casa e vuole ristrutturarla prima di entrarci", "Famiglie che vogliono rinnovare l'abitazione in cui vivono", "Chi vuole un solo referente per progetto, pratiche e cantiere"],
+    perChi: ["Chi ha comprato casa e vuole ristrutturarla prima di entrarci", "Famiglie che vogliono rinnovare l'abitazione in cui vivono", "Chi vuole un solo referente per progetto, pratiche e cantiere", "Chi cerca lavori chiavi in mano con maestranze che conosciamo da anni"],
     quando: ["Prima di chiedere preventivi alle imprese", "Dopo il rogito, per avviare progetto e pratiche", "Quando i lavori toccano impianti, pareti o parti comuni"],
     rischi: ["Preventivi non confrontabili e costi che crescono in corso d'opera", "Lavori avviati senza il titolo edilizio corretto", "Agevolazioni fiscali perse per documenti mancanti"],
-    consegne: ["Rilievo e progetto dello stato futuro", "Stima dei costi o computo per confrontare le offerte", "Pratica edilizia e catastale", "Direzione dei lavori e documenti di fine lavori"],
+    consegne: ["Rilievo e progetto dello stato futuro", "Stima o computo e contratti con le imprese, secondo l'incarico", "Pratiche edilizie e catastali, se incluse nel preventivo", "Documenti della direzione lavori e di fine lavori, se inclusi"],
     tempiCosti: ["Superficie e numero di ambienti coinvolti", "Interventi su impianti, strutture o parti comuni", "Stato legittimo da verificare o regolarizzare", "Titolo edilizio necessario e relativi tempi"]
   },
   "costruire-casa": {
@@ -40,7 +40,7 @@ export const SCHEDE: Record<string, Scheda> = {
     perChi: ["Chi possiede un terreno e vuole capire cosa può costruire", "Chi sta valutando l'acquisto di un lotto", "Famiglie che vogliono una casa su misura con costi chiari"],
     quando: ["Prima di acquistare il terreno", "Prima di definire il progetto con un'impresa", "Quando servono superfici realizzabili e costi attendibili"],
     rischi: ["Un terreno che non consente la casa immaginata", "Costi di costruzione sottostimati", "Progetti da rifare per vincoli o regole scoperti tardi"],
-    consegne: ["Verifica urbanistica del lotto", "Studio di fattibilità con superfici e volumi", "Stima dei costi di costruzione", "Progetto e titolo edilizio, nelle fasi successive"],
+    consegne: ["Verifica urbanistica del lotto", "Prima proposta progettuale con superfici e volumi", "Studio di fattibilità con i costi di sviluppo voce per voce", "Progetto e documenti per il titolo edilizio, nelle fasi successive"],
     tempiCosti: ["Regole urbanistiche e vincoli del lotto", "Dimensioni e complessità della casa", "Rilievo topografico del terreno", "Oneri comunali e pareri di altri enti"]
   },
   "rilievi-laser-scanner": {
@@ -48,7 +48,7 @@ export const SCHEDE: Record<string, Scheda> = {
     perChi: ["Progettisti che devono partire da misure affidabili", "Imprese che devono verificare geometrie e quantità", "Proprietari di edifici complessi o senza disegni aggiornati", "Geometri, architetti e ingegneri che cercano un rilievo per conto terzi"],
     quando: ["Prima di progettare su un edificio esistente", "Quando i disegni disponibili non sono affidabili", "Quando servono sezioni, prospetti o un modello 3D"],
     rischi: ["Progetti basati su misure sbagliate e varianti in cantiere", "Quantità e costi stimati male", "Sopralluoghi ripetuti per misure mancanti"],
-    consegne: ["Nuvola di punti in formato LAS o E57", "Piante, sezioni e prospetti in DWG e PDF", "Relazione su metodo e precisione del rilievo", "Inquadramento con GNSS, se richiesto"],
+    consegne: ["Nuvola di punti in formato LAS o E57", "Piante, sezioni e prospetti in DWG e PDF", "Relazione su metodo e precisione inclusa nella consegna", "Inquadramento con GNSS, se richiesto"],
     tempiCosti: ["Superficie e numero di piani", "Accessibilità e complessità degli ambienti", "Livello di dettaglio degli elaborati", "Inquadramento e formati di consegna"]
   },
   "successione-immobili": {
