@@ -11,7 +11,8 @@
     "immagini": "node scripts/immagini.mjs",
     "date-contenuti": "next build && node scripts/date-contenuti.mjs",
     "verifica": "npm run lint && next build && node tests/verifica.mjs",
-    "test:sito": "node tests/verifica.mjs"
+    "test:sito": "node tests/verifica.mjs",
+    "contenuti": "node scripts/contenuti.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

@@ -162,7 +162,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Mi serve una CILA o una SCIA?", a: "Dipende da cosa cambia. Opere interne senza toccare le strutture: di solito CILA. Strutture, prospetti, volumi o destinazione d'uso: SCIA o permesso di costruire. La risposta definitiva arriva dopo aver visto immobile e titoli." },
       { q: "Seguite anche i lavori?", a: "Sì: direzione lavori, contabilità, coordinamento della sicurezza in progettazione ed esecuzione, fino alla chiusura delle pratiche." },
-      { q: "Mi aiutate a scegliere l'impresa?", a: "Prepariamo un computo dei lavori che rende confrontabili i preventivi e ti aiutiamo a leggerli voce per voce." }
+      { q: "Mi aiutate a scegliere l'impresa?", a: "Prepariamo un computo dei lavori che rende confrontabili i preventivi e ti aiutiamo a leggerli voce per voce. Se preferisci un intervento chiavi in mano, coordiniamo imprese e artigiani con cui collaboriamo da anni e predisponiamo i contratti d'appalto." }
     ],
     related: ["costruire-casa", "sanatoria-edilizia", "rilievi-laser-scanner"]
   },
@@ -314,7 +314,7 @@ export const SERVICES: ServicePage[] = [
       "Verifiche ipocatastali",
       "Rilievo laser scanner dei fabbricati e GNSS delle aree esterne",
       "Attestazione dello stato legittimo",
-      "Relazione tecnica di conformità per il rogito",
+      "Relazione tecnica asseverata di conformità per il rogito",
       "Vendor due diligence prima della messa in vendita",
       "Frazionamenti di aree pertinenziali e regolarizzazioni catastali",
       "APE delle unità da trasferire",
@@ -322,7 +322,7 @@ export const SERVICES: ServicePage[] = [
     ] }],
     problem: [
       "In una compravendita il valore si difende prima del rogito: difformità non emerse, aree pertinenziali mai frazionate, planimetrie non aggiornate o vincoli trascurati possono bloccare l'atto o assorbire il margine di un'operazione.",
-      "Lo Studio ricostruisce titoli e passaggi di proprietà, misura l'immobile con laser scanner e GNSS e mette tutto a confronto. Il risultato è una relazione utilizzabile da notaio, banca e controparte, con le regolarizzazioni necessarie già impostate."
+      "Lo Studio ricostruisce titoli e passaggi di proprietà, misura l'immobile con laser scanner e GNSS e mette tutto a confronto. Il risultato è una relazione tecnica asseverata, utilizzabile da notaio, banca e controparte, con le regolarizzazioni necessarie già impostate."
     ],
     steps: [
       ["Documenti e verifiche ipocatastali", "titoli edilizi, atti, visure e mappe"],
@@ -339,7 +339,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Lavorate da remoto?", a: "La parte documentale sì, in tutta Italia. Sopralluoghi e rilievi li seguiamo in Lombardia; altrove valutiamo caso per caso." },
       { q: "Cos'è la vendor due diligence?", a: "È la verifica fatta da chi vende, prima di mettere l'immobile sul mercato. Si scoprono e si risolvono le criticità in anticipo, e al rogito si arriva con una relazione di conformità già pronta." },
-      { q: "Valutate anche la convenienza di un investimento?", a: "Sì: oltre alla conformità stimiamo costi e tempi degli interventi necessari, così il prezzo si può confrontare con il valore reale dell'operazione." }
+      { q: "Valutate anche la convenienza di un investimento?", a: "Sì, se lo prevede l'incarico: oltre alla conformità stimiamo costi e tempi degli interventi necessari, così il prezzo si può confrontare con il valore reale dell'operazione." }
     ],
     related: ["verifica-conformita-immobile", "sviluppo-immobiliare-imprese", "rilievi-laser-scanner"]
   },
