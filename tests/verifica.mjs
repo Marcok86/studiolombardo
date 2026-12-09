@@ -162,7 +162,15 @@ try {
   const focusOk = await f.waitForFunction(() => document.activeElement?.id === "f-comune", null, { timeout: 3000 }).then(() => true, () => false);
   ok("Modulo", "Dalla scheda la valutazione parte direttamente dal Comune", focusOk, await f.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   await f.fill("#f-comune", "Tradate (VA)"); await f.fill("#f-desc", "Prova automatica: ristrutturazione bagno");
-  await f.locator("#contatti button[type=submit]").click();
+  // il passaggio al gruppo successivo sposta il focus al fotogramma dopo: chi è già in un campo del gruppo non deve perderlo
+  const nonRuba = await f.evaluate(async () => {
+    document.querySelector("#contatti button[type=submit]").click();
+    await new Promise((r) => setTimeout(r, 0));
+    const mail = document.querySelector("#f-mail"); mail.focus();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return document.activeElement === mail;
+  });
+  ok("Modulo", "Il passaggio al gruppo successivo non toglie il focus a chi sta già scrivendo", nonRuba);
   await f.fill("#f-nome", "PROVA AUTOMATICA"); await f.fill("#f-mail", "prova@example.com"); await f.check("#f-priv");
   await f.waitForTimeout(2700); // tempo realistico di compilazione: non deve scattare l'annotazione «invio rapido»
   await fetch(stub.url + "/__fallisci?n=1"); // primo invio: il database risponde con un errore

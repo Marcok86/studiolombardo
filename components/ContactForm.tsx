@@ -25,6 +25,9 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
       const fs = modulo?.querySelectorAll("fieldset")[s];
       const campo = fs?.querySelector<HTMLElement>("input:checked") ?? fs?.querySelector<HTMLElement>("input:not([tabindex='-1']), select, textarea");
       if (apriModulo) modulo?.scrollIntoView({ block: "start", behavior: "instant" });
+      // chi ha già iniziato a scrivere nel nuovo gruppo (persona veloce, compilazione automatica, test) non perde il focus:
+      // spostarlo a metà battitura manderebbe il testo nel campo sbagliato
+      if (fs?.contains(document.activeElement)) return;
       campo?.focus({ preventScroll: apriModulo });
     });
   }, []);
