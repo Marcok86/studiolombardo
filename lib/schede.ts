@@ -13,43 +13,43 @@ export type Scheda = {
 export const SCHEDE: Record<string, Scheda> = {
   "verifica-conformita-immobile": {
     validato: false,
-    perChi: ["Chi sta per comprare casa e vuole sapere cosa acquista", "Chi vende e vuole chiarire la situazione dell'immobile", "Chi deve ristrutturare e vuole verificare lo stato legittimo", "Agenzie e consulenti che chiedono un parere tecnico"],
-    quando: ["Prima di firmare la proposta d'acquisto o il preliminare", "Prima di mettere in vendita l'immobile", "Prima di progettare lavori o presentare un titolo edilizio", "Quando planimetria e stato reale non coincidono"],
-    rischi: ["Difformità scoperte dopo il preliminare, con la trattativa da riaprire", "Costi di regolarizzazione che nessuno aveva messo in conto", "Ritardi nei lavori se lo stato legittimo è da chiarire"],
-    consegne: ["Relazione tecnica scritta sullo stato legittimo", "Confronto tra stato di fatto, titoli edilizi e catasto", "Elenco delle difformità con le possibili strade di regolarizzazione", "Esito del sopralluogo o del rilievo svolto in ogni verifica"],
-    tempiCosti: ["Tempi del Comune per l'accesso agli atti", "Numero e anzianità delle pratiche da ricostruire", "Dimensione dell'immobile e necessità di un rilievo completo", "Scadenze di preliminare o rogito"]
+    perChi: ["Chi sta per acquistare un immobile e vuole conoscerne la reale situazione", "Proprietari che vendono e vogliono documentare la conformità dell'immobile", "Chi deve progettare lavori e ha bisogno di uno stato legittimo certo", "Agenzie immobiliari e consulenti che richiedono un parere tecnico"],
+    quando: ["Prima di firmare la proposta d'acquisto o il preliminare", "Prima di mettere in vendita l'immobile", "Prima di progettare lavori o presentare un titolo edilizio", "Quando la planimetria catastale non corrisponde allo stato dei luoghi"],
+    rischi: ["Difformità emerse dopo il preliminare, con la trattativa da rinegoziare", "Costi di regolarizzazione non considerati nel prezzo", "Progetti e titoli edilizi rallentati da uno stato legittimo incerto"],
+    consegne: ["Relazione tecnica sullo stato legittimo dell'immobile", "Confronto tra stato dei luoghi, titoli edilizi e documentazione catastale", "Elenco delle difformità con le possibili procedure di regolarizzazione", "Sopralluogo o rilievo dell'immobile, eseguito in ogni verifica"],
+    tempiCosti: ["Tempi di risposta del Comune alla richiesta di accesso agli atti", "Numero e datazione dei titoli edilizi da ricostruire", "Dimensioni dell'immobile ed estensione del rilievo", "Scadenze fissate per il preliminare o per il rogito"]
   },
   "sanatoria-edilizia": {
     validato: false,
-    perChi: ["Proprietari che hanno scoperto opere non autorizzate", "Chi deve vendere un immobile con difformità", "Eredi di immobili con una storia edilizia incompleta", "Chi ha ricevuto una richiesta di chiarimenti dal Comune"],
-    quando: ["Quando una verifica ha trovato differenze tra stato reale e titoli", "Prima di una compravendita o di una divisione", "Prima di nuovi lavori sullo stesso immobile"],
-    rischi: ["Immobile difficile da vendere o da dare in garanzia per un mutuo", "Sanzioni e, nei casi più gravi, ordini di ripristino", "Ritardi nelle nuove pratiche finché la difformità resta da chiarire"],
-    consegne: ["Quadro dello stato legittimo con il rilievo delle difformità", "Valutazione di procedura, metodo e costi da discutere con te", "Elaborati e pratica seguita, se attuabile e concordata", "Indicazioni su demolizioni, modifiche o adeguamenti nei casi non sanabili"],
-    tempiCosti: ["Tipo ed entità della difformità", "Procedura, istruttoria del Comune ed eventuale aggiornamento catastale", "Sanzioni e oneri dovuti al Comune, oltre al compenso tecnico", "Pareri di altri enti, se l'immobile ha vincoli"]
+    perChi: ["Proprietari che hanno riscontrato opere eseguite senza titolo", "Chi deve vendere un immobile che presenta difformità", "Eredi di immobili con una storia edilizia incompleta", "Chi ha ricevuto dal Comune una richiesta di chiarimenti o integrazioni"],
+    quando: ["Quando una verifica ha rilevato differenze tra stato dei luoghi e titoli", "Prima di una compravendita o di una divisione", "Prima di avviare nuovi lavori sullo stesso immobile"],
+    rischi: ["Immobile difficile da vendere o da offrire in garanzia per un mutuo", "Sanzioni e, nei casi più gravi, ordinanze di demolizione o ripristino", "Nuove pratiche edilizie rallentate finché la difformità non è chiarita"],
+    consegne: ["Ricostruzione dello stato legittimo e rilievo delle difformità", "Valutazione condivisa di procedura, modalità e costi della sanatoria", "Pratica di sanatoria seguita fino all'esito, se l'opera è sanabile", "Soluzioni di rimessione in pristino o adeguamento per le opere non sanabili"],
+    tempiCosti: ["Tipologia ed entità della difformità", "Procedura, istruttoria comunale ed eventuale variazione catastale", "Sanzioni e oneri dovuti al Comune, distinti dal compenso tecnico", "Pareri di altri enti, se l'immobile è soggetto a vincoli"]
   },
   "ristrutturare-casa": {
     validato: false,
-    perChi: ["Chi ha comprato casa e vuole ristrutturarla prima di entrarci", "Famiglie che vogliono rinnovare l'abitazione in cui vivono", "Chi vuole un solo referente per progetto, pratiche e cantiere", "Chi cerca lavori chiavi in mano con maestranze che conosciamo da anni"],
-    quando: ["Prima di chiedere preventivi alle imprese", "Dopo il rogito, per avviare progetto e pratiche", "Quando i lavori toccano impianti, pareti o parti comuni"],
-    rischi: ["Preventivi non confrontabili e costi che crescono in corso d'opera", "Lavori avviati senza il titolo edilizio corretto", "Agevolazioni fiscali perse per documenti mancanti"],
-    consegne: ["Rilievo e progetto dello stato futuro", "Stima o computo e contratti con le imprese, secondo l'incarico", "Pratiche edilizie e catastali, se incluse nel preventivo", "Documenti della direzione lavori e di fine lavori, se inclusi"],
-    tempiCosti: ["Superficie e numero di ambienti coinvolti", "Interventi su impianti, strutture o parti comuni", "Stato legittimo da verificare o regolarizzare", "Titolo edilizio necessario e relativi tempi"]
+    perChi: ["Chi ha acquistato casa e vuole ristrutturarla prima di abitarla", "Famiglie che vogliono rinnovare l'abitazione in cui vivono", "Chi vuole un unico referente per progetto, pratiche e cantiere", "Chi preferisce un intervento chiavi in mano con imprese di fiducia"],
+    quando: ["Prima di richiedere i preventivi alle imprese", "Dopo il rogito, per avviare progetto e pratiche", "Quando i lavori interessano impianti, murature o parti comuni"],
+    rischi: ["Preventivi non confrontabili e costi che aumentano in corso d'opera", "Lavori avviati senza il titolo edilizio adeguato", "Agevolazioni fiscali perse per documentazione incompleta"],
+    consegne: ["Rilievo dello stato di fatto e progetto dell'intervento", "Stima dei costi o computo metrico e contratti d'appalto con le imprese", "Pratiche edilizie e catastali richieste dall'intervento", "Direzione lavori e documenti di fine lavori, se compresi nell'incarico"],
+    tempiCosti: ["Superficie e numero di ambienti interessati", "Interventi su impianti, strutture o parti comuni", "Stato legittimo da verificare o da regolarizzare", "Titolo edilizio richiesto e relativi tempi di istruttoria"]
   },
   "costruire-casa": {
     validato: false,
-    perChi: ["Chi possiede un terreno e vuole capire cosa può costruire", "Chi sta valutando l'acquisto di un lotto", "Famiglie che vogliono una casa su misura con costi chiari"],
-    quando: ["Prima di acquistare il terreno", "Prima di definire il progetto con un'impresa", "Quando servono superfici realizzabili e costi attendibili"],
-    rischi: ["Un terreno che non consente la casa immaginata", "Costi di costruzione sottostimati", "Progetti da rifare per vincoli o regole scoperti tardi"],
-    consegne: ["Verifica urbanistica del lotto", "Prima proposta progettuale con superfici e volumi", "Studio di fattibilità con i costi di sviluppo voce per voce", "Progetto e documenti per il titolo edilizio, nelle fasi successive"],
-    tempiCosti: ["Regole urbanistiche e vincoli del lotto", "Dimensioni e complessità della casa", "Rilievo topografico del terreno", "Oneri comunali e pareri di altri enti"]
+    perChi: ["Chi possiede un terreno e vuole sapere cosa vi si può costruire", "Chi sta valutando l'acquisto di un lotto edificabile", "Famiglie che vogliono una casa su misura con costi definiti"],
+    quando: ["Prima dell'acquisto del terreno", "Prima di definire il progetto con un'impresa", "Quando servono superfici realizzabili e costi attendibili"],
+    rischi: ["Un lotto che non consente l'edificio immaginato", "Costi di costruzione sottostimati in fase di progetto", "Progetti da rifare per vincoli o norme emersi in ritardo"],
+    consegne: ["Verifica urbanistica del lotto e dei vincoli", "Prima proposta progettuale con superfici e volumi", "Studio di fattibilità con i costi di sviluppo voce per voce", "Progetto e documentazione per il titolo edilizio, nelle fasi successive"],
+    tempiCosti: ["Parametri urbanistici e vincoli del lotto", "Dimensioni e complessità dell'edificio", "Rilievo topografico del terreno", "Contributo di costruzione e pareri di altri enti"]
   },
   "rilievi-laser-scanner": {
     validato: false,
-    perChi: ["Progettisti che devono partire da misure affidabili", "Imprese che devono verificare geometrie e quantità", "Proprietari di edifici complessi o senza disegni aggiornati", "Geometri, architetti e ingegneri che cercano un rilievo per conto terzi"],
-    quando: ["Prima di progettare su un edificio esistente", "Quando i disegni disponibili non sono affidabili", "Quando servono sezioni, prospetti o un modello 3D"],
-    rischi: ["Progetti basati su misure sbagliate e varianti in cantiere", "Quantità e costi stimati male", "Sopralluoghi ripetuti per misure mancanti"],
-    consegne: ["Nuvola di punti in formato LAS o E57", "Piante, sezioni e prospetti in DWG e PDF", "Relazione su metodo e precisione inclusa nella consegna", "Inquadramento con GNSS, se richiesto"],
-    tempiCosti: ["Superficie e numero di piani", "Accessibilità e complessità degli ambienti", "Livello di dettaglio degli elaborati", "Inquadramento e formati di consegna"]
+    perChi: ["Progettisti che devono partire da misure affidabili", "Imprese che devono verificare geometrie e quantità", "Proprietari di edifici complessi o privi di disegni aggiornati", "Geometri, architetti e ingegneri che affidano il rilievo a terzi"],
+    quando: ["Prima di progettare un intervento su un edificio esistente", "Quando gli elaborati disponibili non sono attendibili", "Quando servono piante, sezioni, prospetti o un modello 3D"],
+    rischi: ["Progetti basati su misure errate e varianti in corso d'opera", "Quantità e costi stimati in modo impreciso", "Sopralluoghi ripetuti per integrare misure mancanti"],
+    consegne: ["Nuvola di punti in formato LAS o E57", "Piante, sezioni e prospetti in DWG e PDF", "Relazione tecnica su metodologia e precisione, sempre inclusa", "Georeferenziazione con GNSS, su richiesta"],
+    tempiCosti: ["Superficie e numero di piani", "Accessibilità e complessità degli ambienti", "Livello di dettaglio degli elaborati", "Georeferenziazione e formati di consegna richiesti"]
   },
   "successione-immobili": {
     validato: false,

@@ -162,7 +162,7 @@ export const SERVICES: ServicePage[] = [
     faqs: [
       { q: "Mi serve una CILA o una SCIA?", a: "Dipende da cosa cambia. Opere interne senza toccare le strutture: di solito CILA. Strutture, prospetti, volumi o destinazione d'uso: SCIA o permesso di costruire. La risposta definitiva arriva dopo aver visto immobile e titoli." },
       { q: "Seguite anche i lavori?", a: "Sì: direzione lavori, contabilità, coordinamento della sicurezza in progettazione ed esecuzione, fino alla chiusura delle pratiche." },
-      { q: "Mi aiutate a scegliere l'impresa?", a: "Prepariamo un computo dei lavori che rende confrontabili i preventivi e ti aiutiamo a leggerli voce per voce." }
+      { q: "Mi aiutate a scegliere l'impresa?", a: "Prepariamo un computo dei lavori che rende confrontabili i preventivi e ti aiutiamo a leggerli voce per voce. Se preferisci un intervento chiavi in mano, coordiniamo imprese e artigiani con cui collaboriamo da anni e predisponiamo i contratti d'appalto." }
     ],
     related: ["costruire-casa", "sanatoria-edilizia", "rilievi-laser-scanner"]
   },
