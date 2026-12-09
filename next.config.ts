@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // La barra finale la togliamo noi, dopo i redirect storici: così un vecchio indirizzo con la barra arriva a destinazione in un solo salto.
   skipTrailingSlashRedirect: true,
-  // Il foglio di stile (11 KB compressi) va dentro la pagina: niente richiesta che blocca il primo disegno su rete lenta.
-  experimental: { inlineCss: true },
+  // Provato il foglio di stile in linea (experimental.inlineCss): Next lo ripete tre volte nella pagina
+  // (+32 KB compressi per pagina) e in laboratorio peggiora FCP e LCP su telefono. Resta il file separato, in cache.
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [
