@@ -42,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="it">
       <head>
+        <meta name="business-profile-verification" content="DQYNxXEbDv008bnQx-R-5obreGWMNmuLkrV5OYV-rNw" />
         <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* attiva le comparse leggere solo se JavaScript è disponibile: senza JS tutto resta visibile */}
