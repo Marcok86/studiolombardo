@@ -13,10 +13,10 @@ export type Scheda = {
 export const SCHEDE: Record<string, Scheda> = {
   "verifica-conformita-immobile": {
     validato: false,
-    perChi: ["Chi sta per acquistare un immobile e vuole conoscerne la reale situazione", "Proprietari che vendono e vogliono documentare la conformità dell'immobile", "Chi deve progettare lavori e ha bisogno di uno stato legittimo certo", "Agenzie immobiliari e consulenti che richiedono un parere tecnico"],
+    perChi: ["Chi sta per acquistare un immobile e vuole verificarne la regolarità", "Proprietari che vendono e vogliono documentare la conformità dell'immobile", "Chi deve progettare lavori e ha bisogno di uno stato legittimo certo", "Agenzie immobiliari e consulenti che richiedono un parere tecnico"],
     quando: ["Prima di firmare la proposta d'acquisto o il preliminare", "Prima di mettere in vendita l'immobile", "Prima di progettare lavori o presentare un titolo edilizio", "Quando la planimetria catastale non corrisponde allo stato dei luoghi"],
     rischi: ["Difformità emerse dopo il preliminare, con la trattativa da rinegoziare", "Costi di regolarizzazione non considerati nel prezzo", "Progetti e titoli edilizi rallentati da uno stato legittimo incerto"],
-    consegne: ["Relazione tecnica sullo stato legittimo dell'immobile", "Confronto tra stato dei luoghi, titoli edilizi e documentazione catastale", "Elenco delle difformità con le possibili procedure di regolarizzazione", "Sopralluogo o rilievo dell'immobile, eseguito in ogni verifica"],
+    consegne: ["Relazione tecnica sullo stato legittimo dell'immobile", "Confronto tra stato dei luoghi, titoli edilizi e documentazione catastale", "Elenco delle difformità con le possibili procedure di regolarizzazione", "Esito del sopralluogo o del rilievo, eseguito in ogni verifica"],
     tempiCosti: ["Tempi di risposta del Comune alla richiesta di accesso agli atti", "Numero e datazione dei titoli edilizi da ricostruire", "Dimensioni dell'immobile ed estensione del rilievo", "Scadenze fissate per il preliminare o per il rogito"]
   },
   "sanatoria-edilizia": {
@@ -32,7 +32,7 @@ export const SCHEDE: Record<string, Scheda> = {
     perChi: ["Chi ha acquistato casa e vuole ristrutturarla prima di abitarla", "Famiglie che vogliono rinnovare l'abitazione in cui vivono", "Chi vuole un unico referente per progetto, pratiche e cantiere", "Chi preferisce un intervento chiavi in mano con imprese di fiducia"],
     quando: ["Prima di richiedere i preventivi alle imprese", "Dopo il rogito, per avviare progetto e pratiche", "Quando i lavori interessano impianti, murature o parti comuni"],
     rischi: ["Preventivi non confrontabili e costi che aumentano in corso d'opera", "Lavori avviati senza il titolo edilizio adeguato", "Agevolazioni fiscali perse per documentazione incompleta"],
-    consegne: ["Rilievo dello stato di fatto e progetto dell'intervento", "Stima dei costi o computo metrico e contratti d'appalto con le imprese", "Pratiche edilizie e catastali richieste dall'intervento", "Direzione lavori e documenti di fine lavori, se compresi nell'incarico"],
+    consegne: ["Rilievo dello stato di fatto e progetto dell'intervento", "Stima dei costi o computo metrico e predisposizione dei contratti d'appalto", "Pratiche edilizie e catastali richieste dall'intervento", "Direzione lavori e documenti di fine lavori, se compresi nell'incarico"],
     tempiCosti: ["Superficie e numero di ambienti interessati", "Interventi su impianti, strutture o parti comuni", "Stato legittimo da verificare o da regolarizzare", "Titolo edilizio richiesto e relativi tempi di istruttoria"]
   },
   "costruire-casa": {
@@ -71,8 +71,8 @@ export const SCHEDE: Record<string, Scheda> = {
     validato: false,
     perChi: ["Proprietari che devono verificare o frazionare un terreno", "Progettisti a cui serve un piano quotato", "Imprese e operatori che predispongono piani attuativi"],
     quando: ["Prima del progetto di un nuovo edificio", "Prima di un frazionamento o di un piano attuativo", "Quando occorre verificare i confini o le quote del terreno"],
-    rischi: ["Errori di progetto dovuti a quote o superfici errate", "Contestazioni sulla posizione dei confini", "Ritardi nelle pratiche per dati di rilievo incoerenti"],
-    consegne: ["Piano quotato in DWG e PDF", "Elenco dei punti con coordinate e metriche di qualità", "Relazione tecnica su metodologia e precisione del rilievo", "Inquadramento catastale per frazionamenti, tipi mappali o verifica confini"],
+    rischi: ["Progetti impostati su quote o superfici non corrette", "Contestazioni sulla posizione dei confini", "Ritardi nelle pratiche per dati di rilievo incoerenti"],
+    consegne: ["Piano quotato in DWG e PDF", "Elenco dei punti con coordinate e metriche di qualità", "Relazione tecnica su metodologia e precisione del rilievo", "Inquadramento catastale per frazionamenti, tipi mappali e confini"],
     tempiCosti: ["Estensione e accessibilità del lotto", "Vegetazione e condizioni di ricezione del segnale satellitare", "Numero di punti da rilevare e dettaglio richiesto", "Necessità di inquadrare il rilievo nella mappa catastale"]
   },
   "catasto-frazionamenti-accatastamenti": {
@@ -80,7 +80,7 @@ export const SCHEDE: Record<string, Scheda> = {
     perChi: ["Proprietari che preparano la vendita o la divisione di un immobile", "Chi ha ultimato lavori che modificano l'immobile", "Eredi che dividono un terreno o un fabbricato"],
     quando: ["Dopo lavori che modificano planimetria o consistenza", "Prima di vendere una porzione di terreno", "Quando mappa o planimetria discordano dallo stato dei luoghi"],
     rischi: ["Rogito rinviato per dati catastali non aggiornati", "Planimetrie discordanti dallo stato dei luoghi al momento del rogito", "Rendita catastale errata con effetti sul calcolo delle imposte"],
-    consegne: ["Rilievo dell'area o dell'immobile", "Atto PREGEO o dichiarazione DOCFA presentati all'Agenzia delle Entrate", "Ricevute di presentazione e registrazione della pratica", "Visure aggiornate e documentazione catastale conseguente"],
+    consegne: ["Rilievo dell'area o dell'immobile", "Atto di aggiornamento PREGEO o dichiarazione DOCFA presentati all'Agenzia", "Ricevute di presentazione e registrazione della pratica", "Visure aggiornate e documentazione catastale conseguente"],
     tempiCosti: ["Tipo di pratica: frazionamento, tipo mappale, accatastamento o variazione", "Numero di unità immobiliari interessate", "Necessità del rilievo topografico", "Tributi catastali dovuti"]
   },
   "perizie-stime-immobiliari": {
@@ -88,7 +88,7 @@ export const SCHEDE: Record<string, Scheda> = {
     perChi: ["Privati che devono conoscere il valore di un immobile", "Eredi e comproprietari che affrontano una divisione", "Avvocati e parti coinvolte in una controversia tecnica", "Imprese che valutano immobili per bilanci o operazioni"],
     quando: ["Prima di vendere, acquistare o dividere un immobile", "In una successione o in una separazione", "Quando una controversia richiede un riscontro tecnico"],
     rischi: ["Valore stimato senza riferimenti di mercato", "Contestazioni nella divisione tra comproprietari", "Trattative o controversie prive di un riscontro tecnico"],
-    consegne: ["Relazione tecnica con il metodo e, per le stime, i comparabili di mercato", "Documentazione fotografica dell'immobile", "Allegati tecnici e catastali", "Relazione asseverata o giurata, se concordata a parte"],
+    consegne: ["Relazione con metodo dichiarato e, per le stime, comparabili di mercato", "Documentazione fotografica dell'immobile", "Allegati tecnici e catastali", "Relazione asseverata o giurata, se concordata a parte"],
     tempiCosti: ["Scopo della perizia", "Numero e tipologia degli immobili", "Documentazione disponibile", "Eventuale asseverazione o giuramento"]
   },
   "progetto-distribuzione-appartamento": {
