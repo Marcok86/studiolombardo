@@ -299,8 +299,8 @@ export const INCARICHI: Record<string, Incarico> = {
     foto: { src: "/img/ctx/nuvola-cad.webp", alt: "Disegni e computo sul tavolo di lavoro" }
   },
   "progetto-distribuzione-appartamento": {
-    fasi: [RILIEVO_SLAM, RESTITUZIONE, { t: "Soluzioni distributive", d: "Due o tre alternative di layout, verificate su requisiti igienico-sanitari e impianti." }, RENDER],
-    aParte: ["Pratica edilizia e direzione lavori, se procedi con la ristrutturazione"],
+    fasi: [RILIEVO_SLAM, RESTITUZIONE, { t: "Soluzioni distributive", d: "Due o tre alternative di layout, verificate su requisiti igienico-sanitari e impianti; tavola arredata e quotata della soluzione scelta." }],
+    aParte: ["Modello 3D e render degli ambienti", "Pratica edilizia e direzione lavori, se procedi con la ristrutturazione"],
     foto: { src: "/img/ctx/nuvola-cad.webp", alt: "Dalla nuvola di punti al progetto distributivo" }
   },
   "successione-immobili": {
