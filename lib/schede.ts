@@ -12,7 +12,7 @@ export type Scheda = {
 
 export const SCHEDE: Record<string, Scheda> = {
   "verifica-conformita-immobile": {
-    validato: false,
+    validato: true,
     perChi: ["Chi sta per acquistare un immobile e vuole verificarne la regolarità", "Proprietari che vendono e vogliono documentare la conformità dell'immobile", "Chi deve progettare lavori e ha bisogno di uno stato legittimo certo", "Agenzie immobiliari e consulenti che richiedono un parere tecnico"],
     quando: ["Prima di firmare la proposta d'acquisto o il preliminare", "Prima di mettere in vendita l'immobile", "Prima di progettare lavori o presentare un titolo edilizio", "Quando la planimetria catastale non corrisponde allo stato dei luoghi"],
     rischi: ["Difformità emerse dopo il preliminare, con la trattativa da rinegoziare", "Costi di regolarizzazione non considerati nel prezzo", "Progetti e titoli edilizi rallentati da uno stato legittimo incerto"],
@@ -20,7 +20,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Tempi di risposta del Comune alla richiesta di accesso agli atti", "Numero e datazione dei titoli edilizi da ricostruire", "Dimensioni dell'immobile ed estensione del rilievo", "Scadenze fissate per il preliminare o per il rogito"]
   },
   "sanatoria-edilizia": {
-    validato: false,
+    validato: true,
     perChi: ["Proprietari che hanno riscontrato opere eseguite senza titolo", "Chi deve vendere un immobile che presenta difformità", "Eredi di immobili con una storia edilizia incompleta", "Chi ha ricevuto dal Comune una richiesta di chiarimenti o integrazioni"],
     quando: ["Quando una verifica ha rilevato differenze tra stato dei luoghi e titoli", "Prima di una compravendita o di una divisione", "Prima di avviare nuovi lavori sullo stesso immobile"],
     rischi: ["Immobile difficile da vendere o da offrire in garanzia per un mutuo", "Sanzioni e, nei casi più gravi, ordinanze di demolizione o ripristino", "Nuove pratiche edilizie rallentate finché la difformità non è chiarita"],
@@ -28,7 +28,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Tipologia ed entità della difformità", "Procedura, istruttoria comunale ed eventuale variazione catastale", "Sanzioni e oneri dovuti al Comune, distinti dal compenso tecnico", "Pareri di altri enti, se l'immobile è soggetto a vincoli"]
   },
   "ristrutturare-casa": {
-    validato: false,
+    validato: true,
     perChi: ["Chi ha acquistato casa e vuole ristrutturarla prima di abitarla", "Famiglie che vogliono rinnovare l'abitazione in cui vivono", "Chi vuole un unico referente per progetto, pratiche e cantiere", "Chi preferisce un intervento chiavi in mano con imprese di fiducia"],
     quando: ["Prima di richiedere i preventivi alle imprese", "Dopo il rogito, per avviare progetto e pratiche", "Quando i lavori interessano impianti, murature o parti comuni"],
     rischi: ["Preventivi non confrontabili e costi che aumentano in corso d'opera", "Lavori avviati senza il titolo edilizio adeguato", "Agevolazioni fiscali perse per documentazione incompleta"],
@@ -36,7 +36,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Superficie e numero di ambienti interessati", "Interventi su impianti, strutture o parti comuni", "Stato legittimo da verificare o da regolarizzare", "Titolo edilizio richiesto e relativi tempi di istruttoria"]
   },
   "costruire-casa": {
-    validato: false,
+    validato: true,
     perChi: ["Chi possiede un terreno e vuole sapere cosa vi si può costruire", "Chi sta valutando l'acquisto di un lotto edificabile", "Famiglie che vogliono una casa su misura con costi definiti"],
     quando: ["Prima dell'acquisto del terreno", "Prima di definire il progetto con un'impresa", "Quando servono superfici realizzabili e costi attendibili"],
     rischi: ["Un lotto che non consente l'edificio immaginato", "Costi di costruzione sottostimati in fase di progetto", "Progetti da rifare per vincoli o norme emersi in ritardo"],
@@ -44,7 +44,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Parametri urbanistici e vincoli del lotto", "Dimensioni e complessità dell'edificio", "Rilievo topografico del terreno", "Contributo di costruzione e pareri di altri enti"]
   },
   "rilievi-laser-scanner": {
-    validato: false,
+    validato: true,
     perChi: ["Progettisti che devono partire da misure affidabili", "Imprese che devono verificare geometrie e quantità", "Proprietari di edifici complessi o privi di disegni aggiornati", "Geometri, architetti e ingegneri che affidano il rilievo a terzi"],
     quando: ["Prima di progettare un intervento su un edificio esistente", "Quando gli elaborati disponibili non sono attendibili", "Quando servono piante, sezioni, prospetti o un modello 3D"],
     rischi: ["Progetti basati su misure errate e varianti in corso d'opera", "Quantità e costi stimati in modo impreciso", "Sopralluoghi ripetuti per integrare misure mancanti"],
@@ -52,7 +52,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Superficie e numero di piani", "Accessibilità e complessità degli ambienti", "Livello di dettaglio degli elaborati", "Georeferenziazione e formati di consegna richiesti"]
   },
   "successione-immobili": {
-    validato: false,
+    validato: true,
     perChi: ["Eredi che devono presentare la dichiarazione di successione", "Eredi che gestiscono a distanza gli immobili in successione", "Chi deve dividere o vendere un immobile ereditato"],
     quando: ["Dopo il decesso, entro i termini previsti per la dichiarazione", "Prima di vendere o dividere l'immobile ereditato", "Quando occorre verificare le intestazioni o i dati catastali"],
     rischi: ["Sanzioni per ritardi o omissioni nella dichiarazione", "Ritardi nell'intestazione catastale degli immobili agli eredi", "Difformità degli immobili che rallentano la vendita"],
@@ -60,7 +60,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Numero di immobili e di eredi", "Presenza di un testamento", "Situazione catastale degli immobili", "Immobili situati in più comuni o province"]
   },
   "due-diligence-immobiliare": {
-    validato: false,
+    validato: true,
     perChi: ["Investitori e imprese che valutano l'acquisto di immobili o lotti", "Proprietari che preparano la vendita di un immobile", "Consulenti che richiedono un quadro tecnico completo"],
     quando: ["Prima di presentare un'offerta vincolante", "Prima di sottoscrivere un preliminare o altri accordi", "Quando occorre ricostruire una storia edilizia complessa"],
     rischi: ["Costi imprevisti che emergono dopo l'acquisto", "Valore dell'immobile sovrastimato per vincoli o difformità trascurati", "Ritardi nella conclusione dell'operazione immobiliare"],
@@ -68,7 +68,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Numero e dimensione degli immobili", "Documentazione già disponibile", "Tempi degli enti per l'accesso agli atti", "Livello di approfondimento dell'analisi"]
   },
   "rilievo-topografico-gnss": {
-    validato: false,
+    validato: true,
     perChi: ["Proprietari che devono verificare o frazionare un terreno", "Progettisti a cui serve un piano quotato", "Imprese e operatori che predispongono piani attuativi"],
     quando: ["Prima del progetto di un nuovo edificio", "Prima di un frazionamento o di un piano attuativo", "Quando occorre verificare i confini o le quote del terreno"],
     rischi: ["Progetti impostati su quote o superfici non corrette", "Contestazioni sulla posizione dei confini", "Ritardi nelle pratiche per dati di rilievo incoerenti"],
@@ -76,7 +76,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Estensione e accessibilità del lotto", "Vegetazione e condizioni di ricezione del segnale satellitare", "Numero di punti da rilevare e dettaglio richiesto", "Necessità di inquadrare il rilievo nella mappa catastale"]
   },
   "catasto-frazionamenti-accatastamenti": {
-    validato: false,
+    validato: true,
     perChi: ["Proprietari che preparano la vendita o la divisione di un immobile", "Chi ha ultimato lavori che modificano l'immobile", "Eredi che dividono un terreno o un fabbricato"],
     quando: ["Dopo lavori che modificano planimetria o consistenza", "Prima di vendere una porzione di terreno", "Quando mappa o planimetria discordano dallo stato dei luoghi"],
     rischi: ["Rogito rinviato per dati catastali non aggiornati", "Planimetrie discordanti dallo stato dei luoghi al momento del rogito", "Rendita catastale errata con effetti sul calcolo delle imposte"],
@@ -84,7 +84,7 @@ export const SCHEDE: Record<string, Scheda> = {
     tempiCosti: ["Tipo di pratica: frazionamento, tipo mappale, accatastamento o variazione", "Numero di unità immobiliari interessate", "Necessità del rilievo topografico", "Tributi catastali dovuti"]
   },
   "perizie-stime-immobiliari": {
-    validato: false,
+    validato: true,
     perChi: ["Privati che devono conoscere il valore di un immobile", "Eredi e comproprietari che affrontano una divisione", "Avvocati e parti coinvolte in una controversia tecnica", "Imprese che valutano immobili per bilanci o operazioni"],
     quando: ["Prima di vendere, acquistare o dividere un immobile", "In una successione o in una separazione", "Quando una controversia richiede un riscontro tecnico"],
     rischi: ["Valore stimato senza riferimenti di mercato", "Contestazioni nella divisione tra comproprietari", "Trattative o controversie prive di un riscontro tecnico"],
