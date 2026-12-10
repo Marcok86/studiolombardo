@@ -54,6 +54,9 @@ const nextConfig: NextConfig = {
       { source: "/privacy.html", destination: "/privacy", permanent: true },
       { source: "/contatti.php", destination: "/#contatti", permanent: true },
       { source: "/grazie.html", destination: "/", permanent: true },
+      { source: "/progettazione-di-un-nuovo-complesso-residenziale-edificio-nzeb{/}?", destination: "/progettazione-architettonica", permanent: true },
+      { source: "/che-cosa-e-lattestato-di-prestazione-energetica{/}?", destination: "/efficienza-energetica-ape", permanent: true },
+      { source: "/computi-metrici-catasto-successioni-online/index.html", destination: "/successione-immobili", permanent: true },
       { source: "/:path+/", destination: "/:path+", permanent: true }
     ];
   }
