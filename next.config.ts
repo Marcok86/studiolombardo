@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://vercel.live; style-src 'self' 'unsafe-inline' https://vercel.live; img-src 'self' data: blob: https://vercel.live https://vercel.com; font-src 'self' https://vercel.live https://assets.vercel.com; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com; frame-src https://vercel.live; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://vercel.live https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline' https://vercel.live",
+  "img-src 'self' data: blob: https://vercel.live https://vercel.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+  "font-src 'self' https://vercel.live https://assets.vercel.com",
+  "connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com",
+  "frame-src https://vercel.live",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'"
+].join("; ");
 
 // Commit servito, leggibile dalle intestazioni di ogni risposta (verifica deployment = commit approvato).
 const VERSIONE = (process.env.VERCEL_GIT_COMMIT_SHA || process.env.GIT_COMMIT || "locale").slice(0, 7);

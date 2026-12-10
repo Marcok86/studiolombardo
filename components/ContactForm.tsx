@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { NEEDS, DETAIL_FIELDS, SITE, type NeedId } from "@/lib/site";
+import { measureEvent } from "@/lib/analytics";
 
 type Status = { kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string };
 
@@ -79,6 +80,7 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Invio non riuscito");
       setStatus({ kind: "done", ref: j.ref, msg: `${val("nome")}, abbiamo ricevuto la richiesta per "${NEEDS.find((n) => n.id === need)?.label}" a ${val("comune")}. Ti ricontattiamo di norma entro due giorni lavorativi${checked("videocall") ? " per fissare la videochiamata" : ""}.` });
+      if (r.status === 201 && j.ok === true && typeof j.ref === "string") measureEvent("generate_lead");
     } catch (e) {
       setStatus({ kind: "error" });
       setErr(`Non siamo riusciti a inviare la richiesta (${(e as Error).message}). I dati che hai scritto restano qui: riprova, oppure chiamaci allo ${SITE.phone} o scrivi a ${SITE.email}.`);

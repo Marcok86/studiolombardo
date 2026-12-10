@@ -3,11 +3,11 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Informativa privacy e cookie",
-  description: "Come lo Studio Tecnico Lombardo tratta i dati inviati con il modulo di contatto e quali strumenti tecnici usa il sito.",
+  description: "Come lo Studio Tecnico Lombardo tratta i dati del modulo di contatto e gestisce i cookie e le statistiche del sito.",
   alternates: { canonical: "/privacy" }
 };
 
-const UPDATED = "7 dicembre 2026";
+const UPDATED = "10 dicembre 2026";
 
 export default function Privacy() {
   return (
@@ -27,6 +27,7 @@ export default function Privacy() {
           <p><b>Dati che ci fornisci con il modulo di contatto:</b> il servizio di interesse, il comune e il tipo di immobile, la descrizione della tua richiesta, nome, numero di telefono e/o indirizzo email, l&apos;eventuale preferenza per una videochiamata.</p>
           <p><b>Dati raccolti automaticamente con l&apos;invio del modulo:</b> la pagina del sito da cui è partita la richiesta, il sito di provenienza (referrer), gli eventuali parametri di campagna presenti nell&apos;indirizzo (utm), il tipo di browser e la data e l&apos;ora di invio. Ci servono a capire come le persone arrivano allo Studio, non a profilarti.</p>
           <p><b>Dati di navigazione:</b> come ogni sito web, l&apos;infrastruttura che lo ospita registra in modo automatico dati tecnici (indirizzo IP, data e ora, pagina richiesta, esito della richiesta) necessari al funzionamento e alla sicurezza. L&apos;indirizzo IP è usato anche, solo per pochi minuti, per limitare gli invii ripetuti del modulo da parte di sistemi automatici.</p>
+          <p>Se acconsenti alle statistiche, Google Analytics raccoglie le pagine visitate, la provenienza delle visite, informazioni sul browser e sul dispositivo, identificatori dei cookie e gli eventi relativi ai clic sul telefono e agli invii riusciti. I dati che scrivi nel modulo restano separati dalle statistiche.</p>
           <p>Ti chiediamo di non inserire nella descrizione dati particolari (ad esempio dati sulla salute) che non siano strettamente necessari alla richiesta.</p>
 
           <h2>3. Perché li trattiamo e su quale base</h2>
@@ -34,6 +35,7 @@ export default function Privacy() {
             <li><b>Rispondere alla tua richiesta</b>, ricontattarti, preparare un preventivo e, se ci affidi l&apos;incarico, svolgerlo. Base giuridica: esecuzione di misure precontrattuali e del contratto richiesti da te (art. 6.1.b GDPR).</li>
             <li><b>Adempiere agli obblighi di legge</b> collegati all&apos;incarico, ad esempio fiscali, contabili e deontologici. Base giuridica: obbligo legale (art. 6.1.c GDPR).</li>
             <li><b>Proteggere il sito</b> da abusi e invii automatici e tutelare i diritti dello Studio. Base giuridica: legittimo interesse del titolare (art. 6.1.f GDPR).</li>
+            <li><b>Misurare l&apos;uso del sito</b> e capire quali pagine portano a richieste di contatto. La base giuridica è il tuo consenso (art. 6.1.a GDPR), che puoi revocare in ogni momento.</li>
           </ul>
           <p>Non usiamo i tuoi dati per newsletter, marketing o comunicazioni commerciali e non li sottoponiamo a decisioni automatizzate o profilazione.</p>
 
@@ -45,6 +47,7 @@ export default function Privacy() {
             <li>Richieste che non diventano un incarico: fino a 24 mesi dall&apos;ultimo contatto, poi vengono cancellate.</li>
             <li>Richieste che diventano un incarico: per la durata dell&apos;incarico e, successivamente, per 10 anni, come previsto dagli obblighi civilistici e fiscali di conservazione.</li>
             <li>Dati tecnici di navigazione: per il periodo previsto dal fornitore dell&apos;infrastruttura, di norma pochi giorni.</li>
+            <li>Google Analytics conserva i dati dettagliati di utenti ed eventi per due mesi. I report aggregati possono restare disponibili più a lungo.</li>
           </ul>
 
           <h2>6. Chi può vederli</h2>
@@ -52,7 +55,7 @@ export default function Privacy() {
           <ul>
             <li><b>Vercel Inc.</b>, che ospita il sito ed elabora le richieste;</li>
             <li><b>Supabase Inc.</b>, che fornisce l&apos;archivio in cui vengono salvate le richieste, su server situati nell&apos;Unione Europea (Francoforte, Germania);</li>
-            <li><b>Google</b>, per il servizio di posta elettronica, se ci scrivi via email o se ti rispondiamo via email.</li>
+            <li><b>Google</b>, per il servizio di posta elettronica, se ci scrivi via email o se ti rispondiamo via email, e <b>Google Ireland Limited</b> per Google Analytics, se acconsenti alle statistiche.</li>
           </ul>
           <p>Se la tua pratica lo richiede, e solo nella misura necessaria, i dati possono essere comunicati a professionisti che collaborano con lo Studio (ad esempio strutturisti o termotecnici), a enti pubblici (Comuni, Agenzia delle Entrate - Territorio) e a soggetti a cui la comunicazione è dovuta per legge. I dati non sono venduti né ceduti a terzi per finalità commerciali e non sono diffusi.</p>
 
@@ -64,9 +67,9 @@ export default function Privacy() {
           <p>Se ritieni che il trattamento violi la normativa, puoi proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>).</p>
 
           <h2 id="cookie">9. Cookie e strumenti simili</h2>
-          <p>Il sito <b>non usa cookie di profilazione, strumenti di statistica di terze parti né pixel pubblicitari</b>, e non incorpora contenuti esterni che installano cookie (come mappe o video di terze parti). I caratteri tipografici sono ospitati sul sito stesso.</p>
-          <p>Usa soltanto uno strumento tecnico: la memoria di sessione del browser (sessionStorage) per ricordare che hai già visto l&apos;animazione di apertura e non ripetertela durante la stessa visita. Il dato resta sul tuo dispositivo e si cancella da solo alla chiusura della scheda. Trattandosi di uno strumento strettamente necessario, non richiede consenso e per questo il sito non mostra un banner cookie.</p>
-          <p>Se in futuro introdurremo strumenti diversi, aggiorneremo questa informativa e, dove necessario, ti chiederemo il consenso prima di attivarli.</p>
+          <p><b>Strumenti tecnici.</b> La memoria di sessione del browser (sessionStorage) ricorda se hai già visto l&apos;animazione di apertura fino alla chiusura della scheda. La memoria locale (localStorage) conserva la scelta sulle statistiche nel tuo browser fino a quando la cambi o cancelli i dati del sito.</p>
+          <p><b>Cookie statistici facoltativi.</b> Con il tuo consenso Google Analytics usa i cookie <code>_ga</code> e <code>_ga_*</code> per distinguere browser e sessioni. I cookie durano fino a 180 giorni. Lo Studio usa le statistiche per analizzare la navigazione e le richieste di contatto. <a href="https://policies.google.com/technologies/partner-sites?hl=it">Come Google tratta i dati quando usi un sito che utilizza i suoi servizi</a>.</p>
+          <p>Puoi rivedere la tua scelta in qualsiasi momento da <b>Preferenze cookie</b> in fondo a ogni pagina. Se selezioni <b>Solo necessari</b>, il sito interrompe la raccolta per Google Analytics e rimuove i relativi cookie dal browser.</p>
 
           <h2>10. Modifiche</h2>
           <p>Questa informativa può essere aggiornata. La versione in vigore è sempre quella pubblicata in questa pagina.</p>

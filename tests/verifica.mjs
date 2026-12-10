@@ -15,7 +15,7 @@ const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
 const CAMPI_GESTIONALE = "id,ref,created_at,stato,stato_at,assegnato_a,need,comune,tipo,descrizione,dettagli,nome,telefono,email,videocall,pagina,referrer,utm_source,utm_medium,utm_campaign,gestionale_ref,note,notifica_at,notifica_errore,visto_at,visto_da";
 
 const stub = await avviaStub(54329);
-const sito = spawn("npx", ["next", "start", "-p", String(PORTA)], { env: { ...process.env, SUPABASE_URL: stub.url, SUPABASE_SECRET_KEY: CHIAVE_TEST, RESEND_API_KEY: "" }, stdio: ["ignore", "pipe", "pipe"] });
+const sito = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORTA)], { env: { ...process.env, SUPABASE_URL: stub.url, SUPABASE_SECRET_KEY: CHIAVE_TEST, RESEND_API_KEY: "" }, stdio: ["ignore", "pipe", "pipe"] });
 let logSito = ""; sito.stdout.on("data", (d) => (logSito += d)); sito.stderr.on("data", (d) => (logSito += d));
 for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* in avvio */ } await attendi(500); }
 
@@ -155,8 +155,47 @@ try {
   // ---------- 6. Modulo lead dall'inizio al salvataggio (Supabase finto) ----------
   const prima = stub.righe.length;
   const ctx2 = await b.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: { "x-forwarded-for": "10.0.0.1" } });
+  const dominio = "https://www.studiotecnicolombardo.com";
+  let richiesteTag = 0;
+  await ctx2.route(`${dominio}/**`, async (route) => {
+    const url = new URL(route.request().url());
+    const risposta = await route.fetch({ url: BASE + url.pathname + url.search });
+    await route.fulfill({ response: risposta });
+  });
+  await ctx2.route("https://www.googletagmanager.com/**", async (route) => {
+    richiesteTag++;
+    await route.fulfill({ contentType: "application/javascript", body: "document.cookie = '_ga=test; Path=/; Secure';" });
+  });
   const f = await ctx2.newPage();
-  await f.goto(BASE + "/ristrutturare-casa", { waitUntil: "networkidle" });
+  const comandiTag = () => f.evaluate(() => (window.dataLayer || []).map((comando) => Array.from(comando)));
+  const eventi = async (nome) => (await comandiTag()).filter(([tipo, evento]) => tipo === "event" && evento === nome);
+
+  await f.goto(`${dominio}/?utm_source=verifica&email=test%40example.com`, { waitUntil: "networkidle" });
+  const banner = f.getByRole("region", { name: "Statistiche di navigazione" });
+  await banner.waitFor();
+  ok("Statistiche", "Prima della scelta il tag non viene richiesto", richiesteTag === 0 && (await comandiTag()).length === 0);
+  await banner.getByRole("button", { name: "Chiudi e usa solo i necessari" }).click();
+  await f.reload({ waitUntil: "networkidle" });
+  ok("Statistiche", "La chiusura conserva il rifiuto anche al ricaricamento", !(await banner.isVisible()) && richiesteTag === 0);
+  await f.getByRole("button", { name: "Preferenze cookie" }).click();
+  await banner.getByRole("button", { name: "Consenti statistiche" }).click();
+  await f.waitForFunction(() => document.cookie.includes("_ga=test"));
+  const comandi = await comandiTag();
+  ok("Statistiche", "Dopo il consenso si misura una visita senza dati estranei alla campagna",
+    richiesteTag === 1 && (await eventi("page_view")).length === 1
+    && comandi.find(([tipo]) => tipo === "set")?.[1].page_location === `${dominio}/?utm_source=verifica`);
+
+  await f.getByRole("navigation", { name: "Scegli un servizio" }).locator('a[href="/ristrutturare-casa"]').click();
+  await f.waitForURL(`${dominio}/ristrutturare-casa`);
+  await f.waitForFunction(() => (window.dataLayer || []).filter((c) => c[0] === "event" && c[1] === "page_view").length >= 2);
+  ok("Statistiche", "Il cambio pagina interno registra una sola visualizzazione", (await eventi("page_view")).length === 2 && richiesteTag === 1);
+
+  const telefono = f.locator('footer a[href^="tel:"]');
+  await telefono.evaluate((link) => link.addEventListener("click", (event) => event.preventDefault(), { once: true }));
+  await telefono.click();
+  const clickTelefono = await eventi("click_to_call");
+  ok("Statistiche", "Il clic sul telefono è misurato senza trasmettere il numero", clickTelefono.length === 1 && clickTelefono[0].length === 2);
+
   ok("Modulo", "Nella scheda servizio il servizio è preselezionato", (await f.locator("#contatti input[name=need]:checked").getAttribute("value")) === "ristrutturare");
   await f.locator(".svc-hero").getByRole("link", { name: /Richiedi una valutazione/ }).click();
   const focusOk = await f.waitForFunction(() => document.activeElement?.id === "f-comune", null, { timeout: 3000 }).then(() => true, () => false);
@@ -178,12 +217,21 @@ try {
   const msg = await f.locator("#contatti .err").innerText();
   ok("Modulo", "Errore del database: messaggio chiaro con telefono, dati conservati", /0331/.test(msg) && (await f.inputValue("#f-nome")) === "PROVA AUTOMATICA", msg);
   ok("Modulo", "Errore del database: nessuna riga parziale salvata", stub.righe.length === prima);
+  ok("Statistiche", "Un invio fallito non genera alcuna conversione", (await eventi("generate_lead")).length === 0);
   await f.locator("#contatti button[type=submit]").click(); await f.waitForSelector(".done.on", { timeout: 8000 });
   const testo = await f.locator(".done.on").innerText();
   const ref = (testo.match(/STL-\d{6}-[A-Z0-9]{4}/) || [])[0];
   const riga = stub.righe.find((r) => r.ref === ref);
   ok("Modulo", "Nuovo tentativo: richiesta salvata e riferimento mostrato all'utente", !!ref && !!riga, testo);
   ok("Modulo", "Riga salvata con servizio, comune, pagina, consenso e chiave di idempotenza", riga && riga.need === "ristrutturare" && riga.comune === "Tradate (VA)" && riga.pagina === "/ristrutturare-casa" && riga.privacy_at && riga.privacy_version && riga.client_key && !riga.dettagli.verifica, JSON.stringify(riga || {}).slice(0, 200));
+  const richieste = await eventi("generate_lead");
+  ok("Statistiche", "L'invio salvato genera una conversione senza trasmettere il contenuto del modulo", richieste.length === 1 && richieste[0].length === 2);
+  await f.getByRole("button", { name: "Preferenze cookie" }).click();
+  await banner.getByRole("button", { name: "Solo necessari" }).click();
+  await telefono.evaluate((link) => link.addEventListener("click", (event) => event.preventDefault(), { once: true }));
+  await telefono.click();
+  ok("Statistiche", "La revoca rimuove il cookie e blocca gli eventi successivi",
+    !(await f.evaluate(() => document.cookie.includes("_ga="))) && (await eventi("click_to_call")).length === 1);
 
   // chiamate dirette all'API
   const invia = (corpo, ip) => fetch(BASE + "/api/lead", { method: "POST", headers: { "Content-Type": "application/json", "x-forwarded-for": ip }, body: JSON.stringify(corpo) });

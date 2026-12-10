@@ -515,6 +515,26 @@ footer .big em{font-style:normal;color:var(--acc)}
 .fg a.f-all{margin-top:8px;color:var(--acc)}
 .legal{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .legal a{text-decoration:none}.legal a:hover{color:var(--ink)}
+.legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.cookie-trigger{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.cookie-trigger:hover{color:var(--ink);text-decoration:underline}
+.cookie-choice{
+  position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;z-index:80;
+  width:min(440px,calc(100% - 24px));max-height:72dvh;overflow:auto;padding:20px;
+  border:1px solid var(--line-2);border-radius:16px;background:var(--bg-2);color:var(--ink);
+  box-shadow:0 12px 40px rgb(0 0 0 / 40%);font:15px/1.5 var(--sans);letter-spacing:normal;text-transform:none;
+}
+.cookie-choice h2{margin:0 42px 8px 0;font:600 19px/1.25 var(--sans);letter-spacing:normal}
+.cookie-choice p{margin:0 0 14px;color:var(--ink-2)}
+.cookie-choice a{color:var(--acc);text-decoration:underline}
+.cookie-close{
+  position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;border:0;border-radius:var(--r-s);
+  background:none;color:var(--ink);font:400 25px/1 var(--sans);cursor:pointer;
+}
+.cookie-close:hover{background:var(--bg-3)}
+.cookie-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cookie-actions .btn{flex:1 1 124px;min-height:44px;padding:0 10px;font-size:14px}
+#cookie{scroll-margin-top:100px}
 @media(max-width:900px){.fg{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
 @media(max-width:520px){.fg{grid-template-columns:1fr}}
 
@@ -527,6 +547,7 @@ footer .big em{font-style:normal;color:var(--acc)}
   .scta a:first-child{border-right:1px solid var(--line-2)}
   .scta a.go{background:var(--acc);color:#14181A}
   .scta svg{width:17px;height:17px}
+  html:not(.menu-open):has(.scta.on) .cookie-choice{bottom:calc(76px + env(safe-area-inset-bottom))}
   html.menu-open .scta{display:none}
   footer{padding-bottom:96px}
 }

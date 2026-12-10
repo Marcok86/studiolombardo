@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookiePreferences from "./CookiePreferences";
 import Logo from "./Logo";
 import { Ico } from "./Ico";
 import { SITE } from "@/lib/site";
@@ -51,7 +52,11 @@ export default function Footer() {
         </div>
         <div className="legal">
           <span>{SITE.name} · {SITE.owner} · {SITE.albo} · P.IVA {SITE.piva}</span>
-          <span><Link href="/privacy">Privacy e cookie</Link> · © {year}</span>
+          <div className="legal-links">
+            <Link href="/privacy">Privacy e cookie</Link>
+            <CookiePreferences />
+            <span>© {year}</span>
+          </div>
         </div>
       </div>
     </footer>
