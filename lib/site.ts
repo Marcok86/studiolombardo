@@ -45,7 +45,7 @@ export const NEEDS = [
 export type NeedId = (typeof NEEDS)[number]["id"];
 
 // Versione dell'informativa privacy mostrata accanto al modulo: aggiornarla quando cambia il testo di /privacy.
-export const PRIVACY_VERSION = "2026-12-07";
+export const PRIVACY_VERSION = "2026-12-10";
 
 // Campi specifici per servizio, mostrati nel secondo passo del modulo e salvati in leads.dettagli.
 export type DetailField = { key: string; label: string; options?: string[]; placeholder?: string };
