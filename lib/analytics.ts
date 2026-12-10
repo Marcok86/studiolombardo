@@ -1,5 +1,6 @@
 const MEASUREMENT_ID = "G-EPM2ZB9FTB";
-const PRODUCTION_HOST = "www.studiotecnicolombardo.com";
+const SITE_DOMAIN = "studiotecnicolombardo.com";
+const PRODUCTION_HOST = `www.${SITE_DOMAIN}`;
 const PREFERENCE_KEY = "stl:statistiche:v1";
 const PREFERENCE_CHANGED = "stl:statistiche";
 const GA_DISABLED = `ga-disable-${MEASUREMENT_ID}` as const;
@@ -54,7 +55,9 @@ export function stopAnalytics() {
   lastPage = undefined;
   const streamCookie = `_ga_${MEASUREMENT_ID.slice(2)}`;
   for (const name of ["_ga", streamCookie]) {
-    document.cookie = `${name}=; Path=/; Max-Age=0; Secure; SameSite=Lax`;
+    const expired = `${name}=; Path=/; Max-Age=0; Secure; SameSite=Lax`;
+    document.cookie = expired;
+    document.cookie = `${expired}; Domain=${SITE_DOMAIN}`;
   }
 }
 
@@ -91,7 +94,7 @@ function googleTag() {
   tag("js", new Date());
 
   const script = document.createElement("script");
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}&l=dataLayer`;
   script.async = true;
   document.head.append(script);
   return tag;
@@ -110,6 +113,7 @@ export function measurePage(pathname: string) {
     page_referrer: lastPage ? lastPage.origin + lastPage.pathname : referrer
   });
   if (firstView) {
+    // Il tag di destinazione in Google Tag Manager usa gli stessi parametri quando parte all'inizializzazione.
     tag("config", MEASUREMENT_ID, {
       send_page_view: false,
       allow_google_signals: false,

@@ -164,7 +164,10 @@ try {
   });
   await ctx2.route("https://www.googletagmanager.com/**", async (route) => {
     richiesteTag++;
-    await route.fulfill({ contentType: "application/javascript", body: "document.cookie = '_ga=test; Path=/; Secure';" });
+    await route.fulfill({ contentType: "application/javascript", body: `
+      document.cookie = '_ga=test; Path=/; Secure';
+      document.cookie = '_ga=precedente; Domain=studiotecnicolombardo.com; Path=/; Secure';
+    ` });
   });
   const f = await ctx2.newPage();
   const comandiTag = () => f.evaluate(() => (window.dataLayer || []).map((comando) => Array.from(comando)));
