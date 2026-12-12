@@ -211,17 +211,6 @@ img[src^="/img/ctx/rilievi-slam"]{object-position:center 24%}
 .dl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
 .dl b{font-weight:500;color:var(--ink)}
 @media(max-width:900px){.rl{grid-template-columns:1fr}}
-.scan{position:relative;aspect-ratio:5/4;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#252C2F,#0E1112 72%);cursor:grab;touch-action:pan-y}
-.scan:active{cursor:grabbing}.scan canvas{position:absolute;inset:0;width:100%;height:100%}
-.scan-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
-.scan.pronto .scan-ph{opacity:0;pointer-events:none}
-.scan.statico{cursor:default}.scan.statico canvas{display:none}
-.scan .lbl{position:absolute;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#B9C4BF;pointer-events:none}
-.scan .t{top:14px}.scan .b{bottom:14px}
-.modes{position:absolute;top:44px;left:16px;display:flex;flex-wrap:wrap;gap:6px}
-.modes button{min-height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:rgba(14,19,17,.6);color:var(--ink);font:500 12px var(--mono);letter-spacing:.04em;cursor:pointer}
-.modes button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14181A}
-.legend{display:flex;align-items:center;gap:8px}.legend i{width:90px;height:6px;border-radius:6px;background:linear-gradient(90deg,#2B5FFF,#16C1C8,#9BE15D,#F4D35E,#FF6B35)}
 
 /* ---------------- studio (home) ---------------- */
 .sd{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,96px);align-items:start}
@@ -630,5 +619,4 @@ html:not(.cookie-pending) .cookie-check{display:none}
 footer .f-brand .brand{display:inline-block;padding:3px 0}
 footer a[href="/privacy"]{display:inline-block;padding:5px 0;margin:-5px 0}
 @media(max-width:860px){html{scroll-padding-bottom:96px}}
-.modes button.giro{min-width:32px;padding:0;font-size:15px}
 .cbox dd a{display:inline-block;padding:3px 0;margin:-3px 0}

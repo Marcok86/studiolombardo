@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { avviaStub, CHIAVE_TEST } from "./stub-supabase.mjs";
+import { verificaVisore } from "./visore.mjs";
 
 const PORTA = 3300, BASE = `http://127.0.0.1:${PORTA}`;
 const esiti = [];
@@ -226,6 +227,7 @@ try {
   ok("Prestazioni", "Home a 390 px e densità 3× con render intermedio ed entro 650 KiB",
     apertura.foto && apertura.byte > 0 && apertura.byte <= 650 * 1024, JSON.stringify(apertura));
   await homeMobile.close();
+  await verificaVisore(b, BASE, AXE, ok);
 
   // ---------- 6. Modulo lead dall'inizio al salvataggio (Supabase finto) ----------
   const prima = stub.righe.length;

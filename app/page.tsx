@@ -82,9 +82,10 @@ export default function Home() {
               <div className="cta">
                 <a className="btn gold" href="#contatti" data-need="rilievo">Parliamo del tuo rilievo</a>
                 <Link className="btn ghost" href="/rilievi-laser-scanner">Come lavoriamo</Link>
+                <Link className="tl-link" href="/rilievi-laser-scanner#esplora" prefetch={false}>Esplora una sezione</Link>
               </div>
             </div>
-            <ScanViewer />
+            <ScanViewer compatto />
           </div>
         </div>
       </section>

@@ -16,6 +16,7 @@ import { SCHEDE } from "@/lib/schede";
 import { visibile } from "@/lib/bozze";
 import { RILIEVO_PASSI } from "@/lib/rilievo";
 import RilievoPassi from "@/components/RilievoPassi";
+import ScanViewer from "@/components/ScanViewer";
 import styles from "./Lotto.module.css";
 
 // Progetto del portfolio da mostrare in fondo a ciascun servizio, quando pertinente.
@@ -55,7 +56,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const foto = inc?.foto && inc.foto.src !== s.image ? inc.foto : null;
   const sk = SCHEDE[s.slug] && visibile(SCHEDE[s.slug].validato) ? SCHEDE[s.slug] : null;
   const lotto = s.slug === "costruire-casa" && sk !== null && !!inc;
-  const passi = s.slug === "rilievi-laser-scanner" && visibile(RILIEVO_PASSI.validato) ? RILIEVO_PASSI : null;
+  const laser = s.slug === "rilievi-laser-scanner";
+  const passi = laser && visibile(RILIEVO_PASSI.validato) ? RILIEVO_PASSI : null;
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -104,6 +106,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <a className={lotto ? "tl-link" : "btn gold"} href="#contatti" data-need={s.need} data-intervento={lotto ? NUOVA_COSTRUZIONE : undefined}>
                 {lotto ? "Parliamo del progetto completo" : "Richiedi una valutazione"}
               </a>
+              {laser && <a className="tl-link" href="#esplora">Esplora il modello 3D</a>}
               <a className="tl-link" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
             </div>
             <div className="svc-results">
@@ -127,6 +130,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <li><b>Incarico scritto</b>prestazioni, fasi e costi chiari</li>
         </ul>
       </div>
+
+      {laser && (
+        <section className="band" aria-labelledby="titolo-nuvola" style={{ paddingBottom: 0 }}>
+          <div className="wrap">
+            <div className="sh">
+              <p className="lab">Dal rilievo al disegno</p>
+              <div>
+                <h2 id="titolo-nuvola">Dove passa <em>la sezione?</em></h2>
+                <p>Un taglio verticale mostra come si sovrappongono i piani. Un taglio orizzontale mette in evidenza i muri e le aperture. Da queste tracce ricaviamo le tavole CAD.</p>
+              </div>
+            </div>
+            <div id="esplora"><ScanViewer /></div>
+            <div className="cta" style={{ marginTop: 24 }}>
+              <a className="btn gold" href="#contatti" data-need={s.need}>Parliamo del tuo rilievo</a>
+              <a className="tl-link" href="#documenti">Documenti utili</a>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="band">
         <div className="wrap svc">
