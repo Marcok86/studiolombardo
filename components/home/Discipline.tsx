@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AREE } from "@/lib/aree";
 import { findService } from "@/lib/pages";
-import { resp } from "@/lib/immagini";
+import AnteprimaFoto from "./AnteprimaFoto";
 import { didascaliaImmagine } from "@/lib/immagini-editoriali";
 
 // Le quattro discipline come schede: immagine, numero, titolo, frase e le voci principali.
@@ -11,8 +11,7 @@ export default function Discipline() {
       {AREE.map((a, i) => (
         <div key={a.id} className="rv" style={{ transitionDelay: `${i * 80}ms` }}>
           <figure className="im">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...resp(a.img, "(max-width: 600px) calc(100vw - 40px), (max-width: 1080px) 50vw, 25vw")} alt={a.alt} loading="lazy" width={1100} height={740} />
+            <AnteprimaFoto src={a.img} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1080px) 50vw, 25vw" alt={a.alt} width={1100} height={740} />
             <figcaption>{a.didascalia ?? didascaliaImmagine(a.img)}</figcaption>
           </figure>
           <div className="bd">

@@ -2,20 +2,52 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   getCookieChoice, measureEvent, measurePage, saveCookieChoice, stopAnalytics, subscribeToCookieChoice
 } from "@/lib/analytics";
 
 const serverChoice = () => null;
+const useChoice = () => useSyncExternalStore(subscribeToCookieChoice, getCookieChoice, serverChoice);
+
+function Choices({ initial, close }: { initial: boolean; close: () => void }) {
+  const title = initial ? "cookie-title" : "cookie-edit-title";
+  return (
+    <section className="cookie-choice" aria-labelledby={title} onKeyDown={(event) => {
+      if (event.key === "Escape") close();
+    }}>
+      <div>
+        <h2 id={title}>Statistiche di navigazione</h2>
+        <button type="button" className="cookie-close" onClick={close}
+          aria-label={initial ? "Chiudi e usa solo i necessari" : "Chiudi preferenze cookie"}>×</button>
+        <p>Con il tuo consenso misuriamo visite, clic sul telefono e richieste con Google Analytics.
+          {initial && " Chiudendo usi solo i cookie necessari."}
+          {" "}<Link href="/privacy#cookie" onClick={initial ? undefined : close}>Informativa sui cookie</Link></p>
+      </div>
+      <div className="cookie-actions">
+        <button type="button" onClick={() => { saveCookieChoice("necessary"); if (!initial) close(); }}>Solo necessari</button>
+        <button type="button" onClick={() => { saveCookieChoice("statistics"); if (!initial) close(); }}>Consenti statistiche</button>
+      </div>
+    </section>
+  );
+}
+
+// Primo accesso nel flusso della pagina. In home le quattro destinazioni precedono l'avviso.
+export function CookieNotice({ home = false }: { home?: boolean }) {
+  const path = usePathname();
+  const choice = useChoice();
+  if (home !== (path === "/") || (choice && choice !== "pending")) return null;
+  return (
+    <div className={choice === null ? "cookie-inline cookie-check" : "cookie-inline"}>
+      <Choices initial close={() => saveCookieChoice("necessary")} />
+    </div>
+  );
+}
 
 export default function CookiePreferences() {
   const pathname = usePathname();
-  const choice = useSyncExternalStore(subscribeToCookieChoice, getCookieChoice, serverChoice);
-  const [editing, setEditing] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
-  const visible = choice === "pending" || editing;
+  const choice = useChoice();
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (choice === "statistics") measurePage(pathname);
@@ -33,39 +65,14 @@ export default function CookiePreferences() {
     return () => document.removeEventListener("click", onClick, true);
   }, [choice]);
 
-  useEffect(() => {
-    if (editing) closeButton.current?.focus();
-  }, [editing]);
-
   if (choice === null) return null;
-
-  const close = (next?: "necessary" | "statistics") => {
-    if (next) saveCookieChoice(next);
-    else if (choice === "pending") saveCookieChoice("necessary");
-    setEditing(false);
-    if (editing) trigger.current?.focus({ preventScroll: true });
-  };
-
   return (
     <>
-      <button ref={trigger} type="button" className="cookie-trigger" aria-expanded={visible}
-        onClick={() => setEditing(true)}>Preferenze cookie</button>
-      {visible && (
-        <section className="cookie-choice" aria-labelledby="cookie-choice-title" onKeyDown={(event) => {
-          if (event.key === "Escape") close();
-        }}>
-          <h2 id="cookie-choice-title">Statistiche di navigazione</h2>
-          <button ref={closeButton} type="button" className="cookie-close" onClick={() => close()}
-            aria-label={choice === "pending" ? "Chiudi e usa solo i necessari" : "Chiudi preferenze cookie"}>×</button>
-          <p>Con il tuo consenso usiamo Google Analytics per misurare visite, clic sul telefono e richieste inviate.
-            {choice === "pending" && " Se chiudi questo avviso, restano attivi solo gli strumenti necessari."}
-            {" "}<Link href="/privacy#cookie">Informativa sui cookie</Link></p>
-          <div className="cookie-actions">
-            <button type="button" className="btn ghost" onClick={() => close("necessary")}>Solo necessari</button>
-            <button type="button" className="btn ghost" onClick={() => close("statistics")}>Consenti statistiche</button>
-          </div>
-        </section>
-      )}
+      <button type="button" className="cookie-trigger" aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}>Preferenze cookie</button>
+      <dialog className="cookie-dialog" ref={dialog} aria-labelledby="cookie-edit-title">
+        <Choices initial={false} close={() => dialog.current?.close()} />
+      </dialog>
     </>
   );
 }

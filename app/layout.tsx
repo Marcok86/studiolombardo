@@ -4,6 +4,8 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import StickyCta from "@/components/StickyCta";
+import { CookieNotice } from "@/components/CookiePreferences";
+import { PRODUCTION_HOST, PREFERENCE_KEY } from "@/lib/analytics";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
@@ -46,7 +48,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* attiva le comparse leggere solo se JavaScript è disponibile: senza JS tutto resta visibile */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('rv-on')" }} />
+        {/* All'apertura si riserva lo spazio dell'avviso prima del primo disegno, senza avviare Analytics. */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('rv-on');
+          if(location.hostname===${JSON.stringify(PRODUCTION_HOST)}) {
+            let choice;
+            try { choice=localStorage.getItem(${JSON.stringify(PREFERENCE_KEY)}) } catch {}
+            if(choice!=='necessary' && choice!=='statistics') document.documentElement.classList.add('cookie-pending')
+          }` }} />
       </head>
       <body>
         <JsonLd data={org} />
@@ -54,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <SmoothScroll />
         <StickyCta />
+        <CookieNotice />
         <main id="main">{children}</main>
         <Footer />
         {/* prima dell'avvio di React: ciò che è già sullo schermo compare subito, la comparsa animata resta solo sotto la piega */}

@@ -1,76 +1,74 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { resp } from "@/lib/immagini";
+import styles from "./EdHero.module.css";
 
-// Render dei progetti dello Studio in dissolvenza lenta, con didascalia e collegamento al progetto.
-const SLIDES = [
-  { src: "tcr-01", t: "Nuovo complesso residenziale", l: "Tradate (VA)", id: "complesso-tradate" },
-  { src: "tvs-02", t: "Nuova villa singola", l: "Tradate (VA)", id: "villa-tradate" },
-  { src: "bp-01", t: "Villa bifamiliare", l: "Locate Varesino (CO)", id: "bifamiliare-locate" }
+const annotazioni = [
+  "La cucina si apre sul soggiorno",
+  "Il divano separa le due zone",
+  "Il tavolo prende luce dalla finestra"
 ];
 
 export default function EdHero() {
-  const [i, setI] = useState(0);
-  const [auto, setAuto] = useState(true);
-  // Si scarica solo l'immagine successiva, qualche secondo prima che compaia: chi lascia la pagina presto non paga le altre.
-  const [pronte, setPronte] = useState<number[]>([0]);
-  useEffect(() => {
-    if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setPronte((v) => { const n = (i + 1) % SLIDES.length; return v.includes(n) ? v : [...v, n]; }), 4000);
-    return () => clearTimeout(t);
-  }, [i, auto]);
-  useEffect(() => {
-    if (!auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 7000);
-    return () => clearInterval(t);
-  }, [auto]);
-  const s = SLIDES[i];
+  const [view, setView] = useState<"render" | "loading" | "drawing" | "error">("render");
+  const [ready, setReady] = useState(false);
+  const drawing = view === "drawing";
+
   return (
-    <>
-      <section className="hx" aria-label="Presentazione">
-        <div className="hx-img">
-          {SLIDES.map((x, k) => (pronte.includes(k) || k === i) && (
+    <section className={styles.feature} aria-labelledby="titolo-progetto">
+      <div className={styles.caption}>
+        <h1>Progettazione e servizi per l’edilizia</h1>
+        <span>Direzione lavori · Rilievi 3D · Conformità</span>
+      </div>
+      <div className={styles.sheet}>
+        <div className={styles.heading}>
+          <p>Gallarate (VA) <span>/</span> {drawing ? "Disegno al tratto" : "Render di progetto"}</p>
+          <h2 id="titolo-progetto">Come convivono cucina, pranzo e soggiorno?</h2>
+        </div>
+        <div className={styles.visual} id="viste-gallarate">
+          <picture>
+            {/* Sui telefoni ad alta densità la variante da 1100 px pesa la metà di quella da 1600 px. */}
+            <source media="(max-width: 480px) and (min-resolution: 2.5dppx)" srcSet="/img/lavori/gal-02-m.webp" />
+            <img {...resp("/img/lavori/gal-02.webp", "(max-width: 960px) 100vw, (max-width: 1480px) 62vw, 920px")}
+              alt="Render della zona giorno a Gallarate con cucina aperta, divano e tavolo vicino alla finestra"
+              aria-hidden={drawing} fetchPriority="high" />
+          </picture>
+          {(ready || view === "loading") && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={x.src} {...resp(`/img/lavori/${x.src}.webp`, "max(100vw, 141svh)")} alt={`Render di progetto: ${x.t}, ${x.l}`} className={k === i ? "on" : ""}
-              fetchPriority={k === 0 ? "high" : "low"} aria-hidden={k !== i} />
-          ))}
+            <img className={styles.drawing} {...resp("/img/gallarate-linee.webp", "(max-width: 960px) 100vw, (max-width: 1480px) 62vw, 920px")}
+              alt="Disegno al tratto della stessa zona giorno" aria-hidden={!drawing}
+              onLoad={() => {
+                setReady(true);
+                setView((v) => v === "loading" ? "drawing" : v);
+              }}
+              onError={() => { setReady(false); setView("error"); }} />
+          )}
+          {drawing && annotazioni.map((note, i) => <span className={styles.pin} key={note} aria-hidden="true">0{i + 1}</span>)}
         </div>
-        <div className="wrap">
-          <p className="lab">Studio tecnico · Geometri dal 2008</p>
-          <h1>Progettazione e servizi per l&apos;edilizia</h1>
-          <p className="sub">Un unico referente per pratiche edilizie, rilievi 3D e direzione lavori, dalla prima verifica all&apos;agibilità.</p>
-          <div className="cta">
-            <a className="btn gold" href="#contatti">Richiedi una valutazione</a>
-            <Link className="btn ghost" href="/lavori">Guarda i progetti</Link>
-          </div>
+        <div className={styles.detail} aria-live="polite">
+          {drawing ? (
+            <ol>{annotazioni.map((note, i) => <li key={note}><span aria-hidden="true">0{i + 1}</span>{note}</li>)}</ol>
+          ) : <p role={view === "error" ? "alert" : undefined}>{view === "error" ? "Il disegno non è disponibile. Puoi riprovare o aprire il progetto." :
+            "Una famiglia, un appartamento da ripensare. Guarda come abbiamo organizzato la zona giorno."}</p>}
         </div>
-        <div className="hx-cap">
-          <span><Link href={`/lavori/${s.id}`}>{s.t}</Link> · {s.l} · render</span>
-          <span className="dots">
-            {SLIDES.map((x, k) => (
-              <button key={x.src} aria-label={`Mostra: ${x.t}`} aria-current={k === i} onClick={() => { setI(k); setAuto(false); }} />
-            ))}
-          </span>
+        <div className={styles.controls}>
+          <button type="button" className="btn gold" aria-controls="viste-gallarate" aria-busy={view === "loading"}
+            onClick={() => setView(drawing || view === "loading" ? "render" : ready ? "drawing" : "loading")}>
+            {drawing ? "Torna al render" : view === "loading" ? "Annulla caricamento" : "Mostra il disegno"}
+          </button>
+          <Link href="/lavori/appartamento-gallarate" prefetch={false}>Apri il progetto <span>di Gallarate</span></Link>
         </div>
-      </section>
-      <nav className="home-paths wrap" aria-label="Scegli un servizio">
-        <ul>
-          <li><Link href="/ristrutturare-casa">Voglio ristrutturare</Link></li>
-          <li><Link href="/verifica-conformita-immobile">Devo verificare un immobile</Link></li>
-          <li><Link href="/servizi#rilievi">Mi serve un rilievo</Link></li>
-        </ul>
-      </nav>
-      <section className="stats" aria-label="Lo Studio in numeri">
-        <div className="wrap">
-          <div>
-            <div><b>18 anni</b><span>di attività, iscritti all&apos;Albo dal 2008</span></div>
-            <div><b>100+</b><span>progetti tra cantieri, pratiche e consulenze</span></div>
-            <div><b>3D</b><span>rilievi laser SLAM e GNSS RTK con strumenti propri</span></div>
-            <div><b>1</b><span>referente per tutto l&apos;intervento</span></div>
-          </div>
-        </div>
-      </section>
-    </>
+      </div>
+      <div className={styles.paper}>
+        <nav className={styles.paths} aria-label="Scegli un servizio">
+          {/* Le pagine dei servizi hanno immagini di apertura diverse. Scarichiamo solo quella scelta. */}
+          <Link href="/ristrutturare-casa" prefetch={false}>Voglio ristrutturare</Link>
+          <Link href="/costruire-casa#lotto" prefetch={false}>Sto valutando un lotto</Link>
+          <Link href="/verifica-conformita-immobile" prefetch={false}>Devo verificare un immobile</Link>
+          <Link href="/servizi#rilievi" prefetch={false}>Mi serve un rilievo</Link>
+        </nav>
+      </div>
+    </section>
   );
 }

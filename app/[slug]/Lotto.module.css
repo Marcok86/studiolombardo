@@ -1,0 +1,26 @@
+.lot {
+  max-width: 39em;
+  margin-bottom: 28px;
+  padding: clamp(20px, 2.2vw, 32px);
+  background: #192222;
+  border-top: 2px solid var(--acc);
+}
+.lot p { color: var(--ink-2); line-height: 1.5; margin: 14px 0; }
+.lot p:first-child { font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin: 0 0 14px; }
+.lot h2 { font-size: clamp(27px, 2.2vw, 36px); line-height: 1.1; }
+.lot ol { list-style: none; padding: 0; margin: 0 0 22px; }
+.lot li { display: flex; padding: 11px 0; border-top: 1px solid var(--line-2); font-size: 16px; line-height: 1.45; }
+.lot li span { margin: .25em 14px 0 0; font: 13px var(--mono); color: var(--acc); }
+.lot > a { border-radius: 4px; padding: 10px 16px; line-height: 1.3; }
+.lot nav { display: flex; gap: 0 20px; flex-wrap: wrap; margin-top: 12px; }
+.lot nav a, .index a { display: flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--acc); }
+.lot nav a:hover, .index a:hover { color: var(--acc); }
+.index { padding: 12px 0; border-block: 1px solid var(--line-2); margin: 0 0 28px; }
+.index summary { color: var(--acc); font-weight: 500; cursor: pointer; padding: 10px 0; }
+.index ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 50px; padding-left: 32px; }
+.index li::marker { color: var(--acc); font: 13px var(--mono); }
+@media (max-width: 760px) {
+  .index ol { grid-template-columns: 1fr; }
+  .lot { margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+  .lot > a { width: 100%; }
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES, findService, linkLabel, collegamentoVisibile } from "@/lib/pages";
-import { SITE, pageTitle } from "@/lib/site";
+import { SITE, pageTitle, FATTIBILITA, NUOVA_COSTRUZIONE } from "@/lib/site";
 import Faq, { faqJsonLd } from "@/components/Faq";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
@@ -16,6 +16,7 @@ import { SCHEDE } from "@/lib/schede";
 import { visibile } from "@/lib/bozze";
 import { RILIEVO_PASSI } from "@/lib/rilievo";
 import RilievoPassi from "@/components/RilievoPassi";
+import styles from "./Lotto.module.css";
 
 // Progetto del portfolio da mostrare in fondo a ciascun servizio, quando pertinente.
 const CASO: Record<string, string> = {
@@ -53,6 +54,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const inc = INCARICHI[s.slug];
   const foto = inc?.foto && inc.foto.src !== s.image ? inc.foto : null;
   const sk = SCHEDE[s.slug] && visibile(SCHEDE[s.slug].validato) ? SCHEDE[s.slug] : null;
+  const lotto = s.slug === "costruire-casa" && sk !== null && !!inc;
   const passi = s.slug === "rilievi-laser-scanner" && visibile(RILIEVO_PASSI.validato) ? RILIEVO_PASSI : null;
   const service = {
     "@context": "https://schema.org",
@@ -84,8 +86,24 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="crumb"><Link href="/">Home</Link> / <Link href={area ? `/servizi#${area.id}` : "/servizi"}>{area ? area.title : "Servizi"}</Link> / {s.label}</p>
             <h1>{s.title}</h1>
             <p className="lead">{s.lead}</p>
+            {lotto && (
+              <section id="lotto" className={styles.lot} aria-labelledby="titolo-lotto">
+                <p>Prima dell’acquisto</p>
+                <h2 id="titolo-lotto">Vale la pena acquistare questo terreno?</h2>
+                <p>Puoi affidarci il solo studio di fattibilità del lotto. Ecco cosa comprende.</p>
+                <ol>{sk.consegne.slice(0, 3).map((voce, i) => <li key={voce}><span aria-hidden="true">0{i + 1}</span>{voce}</li>)}</ol>
+                <a className="btn gold" href="#contatti" data-need={s.need} data-intervento={FATTIBILITA}>Chiedi la valutazione del lotto</a>
+                <nav aria-label="Indice di Costruire casa">
+                  <a href="#incarico">Le {inc.fasi.length} fasi</a>
+                  <a href="#consegne">Consegne e costi</a>
+                  <a href="#documenti">Documenti utili</a>
+                </nav>
+              </section>
+            )}
             <div className="cta" style={{ alignItems: "center", gap: 28 }}>
-              <a className="btn gold" href="#contatti" data-need={s.need}>Richiedi una valutazione</a>
+              <a className={lotto ? "tl-link" : "btn gold"} href="#contatti" data-need={s.need} data-intervento={lotto ? NUOVA_COSTRUZIONE : undefined}>
+                {lotto ? "Parliamo del progetto completo" : "Richiedi una valutazione"}
+              </a>
               <a className="tl-link" href={`tel:${SITE.phoneHref}`}>Chiama lo {SITE.phone}</a>
             </div>
             <div className="svc-results">
@@ -180,9 +198,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p>Sono le stesse voci del nostro preventivo d&apos;incarico: per ogni fase sai cosa facciamo e cosa ricevi. Il compenso è suddiviso per fasi e i pagamenti seguono l&apos;avanzamento. <Link className="tl-link" href="/metodo">Il metodo dello Studio</Link></p>
               </div>
             </div>
+            {lotto && (
+              <details className={styles.index}>
+                <summary>Vai a una fase dell’incarico</summary>
+                <ol>{inc.fasi.map((f, i) => <li key={f.t}><a href={`#fase-${i + 1}`}>{f.t}</a></li>)}</ol>
+              </details>
+            )}
             <ol className="fasi">
               {inc.fasi.map((f, i) => (
-                <li key={f.t + i} className="rv">
+                <li key={f.t + i} className="rv" id={lotto ? `fase-${i + 1}` : undefined}>
                   <span className="n">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3>{f.t}</h3>
@@ -225,7 +249,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="band" style={inc || sk ? { paddingTop: 0 } : undefined}>
         <div className="wrap svc">
           <div className="rv">
-            <h2>Per partire</h2>
+            <h2 id="documenti">Per partire</h2>
             <p>Non serve avere tutto: ti diciamo noi cosa manca e come recuperarlo.</p>
             <div className="docs">{s.docs.map((d) => <span key={d}>{d}</span>)}</div>
           </div>
@@ -254,7 +278,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img {...resp(`/img/lavori/${caso.img[0]}-m.webp`, "(max-width: 800px) calc(100vw - 40px), 58vw")} alt={`Render di progetto: ${caso.titolo}, ${caso.luogo}`} loading="lazy" width={1100} height={620} />
               <span className="svc-case-b">
-                <small>Un progetto dello Studio · {caso.luogo}</small>
+                <small>{caso.servizi.includes(s.slug) ? "Un progetto dello Studio" : "Progetto affine dello Studio"} · {caso.luogo}</small>
                 <b>{caso.titolo}</b>
                 <span>{caso.esigenza}</span>
                 <i>Vedi il progetto <Ico k="freccia" /></i>
