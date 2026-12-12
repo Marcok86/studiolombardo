@@ -49,6 +49,9 @@ export const PRIVACY_VERSION = "2026-12-10";
 
 // Campi specifici per servizio, mostrati nel secondo passo del modulo e salvati in leads.dettagli.
 export type DetailField = { key: string; label: string; options?: string[]; placeholder?: string };
+export const TERRENO = "Terreno o lotto";
+export const FATTIBILITA = "Studio di fattibilità del lotto";
+export const NUOVA_COSTRUZIONE = "Nuova costruzione";
 export const DETAIL_FIELDS: Partial<Record<NeedId, DetailField[]>> = {
   compravendita: [
     { key: "Ruolo", label: "Stai comprando o vendendo?", options: ["Compro", "Vendo", "Altro (agenzia, notaio, banca)"] },
@@ -59,7 +62,7 @@ export const DETAIL_FIELDS: Partial<Record<NeedId, DetailField[]>> = {
     { key: "Scadenza", label: "C'è una scadenza?", placeholder: "Es. vendita, richiesta del Comune" }
   ],
   ristrutturare: [
-    { key: "Intervento", label: "Che cosa ti serve", options: ["Studio distributivo degli spazi", "Stima dei costi", "Progetto e pratiche", "Direzione lavori", "Nuova costruzione", "Non so ancora"] },
+    { key: "Intervento", label: "Che cosa ti serve", options: ["Studio distributivo degli spazi", "Stima dei costi", "Progetto e pratiche", "Direzione lavori", FATTIBILITA, NUOVA_COSTRUZIONE, "Non so ancora"] },
     { key: "Superficie", label: "Superficie indicativa", placeholder: "Es. 85 mq" },
     { key: "Planimetria", label: "Hai una planimetria?", options: ["Sì", "No", "Non so"] }
   ],

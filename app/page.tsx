@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CookieNotice } from "@/components/CookiePreferences";
 import EdHero from "@/components/home/EdHero";
 import Discipline from "@/components/home/Discipline";
 import ProgettiHome from "@/components/home/ProgettiHome";
@@ -16,6 +17,22 @@ export default function Home() {
   return (
     <>
       <EdHero />
+      <CookieNotice home />
+      <section className="stats" aria-label="Lo Studio in numeri">
+        <div className="wrap">
+          <div>
+            <div><b>18 anni</b><span>di attività, iscritti all&apos;Albo dal 2008</span></div>
+            <div><b>100+</b><span>progetti tra cantieri, pratiche e consulenze</span></div>
+            <div><b>3D</b><span>rilievi laser SLAM e GNSS RTK con strumenti propri</span></div>
+            <div><b>1</b><span>referente per tutto l&apos;intervento</span></div>
+          </div>
+        </div>
+        <div className="home-more wrap">
+          <p>Un unico referente per pratiche edilizie, rilievi 3D e direzione lavori, dalla prima verifica all&apos;agibilità.</p>
+          <a className="tl-link" href="#contatti">Richiedi una valutazione</a>
+          <Link className="tl-link" href="/lavori">Guarda i progetti</Link>
+        </div>
+      </section>
 
       <section className="band" id="servizi" style={{ paddingTop: "clamp(72px,8vw,120px)" }}>
         <div className="wrap">
@@ -65,9 +82,10 @@ export default function Home() {
               <div className="cta">
                 <a className="btn gold" href="#contatti" data-need="rilievo">Parliamo del tuo rilievo</a>
                 <Link className="btn ghost" href="/rilievi-laser-scanner">Come lavoriamo</Link>
+                <Link className="tl-link" href="/rilievi-laser-scanner#esplora" prefetch={false}>Esplora una sezione</Link>
               </div>
             </div>
-            <ScanViewer />
+            <ScanViewer compatto />
           </div>
         </div>
       </section>

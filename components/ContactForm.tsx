@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { NEEDS, DETAIL_FIELDS, SITE, type NeedId } from "@/lib/site";
+import { NEEDS, DETAIL_FIELDS, SITE, TERRENO, FATTIBILITA, NUOVA_COSTRUZIONE, type NeedId } from "@/lib/site";
 import { measureEvent } from "@/lib/analytics";
 
 type Status = { kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string };
@@ -12,6 +12,9 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   const contextual = defaultNeed !== undefined && defaultNeed !== "nonso";
   const [step, setStep] = useState(contextual ? 1 : 0);
   const [need, setNeed] = useState<NeedId | "">(defaultNeed ?? "");
+  const costruire = path === "/costruire-casa";
+  const [tipo, setTipo] = useState(costruire ? "" : "Appartamento");
+  const [intervento, setIntervento] = useState("");
   const [err, setErr] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const form = useRef<HTMLFormElement>(null);
@@ -37,18 +40,22 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
   useEffect(() => {
     const onContact = (e: Event) => {
       if (status.kind === "sending" || status.kind === "done") return;
-      const id = (e as CustomEvent<string | undefined>).detail;
+      const { need: id, intervento: richiesta } = (e as CustomEvent<{ need?: string; intervento?: string }>).detail;
       const preset = NEEDS.find((item) => item.id === id);
       if (preset) {
         setNeed(preset.id);
         setErr("");
       }
-      if (contextual) vai(preset && preset.id !== need ? 1 : step, true);
+      if (costruire && preset?.id === "ristrutturare" && (richiesta === FATTIBILITA || richiesta === NUOVA_COSTRUZIONE)) {
+        if (richiesta === FATTIBILITA) setTipo(TERRENO);
+        setIntervento(richiesta);
+        vai(1, true);
+      } else if (contextual) vai(preset && preset.id !== need ? 1 : step, true);
       else if (preset) setStep(0);
     };
     window.addEventListener("stl:contact", onContact);
     return () => window.removeEventListener("stl:contact", onContact);
-  }, [contextual, need, status.kind, step, vai]);
+  }, [contextual, costruire, need, status.kind, step, vai]);
 
   const val = (n: string) => ((form.current?.elements.namedItem(n) as HTMLInputElement | null)?.value ?? "").trim();
   const checked = (n: string) => !!(form.current?.elements.namedItem(n) as HTMLInputElement | null)?.checked;
@@ -119,8 +126,12 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
         <div className="f2">
           <label className="fl" htmlFor="f-comune">Comune e provincia<input id="f-comune" name="comune" autoComplete="address-level2" placeholder="Es. Tradate (VA)" /></label>
           <label className="fl" htmlFor="f-tipo">Tipo di immobile
-            <select id="f-tipo" name="tipo" defaultValue="Appartamento">
-              <option>Appartamento</option><option>Casa indipendente o villa</option><option>Edificio o condominio</option><option>Capannone o immobile produttivo</option><option>Terreno o lotto</option>
+            <select id="f-tipo" name="tipo" value={tipo} onChange={(e) => {
+              setTipo(e.target.value);
+              if (e.target.value !== TERRENO && intervento === FATTIBILITA) setIntervento("");
+            }}>
+              {costruire && <option value="">Seleziona…</option>}
+              <option>Appartamento</option><option>Casa indipendente o villa</option><option>Edificio o condominio</option><option>Capannone o immobile produttivo</option><option>{TERRENO}</option>
             </select>
           </label>
         </div>
@@ -129,9 +140,12 @@ export default function ContactForm({ defaultNeed }: { defaultNeed?: NeedId }) {
             {(DETAIL_FIELDS[need as NeedId] || []).map((f) => (
               <label key={f.key} className="fl" htmlFor={`d-${f.key}`}>{f.label}
                 {f.options ? (
-                  <select id={`d-${f.key}`} name={`d-${f.key}`} defaultValue="">
+                  <select id={`d-${f.key}`} name={`d-${f.key}`}
+                    {...(f.key === "Intervento"
+                      ? { value: intervento, onChange: (event) => setIntervento(event.target.value) }
+                      : { defaultValue: "" })}>
                     <option value="">Seleziona…</option>
-                    {f.options.map((o) => <option key={o}>{o}</option>)}
+                    {f.options.filter((o) => o !== FATTIBILITA || tipo === TERRENO).map((o) => <option key={o}>{o}</option>)}
                   </select>
                 ) : (
                   <input id={`d-${f.key}`} name={`d-${f.key}`} maxLength={200} placeholder={f.placeholder} />

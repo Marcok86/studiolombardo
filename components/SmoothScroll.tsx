@@ -12,13 +12,15 @@ export default function SmoothScroll() {
       if (e.defaultPrevented || e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href="#contatti"]');
       if (link && (!link.target || link.target === "_self")) {
-        window.dispatchEvent(new CustomEvent("stl:contact", { detail: link.dataset.need }));
+        window.dispatchEvent(new CustomEvent("stl:contact", {
+          detail: { need: link.dataset.need, intervento: link.dataset.intervento }
+        }));
       }
     };
     // WCAG 2.4.11: l'elemento che riceve il focus da tastiera non resta sotto la barra in alto o i pulsanti fissi in basso
     const onFocus = (e: FocusEvent) => {
       const t = e.target as HTMLElement;
-      if (!t?.getBoundingClientRect || t.closest("header, .scta, [role=dialog]")) return;
+      if (!t?.getBoundingClientRect || t.closest("header, .scta, dialog, [role=dialog]")) return;
       const r = t.getBoundingClientRect();
       const alto = (document.getElementById("nav")?.getBoundingClientRect().bottom ?? 0) + 8;
       // su telefono i pulsanti fissi possono comparire durante lo scorrimento: il loro spazio resta sempre riservato

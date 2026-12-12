@@ -1,7 +1,7 @@
 const MEASUREMENT_ID = "G-EPM2ZB9FTB";
 const SITE_DOMAIN = "studiotecnicolombardo.com";
-const PRODUCTION_HOST = `www.${SITE_DOMAIN}`;
-const PREFERENCE_KEY = "stl:statistiche:v1";
+export const PRODUCTION_HOST = `www.${SITE_DOMAIN}`;
+export const PREFERENCE_KEY = "stl:statistiche:v1";
 const PREFERENCE_CHANGED = "stl:statistiche";
 const GA_DISABLED = `ga-disable-${MEASUREMENT_ID}` as const;
 const CAMPAIGN_PARAMETERS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];

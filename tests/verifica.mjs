@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { avviaStub, CHIAVE_TEST } from "./stub-supabase.mjs";
+import { verificaVisore } from "./visore.mjs";
 
 const PORTA = 3300, BASE = `http://127.0.0.1:${PORTA}`;
 const esiti = [];
@@ -104,7 +105,7 @@ try {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const pg = await ctx.newPage();
   const errori = []; pg.on("pageerror", (e) => errori.push(String(e))); pg.on("console", (m) => { if (m.type() === "error" && !/status of 4\d\d/.test(m.text())) errori.push(m.text()); });
-  for (const p of ["/", "/servizi", "/rilievi-laser-scanner", "/sanatoria-edilizia", "/due-diligence-immobiliare", "/lavori", "/lavori/villa-tradate", "/metodo", "/studio", "/privacy"]) {
+  for (const p of ["/", "/servizi", "/costruire-casa", "/rilievi-laser-scanner", "/sanatoria-edilizia", "/due-diligence-immobiliare", "/lavori", "/lavori/villa-tradate", "/metodo", "/studio", "/privacy"]) {
     await pg.goto(BASE + p, { waitUntil: "networkidle" });
     await pg.addScriptTag({ content: AXE });
     const v = await pg.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }).then((r) => r.violations.map((x) => `${x.id} (${x.nodes.length})`)));
@@ -129,13 +130,66 @@ try {
     primaDeiNumeri: !!(nav.compareDocumentPosition(document.querySelector(".stats")) & Node.DOCUMENT_POSITION_FOLLOWING),
     indirizzi: [...nav.querySelectorAll("a")].map((link) => link.getAttribute("href"))
   }));
-  ok("Home", "I percorsi portano ai servizi pertinenti e precedono i numeri dello Studio", percorsi.primaDeiNumeri && percorsi.indirizzi.join(" ") === "/ristrutturare-casa /verifica-conformita-immobile /servizi#rilievi");
+  ok("Home", "I percorsi portano ai servizi pertinenti e precedono i numeri dello Studio", percorsi.primaDeiNumeri && percorsi.indirizzi.join(" ") === "/ristrutturare-casa /costruire-casa#lotto /verifica-conformita-immobile /servizi#rilievi");
   ok("Modulo", "In home nessun servizio preselezionato", (await pg.locator("#contatti input[name=need]:checked").count()) === 0);
   const homeForm = pg.locator("#contatti form");
   await homeForm.getByRole("radio", { name: "Comprare o vendere" }).check();
   await homeForm.getByRole("button", { name: "Avanti" }).click();
   const homeFocus = await pg.waitForFunction(() => document.activeElement?.id === "f-comune", null, { timeout: 3000 }).then(() => true, () => false);
   ok("Modulo", "In home la scelta dell'esigenza porta al Comune", homeFocus);
+
+  // Cambio manuale di vista. Il disegno viene richiesto solo alla prima attivazione.
+  const mostra = pg.getByRole("button", { name: "Mostra il disegno" });
+  const disegno = pg.getByAltText("Disegno al tratto della stessa zona giorno");
+  ok("Home", "Il disegno non viene precaricato", !await disegno.count()
+    && !(await pg.evaluate(() => performance.getEntriesByType("resource").some((x) => x.name.includes("gallarate-linee")))));
+  await mostra.focus();
+  await pg.keyboard.press("Enter");
+  await pg.getByRole("button", { name: "Torna al render" }).waitFor();
+  ok("Home", "Gallarate si apre da tastiera con tre annotazioni e mantiene il focus",
+    await disegno.evaluate((img) => img.naturalWidth > 0 && img.getAttribute("aria-hidden") === "false")
+    && await pg.locator("#viste-gallarate span").count() === 3
+    && await pg.evaluate(() => document.activeElement?.textContent === "Torna al render"));
+  await pg.keyboard.press("Space");
+  ok("Home", "Il secondo comando ripristina il render", await mostra.isVisible() && await disegno.getAttribute("aria-hidden") === "true");
+  const progetti = await pg.locator("#lavori .pg a").evaluateAll((a) => a.map((link) => link.getAttribute("href")));
+  ok("Home", "Sei schede raggiungibili direttamente", new Set(progetti).size === 6 && progetti.every((url) => url.startsWith("/lavori/")));
+
+  await pg.getByText("Sto valutando un lotto", { exact: true }).click();
+  await pg.waitForURL(BASE + "/costruire-casa#lotto");
+  const fase = pg.locator("#incarico details");
+  await fase.locator("summary").click();
+  const linksFasi = fase.locator("a");
+  ok("Servizi", "L’indice copre tutte le fasi e mantiene la scelta del lotto facoltativa",
+    await linksFasi.count() === 18 && await pg.inputValue("#f-tipo") === "");
+  await linksFasi.last().click();
+  await pg.waitForURL(BASE + "/costruire-casa#fase-18");
+  const lotto = pg.getByRole("link", { name: /Chiedi la valutazione del lotto/ });
+  await lotto.click();
+  await pg.waitForFunction(() => document.activeElement?.id === "f-comune");
+  ok("Modulo", "Dal lotto si arriva al Comune con terreno e studio di fattibilità preselezionati",
+    await pg.inputValue("#f-tipo") === "Terreno o lotto" && await pg.inputValue("#d-Intervento") === "Studio di fattibilità del lotto");
+  await pg.fill("#f-comune", "Tradate (VA)");
+  await pg.getByRole("link", { name: "Parliamo del progetto completo" }).click();
+  await pg.waitForFunction(() => document.activeElement?.id === "f-comune");
+  ok("Modulo", "Passando al progetto completo cambia la richiesta e si conserva il Comune",
+    await pg.inputValue("#d-Intervento") === "Nuova costruzione" && await pg.inputValue("#f-comune") === "Tradate (VA)");
+  await lotto.click();
+  await pg.selectOption("#f-tipo", "Appartamento");
+  ok("Modulo", "La tipologia è modificabile e il cambio rimuove l’intervento incompatibile senza perdere il Comune",
+    await pg.inputValue("#d-Intervento") === "" && await pg.inputValue("#f-comune") === "Tradate (VA)");
+  await lotto.click();
+  await pg.locator("#contatti button[type=submit]").click();
+  await pg.fill("#f-nome", "PROVA LOTTO");
+  await pg.fill("#f-mail", "lotto@example.com");
+  await pg.check("#f-priv");
+  await pg.locator("#contatti button[type=submit]").click();
+  await pg.waitForSelector(".done.on");
+  const richiestaLotto = stub.righe.find((r) => r.nome === "PROVA LOTTO");
+  ok("Modulo", "La fattibilità arriva nel gestionale con categoria compatibile e dettagli corretti",
+    richiestaLotto?.pagina === "/costruire-casa" && richiestaLotto.need === "ristrutturare"
+    && richiestaLotto.tipo === "Terreno o lotto" && richiestaLotto.dettagli.Intervento === "Studio di fattibilità del lotto");
+
 
   await pg.goto(BASE + "/verifica-conformita-immobile", { waitUntil: "networkidle" });
   const conformitaHero = pg.locator(".svc-hero");
@@ -158,6 +212,22 @@ try {
   ok("Navigazione", "«Contatti» porta al modulo della pagina stessa", (await pg.locator("nav.links a.btn").first().getAttribute("href")) === "#contatti");
   await pg.goto(BASE + "/privacy", { waitUntil: "networkidle" });
   ok("Navigazione", "Dall'informativa «Contatti» porta al modulo della home", (await pg.locator("nav.links a.btn").first().getAttribute("href")) === "/#contatti");
+
+  // Primo accesso senza interazioni, cache vuota e telefono ad alta densità.
+  const homeMobile = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 3, hasTouch: true });
+  await homeMobile.goto(BASE, { waitUntil: "networkidle" });
+  // Incluse le risorse che il browser anticipa a pagina ferma su una connessione veloce.
+  await homeMobile.waitForTimeout(2000);
+  const apertura = await homeMobile.evaluate(() => {
+    const risorse = performance.getEntriesByType("resource");
+    const byte = risorse.reduce((somma, r) => somma + r.transferSize, performance.getEntriesByType("navigation")[0].transferSize);
+    const render = document.querySelector("#viste-gallarate img");
+    return { byte, foto: render.naturalWidth > 0 && render.currentSrc.endsWith("/gal-02-m.webp") };
+  });
+  ok("Prestazioni", "Home a 390 px e densità 3× con render intermedio ed entro 650 KiB",
+    apertura.foto && apertura.byte > 0 && apertura.byte <= 650 * 1024, JSON.stringify(apertura));
+  await homeMobile.close();
+  await verificaVisore(b, BASE, AXE, ok);
 
   // ---------- 6. Modulo lead dall'inizio al salvataggio (Supabase finto) ----------
   const prima = stub.righe.length;
@@ -183,6 +253,29 @@ try {
   await f.goto(`${dominio}/?utm_source=verifica&email=test%40example.com`, { waitUntil: "networkidle" });
   const banner = f.getByRole("region", { name: "Statistiche di navigazione" });
   await banner.waitFor();
+  // Il dominio è simulato sul server locale. Il pannello non deve oscurare i controlli al primo accesso.
+  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {
+    await f.setViewportSize({ width, height });
+    const ostacoli = await f.evaluate(async () => {
+      const nascosti = [];
+      const avviso = document.querySelector(".cookie-inline");
+      const links = document.querySelectorAll("main nav[aria-label='Scegli un servizio'] a, main [aria-controls='viste-gallarate']");
+      for (const link of links) {
+        link.focus();
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const r = link.getBoundingClientRect();
+        const sopra = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (!link.contains(sopra) || r.height < 44 || r.left < 0 || r.right > innerWidth) nascosti.push(link.innerText);
+      }
+      if (links.length !== 5 || !avviso || getComputedStyle(avviso).position === "fixed") nascosti.push("struttura");
+      return nascosti;
+    });
+    ok("Accessibilità", `Primo accesso a ${width} px, comandi visibili con focus e avviso aperto`, !ostacoli.length, ostacoli.join(", "));
+  }
+  await f.setViewportSize({ width: 1280, height: 900 });
+  await f.addScriptTag({ content: AXE });
+  const avvisoAxe = await f.evaluate(() => window.axe.run(".cookie-inline").then((r) => r.violations.map((v) => v.id)));
+  ok("Accessibilità", "axe sul pannello di consenso al primo accesso", !avvisoAxe.length, avvisoAxe.join(", "));
   ok("Statistiche", "Prima della scelta il tag non viene richiesto", richiesteTag === 0 && (await comandiTag()).length === 0);
   await banner.getByRole("button", { name: "Chiudi e usa solo i necessari" }).click();
   await f.reload({ waitUntil: "networkidle" });
