@@ -85,7 +85,14 @@ try {
   ok("Sicurezza", "L'API del modulo accetta solo POST", api.status === 405, api.status);
 
   // ---------- 4. Redirect permanenti in un solo passaggio ----------
-  for (const [da, a] of [["/progettazione-edilizia.html", "/progettazione-architettonica"], ["/servizi/", "/servizi"], ["/direzione-lavori-sicurezza-cantieri", "/direzione-lavori"], ["/metodo/?x=1", "/metodo?x=1"]]) {
+  for (const [da, a] of [
+    ["/progettazione-edilizia.html", "/progettazione-architettonica"],
+    ["/servizi/", "/servizi"],
+    ["/direzione-lavori-sicurezza-cantieri", "/direzione-lavori"],
+    ["/metodo/?x=1", "/metodo?x=1"],
+    ["/due-diligence-immobiliare-investitori/index.html", "/due-diligence-immobiliare"],
+    ["/due-diligence-immobiliare-investitori/index.html?utm_source=verifica", "/due-diligence-immobiliare?utm_source=verifica"]
+  ]) {
     const r = await fetch(BASE + da, { redirect: "manual" }); const loc = r.headers.get("location") || "";
     const fine = loc ? await fetch(new URL(loc, BASE), { redirect: "manual" }) : null;
     ok("Redirect", `${da} → ${a} con 308 e un solo passaggio`, r.status === 308 && loc.endsWith(a) && fine?.status === 200, `${r.status} ${loc} → ${fine?.status}`);

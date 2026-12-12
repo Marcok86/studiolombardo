@@ -62,6 +62,7 @@ const nextConfig: NextConfig = {
       { source: "/verifiche-immobiliari.html", destination: "/verifica-conformita-immobile", permanent: true },
       { source: "/catasto-ape-successioni.html", destination: "/pratiche-edilizie-catastali", permanent: true },
       { source: "/due-diligence-immobiliare-investitori{/}?", destination: "/due-diligence-immobiliare", permanent: true },
+      { source: "/due-diligence-immobiliare-investitori/index.html", destination: "/due-diligence-immobiliare", permanent: true },
       { source: "/computi-metrici-catasto-successioni-online{/}?", destination: "/successione-immobili", permanent: true },
       { source: "/privacy.html", destination: "/privacy", permanent: true },
       { source: "/contatti.php", destination: "/#contatti", permanent: true },
