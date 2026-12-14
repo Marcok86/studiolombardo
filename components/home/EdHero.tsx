@@ -1,68 +1,41 @@
-"use client";
 import Link from "next/link";
-import { useState } from "react";
-import { resp } from "@/lib/immagini";
+import Prospettiva from "./Prospettiva";
 import styles from "./EdHero.module.css";
 
-const annotazioni = [
-  "La cucina si apre sul soggiorno",
-  "Il divano separa le due zone",
-  "Il tavolo prende luce dalla finestra"
-];
-
 export default function EdHero() {
-  const [view, setView] = useState<"render" | "loading" | "drawing" | "error">("render");
-  const [ready, setReady] = useState(false);
-  const drawing = view === "drawing";
-
   return (
-    <section className={styles.feature} aria-labelledby="titolo-progetto">
-      <div className={styles.caption}>
-        <h1>Progettazione e servizi per l’edilizia</h1>
-        <span>Direzione lavori · Rilievi 3D · Conformità</span>
-      </div>
+    <section className={styles.feature} aria-labelledby="titolo-studio">
       <div className={styles.sheet}>
-        <div className={styles.heading}>
-          <p>Gallarate (VA) <span>/</span> {drawing ? "Disegno al tratto" : "Render di progetto"}</p>
-          <h2 id="titolo-progetto">Come convivono cucina, pranzo e soggiorno?</h2>
+        <svg className={styles.guides} viewBox="0 0 1440 648" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+          <g className={styles.hair}>
+            <path d="M-50 47H876M-52 591H1470M62 0V648M645 0V648M1388 0V648M405 591H1331M285 0V113M0 461H115M0 99V634" />
+            <path strokeDasharray="1 9" d="M0 57H748M74 0V648M0 603H1440M424 0V51M505 0V624M1023 0V648M1380 0V648" />
+            <path d="M0 402 1037 627M72 653 1027 290M303 584 350 653M393 660 620 467M31 0 1421 534M-36 220 1190 625M319 0 1406 317M708 91 1421 306M714 632 1440 488M0 365 766 636" />
+          </g>
+          <g className={styles.rays}>
+            <path pathLength="1" d="M-24 47H287L574 158" />
+            <path pathLength="1" d="M109 646 943 329" />
+            <path pathLength="1" d="M60 415 940 603" />
+            <path pathLength="1" d="M1445 489 721 632" />
+            <path pathLength="1" d="M645 658V0" />
+            <path pathLength="1" d="M1388 -10V648" />
+          </g>
+          <path className={styles.marks} d="M54 47h16m-8-8v16M277 47h16m-8-8v16M637 47h16m-8-8v16M54 591h16m-8-8v16M637 591h16m-8-8v16M1380 591h16m-8-8v16M1380 47h16m-8-8v16"/>
+        </svg>
+        <div className={styles.intro}>
+          <p className={styles.where}>Geometri a Locate Varesino <span>(CO)</span></p>
+          <h1 id="titolo-studio">Progettazione <span>e servizi per</span> <em>l’edilizia</em></h1>
+          <p className={styles.lead}>Nuove costruzioni, ristrutturazioni e direzione lavori. Rilievi 3D e verifiche di conformità per privati e imprese.</p>
+          <div className={styles.actions}>
+            <Link href="/servizi" prefetch={false}>Esplora i servizi <span aria-hidden="true">↗</span></Link>
+            <Link href="/studio" prefetch={false}>Conosci lo Studio</Link>
+          </div>
         </div>
-        <div className={styles.visual} id="viste-gallarate">
-          <picture>
-            {/* Sui telefoni ad alta densità la variante da 1100 px pesa la metà di quella da 1600 px. */}
-            <source media="(max-width: 480px) and (min-resolution: 2.5dppx)" srcSet="/img/lavori/gal-02-m.webp" />
-            <img {...resp("/img/lavori/gal-02.webp", "(max-width: 960px) 100vw, (max-width: 1480px) 62vw, 920px")}
-              alt="Render della zona giorno a Gallarate con cucina aperta, divano e tavolo vicino alla finestra"
-              aria-hidden={drawing} fetchPriority="high" />
-          </picture>
-          {(ready || view === "loading") && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={styles.drawing} {...resp("/img/gallarate-linee.webp", "(max-width: 960px) 100vw, (max-width: 1480px) 62vw, 920px")}
-              alt="Disegno al tratto della stessa zona giorno" aria-hidden={!drawing}
-              onLoad={() => {
-                setReady(true);
-                setView((v) => v === "loading" ? "drawing" : v);
-              }}
-              onError={() => { setReady(false); setView("error"); }} />
-          )}
-          {drawing && annotazioni.map((note, i) => <span className={styles.pin} key={note} aria-hidden="true">0{i + 1}</span>)}
-        </div>
-        <div className={styles.detail} aria-live="polite">
-          {drawing ? (
-            <ol>{annotazioni.map((note, i) => <li key={note}><span aria-hidden="true">0{i + 1}</span>{note}</li>)}</ol>
-          ) : <p role={view === "error" ? "alert" : undefined}>{view === "error" ? "Il disegno non è disponibile. Puoi riprovare o aprire il progetto." :
-            "Una famiglia, un appartamento da ripensare. Guarda come abbiamo organizzato la zona giorno."}</p>}
-        </div>
-        <div className={styles.controls}>
-          <button type="button" className="btn gold" aria-controls="viste-gallarate" aria-busy={view === "loading"}
-            onClick={() => setView(drawing || view === "loading" ? "render" : ready ? "drawing" : "loading")}>
-            {drawing ? "Torna al render" : view === "loading" ? "Annulla caricamento" : "Mostra il disegno"}
-          </button>
-          <Link href="/lavori/appartamento-gallarate" prefetch={false}>Apri il progetto <span>di Gallarate</span></Link>
-        </div>
+        <Prospettiva />
       </div>
       <div className={styles.paper}>
+        <h2 className={styles.prompt}>Da dove vuoi partire?</h2>
         <nav className={styles.paths} aria-label="Scegli un servizio">
-          {/* Le pagine dei servizi hanno immagini di apertura diverse. Scarichiamo solo quella scelta. */}
           <Link href="/ristrutturare-casa" prefetch={false}>Voglio ristrutturare</Link>
           <Link href="/costruire-casa#lotto" prefetch={false}>Sto valutando un lotto</Link>
           <Link href="/verifica-conformita-immobile" prefetch={false}>Devo verificare un immobile</Link>

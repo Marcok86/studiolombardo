@@ -51,7 +51,7 @@ export default function Nav() {
   const vaiContatti = (e: MouseEvent) => { if (contatti === "#contatti" && !document.getElementById("contatti")) { e.preventDefault(); router.push("/#contatti"); } };
 
   return (
-    <header className={`nav${solid ? " solid" : ""}${mega ? " mega-on" : ""}`} id="nav">
+    <header className={`nav${path === "/" ? " apertura" : ""}${solid ? " solid" : ""}${mega ? " mega-on" : ""}`} id="nav">
       <div className="wrap">
         <Link className="brand" href="/">
           <Logo dark />

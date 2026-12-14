@@ -5,6 +5,7 @@ export type Progetto = {
   titolo: string;
   luogo: string;
   tipo: string;
+  gruppo: "nuovo" | "recupero";
   esigenza: string;
   ruolo: string[];
   img: string[];
@@ -19,6 +20,7 @@ export type Progetto = {
 export const PROGETTI: Progetto[] = [
   {
     id: "complesso-tradate",
+    gruppo: "nuovo",
     titolo: "Nuovo complesso residenziale",
     luogo: "Tradate (VA)",
     tipo: "Nuova costruzione plurifamiliare",
@@ -29,6 +31,7 @@ export const PROGETTI: Progetto[] = [
   },
   {
     id: "villa-tradate",
+    gruppo: "nuovo",
     titolo: "Nuova villa singola",
     luogo: "Tradate (VA)",
     tipo: "Nuova costruzione unifamiliare",
@@ -39,6 +42,7 @@ export const PROGETTI: Progetto[] = [
   },
   {
     id: "bifamiliare-locate",
+    gruppo: "nuovo",
     titolo: "Villa bifamiliare",
     luogo: "Locate Varesino (CO)",
     tipo: "Progettazione e realizzazione",
@@ -49,6 +53,7 @@ export const PROGETTI: Progetto[] = [
   },
   {
     id: "bifamiliare-vendita",
+    gruppo: "nuovo",
     titolo: "Bifamiliare con piscina",
     luogo: "Locate Varesino (CO)",
     tipo: "Realizzazione e vendita",
@@ -59,6 +64,7 @@ export const PROGETTI: Progetto[] = [
   },
   {
     id: "sottotetto-azzate",
+    gruppo: "recupero",
     titolo: "Recupero del sottotetto",
     luogo: "Azzate (VA)",
     tipo: "Recupero ai fini abitativi",
@@ -69,6 +75,7 @@ export const PROGETTI: Progetto[] = [
   },
   {
     id: "appartamento-gallarate",
+    gruppo: "recupero",
     titolo: "Appartamento ripensato per una famiglia",
     luogo: "Gallarate (VA)",
     tipo: "Ristrutturazione interna",
