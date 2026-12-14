@@ -124,6 +124,14 @@ try {
   await pg.keyboard.press("Escape"); await pg.waitForTimeout(200);
   ok("Galleria", "Esc chiude e il focus torna al pulsante", (await pg.locator(".lbx").count()) === 0 && await pg.evaluate(() => document.activeElement?.classList.contains("case-main")));
 
+  const filtri = pg.getByRole("group", { name: "Filtra i progetti per intervento" });
+  await filtri.getByRole("button", { name: /Ristrutturazioni/ }).click();
+  const recuperi = await pg.locator("article:visible [data-album]").evaluateAll((album) => album.map((a) => a.dataset.album));
+  await filtri.getByRole("button", { name: /Nuove costruzioni/ }).click();
+  const nuovi = await pg.locator("article:visible [data-album]").count();
+  await filtri.getByRole("button", { name: /Tutti/ }).click();
+  ok("Galleria", "L’indice distingue i quattro nuovi interventi dai due recuperi", recuperi.join() === "sottotetto-azzate,appartamento-gallarate" && nuovi === 4 && await pg.locator("article:visible [data-album]").count() === 6);
+
   // contesto del contatto
   await pg.goto(BASE + "/", { waitUntil: "networkidle" });
   const percorsi = await pg.getByRole("navigation", { name: "Scegli un servizio" }).evaluate((nav) => ({
@@ -138,23 +146,90 @@ try {
   const homeFocus = await pg.waitForFunction(() => document.activeElement?.id === "f-comune", null, { timeout: 3000 }).then(() => true, () => false);
   ok("Modulo", "In home la scelta dell'esigenza porta al Comune", homeFocus);
 
+  const progetti = await pg.locator("#lavori .pg a").evaluateAll((a) => a.map((link) => link.getAttribute("href")));
+  ok("Home", "Sei schede raggiungibili direttamente", new Set(progetti).size === 6 && progetti.every((url) => url.startsWith("/lavori/")));
+  const studio = pg.locator("section[aria-labelledby=titolo-studio]");
+  const palette = await pg.evaluate(() => {
+    const stile = (selector) => getComputedStyle(document.querySelector(selector));
+    const riferimento = stile(":root").getPropertyValue("--acc").trim();
+    const accenti = ["#titolo-studio em", "#servizi h2 em", "#lavori h2 em", "footer .big em"]
+      .map(sel => stile(sel).color);
+    accenti.push(stile("section[aria-labelledby=titolo-studio] a[href='/servizi']").backgroundColor,
+      stile("nav.links a.btn").backgroundColor);
+    return { riferimento, accenti, home: stile("body").getPropertyValue("--acc").trim() };
+  });
+  ok("Home", "Apertura, pulsante, servizi, progetti e footer condividono l’ambra del sito",
+    palette.home === palette.riferimento && new Set(palette.accenti).size === 1, JSON.stringify(palette));
+  ok("Home", "Apertura dedicata allo Studio e ai servizi prima dei progetti",
+    await studio.getByRole("heading", { level: 1, name: "Progettazione e servizi per l’edilizia" }).isVisible()
+    && await studio.locator("a[href='/studio'], a[href='/servizi']").count() === 2
+    && !await studio.locator("a[href^='/lavori/']").count() && !await pg.locator("#viste-gallarate").count());
+  const confronto = studio.getByRole("slider", { name: "Confronta render e disegno della villa" });
+  const visteVilla = [];
+  for (const [nome, quota] of [["Disegno", "100"], ["Render", "0"], ["Confronta", "37"]]) {
+    const scelta = studio.getByRole("button", { name: nome, exact: true });
+    await scelta.click();
+    visteVilla.push(await confronto.inputValue() === quota && await scelta.getAttribute("aria-pressed") === "true"
+      && await confronto.evaluate((e) => getComputedStyle(e).getPropertyValue("--stl-tratto").trim()) === quota + "%");
+  }
+  ok("Home", "Le tre viste sono selezionabili senza movimento e senza cambiare pagina",
+    visteVilla.every(Boolean) && !await studio.locator("canvas").count());
+  await confronto.press("ArrowRight");
+  ok("Home", "Confronto regolabile dalla tastiera con valore accessibile",
+    await confronto.inputValue() === "38" && await confronto.getAttribute("aria-valuetext") === "38% disegno, 62% render");
+  const areeHome = pg.getByRole("group", { name: "Aree di servizio" });
+  const scelteArea = areeHome.getByRole("radio");
+  const linkPrestazioni = areeHome.locator("li a");
+  const indirizziPrestazioni = await linkPrestazioni.evaluateAll(links => links.map(link => link.getAttribute("href")));
+  ok("Home", "Le quattro aree rendono accessibili le 22 schede di servizio",
+    await scelteArea.count() === 4 && indirizziPrestazioni.length === 22 && new Set(indirizziPrestazioni).size === 22
+    && await scelteArea.first().isChecked() && await areeHome.locator("li a:visible").count() === 6);
+  await scelteArea.first().press("ArrowRight");
+  const areaRilievi = areeHome.locator("#prestazioni-rilievi");
+  ok("Home", "La tastiera seleziona i rilievi e mostra solo le prestazioni dell’area",
+    await scelteArea.nth(1).isChecked() && await areaRilievi.locator("img[src*='rilievi-slam']").isVisible()
+    && await areaRilievi.locator("li a:visible").count() === 3 && await areeHome.locator("li a:visible").count() === 3);
+  const elenchi = [];
+  for (const i of [2, 3, 0]) {
+    await scelteArea.nth(i).check();
+    elenchi.push(await areeHome.locator("li a:visible").count());
+  }
+  ok("Home", "Le selezioni cambiano elenco e permettono di tornare a Progettazione", elenchi.join() === "8,5,6");
+
+  const album = pg.locator("[data-album]");
+  const misure = await album.evaluateAll(figure => figure.map(fig => {
+    const foto = fig.querySelector(".case-main").getBoundingClientRect();
+    const barra = fig.querySelector("figcaption").getBoundingClientRect();
+    return [foto.width, foto.height, barra.bottom - foto.top].map(Math.round).join("/");
+  }));
+  ok("Galleria", "Riquadri e barre comandi allineati per i sei progetti", misure.length === 6 && new Set(misure).size === 1 && !await pg.locator(".case-th").count(), misure);
+  ok("Galleria", "La riduzione del movimento ferma le anteprime automatiche", await pg.locator("[data-auto='false']").count() === 6);
+  const piscina = pg.locator("[data-album=bifamiliare-vendita]");
+  await piscina.locator(".case-main").press("ArrowLeft");
+  ok("Galleria", "Dalla prima vista si passa all’ultima senza cambiare progetto", (await piscina.locator("figcaption").innerText()).includes("04 / 04"));
+  await piscina.locator(".case-main").press("Enter");
+  await pg.locator("dialog[open] img").waitFor();
+  await pg.keyboard.press("ArrowRight");
+  await pg.keyboard.press("Escape");
+  await pg.locator("dialog[open]").waitFor({ state: "hidden" });
+  ok("Galleria", "La vista scelta a tutto schermo si conserva nell’anteprima", (await piscina.locator("figcaption").innerText()).includes("01 / 04"));
+  await pg.goto(BASE + "/lavori/appartamento-gallarate", { waitUntil: "networkidle" });
   // Cambio manuale di vista. Il disegno viene richiesto solo alla prima attivazione.
   const mostra = pg.getByRole("button", { name: "Mostra il disegno" });
   const disegno = pg.getByAltText("Disegno al tratto della stessa zona giorno");
-  ok("Home", "Il disegno non viene precaricato", !await disegno.count()
+  ok("Scheda Gallarate", "Il disegno non viene precaricato", !await disegno.count()
     && !(await pg.evaluate(() => performance.getEntriesByType("resource").some((x) => x.name.includes("gallarate-linee")))));
   await mostra.focus();
   await pg.keyboard.press("Enter");
   await pg.getByRole("button", { name: "Torna al render" }).waitFor();
-  ok("Home", "Gallarate si apre da tastiera con tre annotazioni e mantiene il focus",
+  ok("Scheda Gallarate", "Gallarate si apre da tastiera con tre annotazioni e mantiene il focus",
     await disegno.evaluate((img) => img.naturalWidth > 0 && img.getAttribute("aria-hidden") === "false")
     && await pg.locator("#viste-gallarate span").count() === 3
     && await pg.evaluate(() => document.activeElement?.textContent === "Torna al render"));
   await pg.keyboard.press("Space");
-  ok("Home", "Il secondo comando ripristina il render", await mostra.isVisible() && await disegno.getAttribute("aria-hidden") === "true");
-  const progetti = await pg.locator("#lavori .pg a").evaluateAll((a) => a.map((link) => link.getAttribute("href")));
-  ok("Home", "Sei schede raggiungibili direttamente", new Set(progetti).size === 6 && progetti.every((url) => url.startsWith("/lavori/")));
+  ok("Scheda Gallarate", "Il secondo comando ripristina il render", await mostra.isVisible() && await disegno.getAttribute("aria-hidden") === "true");
 
+  await pg.goto(BASE, { waitUntil: "networkidle" });
   await pg.getByText("Sto valutando un lotto", { exact: true }).click();
   await pg.waitForURL(BASE + "/costruire-casa#lotto");
   const fase = pg.locator("#incarico details");
@@ -221,11 +296,20 @@ try {
   const apertura = await homeMobile.evaluate(() => {
     const risorse = performance.getEntriesByType("resource");
     const byte = risorse.reduce((somma, r) => somma + r.transferSize, performance.getEntriesByType("navigation")[0].transferSize);
-    const render = document.querySelector("#viste-gallarate img");
-    return { byte, foto: render.naturalWidth > 0 && render.currentSrc.endsWith("/gal-02-m.webp") };
+    const [tratto, render] = document.querySelectorAll("section[aria-labelledby=titolo-studio] figure img");
+    const foto = tratto?.naturalWidth > 0 && tratto.currentSrc.endsWith("/locate-prospettiva.svg")
+      && render?.naturalWidth > 0 && render.currentSrc.endsWith("/bp-03-m.webp");
+    return { byte, foto };
   });
-  ok("Prestazioni", "Home a 390 px e densità 3× con render intermedio ed entro 650 KiB",
+  ok("Prestazioni", "Home a 390 px e densità 3× con immagini adattate ed entro 650 KiB",
     apertura.foto && apertura.byte > 0 && apertura.byte <= 650 * 1024, JSON.stringify(apertura));
+  const anteprimeMobile = homeMobile.locator("#lavori .case-main");
+  const iniziali = await anteprimeMobile.locator("img").count();
+  await anteprimeMobile.first().scrollIntoViewIfNeeded();
+  await anteprimeMobile.first().locator("img").first().evaluate(img => img.decode());
+  ok("Prestazioni", "Il primo album si carica avvicinandosi ai progetti senza anticipare tutte le gallerie",
+    iniziali === 0 && await anteprimeMobile.first().locator("img").first().isVisible()
+    && await anteprimeMobile.last().locator("img").count() === 0);
   await homeMobile.close();
   await verificaVisore(b, BASE, AXE, ok);
 
@@ -259,7 +343,7 @@ try {
     const ostacoli = await f.evaluate(async () => {
       const nascosti = [];
       const avviso = document.querySelector(".cookie-inline");
-      const links = document.querySelectorAll("main nav[aria-label='Scegli un servizio'] a, main [aria-controls='viste-gallarate']");
+      const links = document.querySelectorAll("main nav[aria-label='Scegli un servizio'] a, main section[aria-labelledby='titolo-studio'] a[href='/servizi'], main section[aria-labelledby='titolo-studio'] a[href='/studio']");
       for (const link of links) {
         link.focus();
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -267,7 +351,7 @@ try {
         const sopra = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         if (!link.contains(sopra) || r.height < 44 || r.left < 0 || r.right > innerWidth) nascosti.push(link.innerText);
       }
-      if (links.length !== 5 || !avviso || getComputedStyle(avviso).position === "fixed") nascosti.push("struttura");
+      if (links.length !== 6 || !avviso || getComputedStyle(avviso).position === "fixed") nascosti.push("struttura");
       return nascosti;
     });
     ok("Accessibilità", `Primo accesso a ${width} px, comandi visibili con focus e avviso aperto`, !ostacoli.length, ostacoli.join(", "));

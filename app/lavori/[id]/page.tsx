@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Confronto from "@/components/Confronto";
 import Galleria from "@/components/Galleria";
 import ContactBand from "@/components/ContactBand";
 import JsonLd from "@/components/JsonLd";
@@ -42,7 +43,7 @@ export default async function ProgettoPage({ params }: { params: Promise<{ id: s
       <JsonLd data={breadcrumbLd([["Home", "/"], ["Progetti", "/lavori"], [p.titolo, `/lavori/${p.id}`]])} />
       <section className="subhero lv-hero">
         <div className="wrap" style={{ display: "block" }}>
-          <p className="crumb"><Link href="/">Home</Link> / <Link href="/lavori">Progetti</Link> / {p.titolo}</p>
+          <p className="crumb"><Link href="/">Home</Link> / <Link href="/lavori">Progetti</Link></p>
           <p className="eyebrow">{p.tipo} · {p.luogo}</p>
           <h1>{p.titolo}</h1>
         </div>
@@ -53,6 +54,8 @@ export default async function ProgettoPage({ params }: { params: Promise<{ id: s
           <Galleria progetti={[p]} solo />
         </div>
       </section>
+
+      {p.id === "appartamento-gallarate" && <Confronto />}
 
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap svc">
@@ -74,7 +77,7 @@ export default async function ProgettoPage({ params }: { params: Promise<{ id: s
 
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <p className="case-note" style={{ marginTop: 0 }}>Le immagini sono render di progetto elaborati dallo Studio, non fotografie dell&apos;opera finita. Indirizzi e committenti non sono pubblicati per riservatezza.</p>
+          <p className="case-note" style={{ marginTop: 0 }}>Le immagini sono render di progetto elaborati dallo Studio. Indirizzi e committenti non sono pubblicati per riservatezza.</p>
           <nav className="pj-nav" aria-label="Altri progetti">
             <Link href={`/lavori/${prima.id}`}><small>← Progetto precedente</small>{prima.titolo}</Link>
             <Link href="/lavori" className="pj-all">Tutti i progetti</Link>

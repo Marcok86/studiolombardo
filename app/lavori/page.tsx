@@ -18,15 +18,14 @@ export default function Lavori() {
       <JsonLd data={breadcrumbLd([["Home", "/"], ["Progetti", "/lavori"]])} />
       <section className="subhero lv-hero">
         <div className="wrap" style={{ display: "block" }}>
-          <p className="eyebrow">Progetti e interventi</p>
-          <h1>Dal disegno <em>al progetto reale</em>.</h1>
-          <p className="lead" style={{ maxWidth: "40em" }}>Sei interventi tra nuove costruzioni, ville, recuperi e ristrutturazioni. Per ognuno: l&apos;esigenza di partenza, il ruolo dello Studio e le immagini di progetto. Passa sulle miniature, oppure apri la galleria.</p>
+          <h1>Progetti <em>e interventi</em></h1>
+          <p className="lead" style={{ maxWidth: "48em" }}>Esplora i render e il lavoro dello Studio per ogni intervento tra Como e Varese.</p>
         </div>
       </section>
       <section className="band" style={{ paddingTop: 24 }}>
         <div className="wrap">
           <Galleria progetti={PROGETTI} />
-          <p className="case-note">Le immagini sono render di progetto elaborati dallo Studio, non fotografie dell&apos;opera finita. Indirizzi e committenti non sono pubblicati per riservatezza.</p>
+          <p className="case-note">Le immagini sono render di progetto elaborati dallo Studio. Indirizzi e committenti non sono pubblicati per riservatezza.</p>
           <div className="cta" style={{ marginTop: 28 }}>
             <a className="btn gold" href="#contatti">Descrivici il tuo intervento</a>
             <Link className="btn ghost" href="/servizi">I servizi</Link>

@@ -16,8 +16,8 @@ export default function Metodo() {
         <div className="sh">
           <p className="lab">03 / Metodo</p>
           <div>
-            <h2>Otto passaggi, <em>nessuna sorpresa</em>.</h2>
-            <p>Gli stessi dei nostri preventivi d&apos;incarico. Puoi affidarci l&apos;intero percorso o solo le fasi che ti servono: ognuna ha un risultato preciso.</p>
+            <h2>Le fasi <em>dell’incarico</em></h2>
+            <p>Le otto fasi seguono la struttura dei nostri preventivi. Per ciascuna trovi le attività previste e gli elaborati che ricevi.</p>
           </div>
         </div>
         <div className="mx">

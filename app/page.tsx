@@ -11,36 +11,19 @@ import { resp } from "@/lib/immagini";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-// Home editoriale (dic 2026): sette blocchi, nessun doppione.
-// Apertura → Servizi → Progetti → Metodo → Rilievi → Lo Studio → Contatti.
 export default function Home() {
   return (
     <>
       <EdHero />
       <CookieNotice home />
-      <section className="stats" aria-label="Lo Studio in numeri">
-        <div className="wrap">
-          <div>
-            <div><b>18 anni</b><span>di attività, iscritti all&apos;Albo dal 2008</span></div>
-            <div><b>100+</b><span>progetti tra cantieri, pratiche e consulenze</span></div>
-            <div><b>3D</b><span>rilievi laser SLAM e GNSS RTK con strumenti propri</span></div>
-            <div><b>1</b><span>referente per tutto l&apos;intervento</span></div>
-          </div>
-        </div>
-        <div className="home-more wrap">
-          <p>Un unico referente per pratiche edilizie, rilievi 3D e direzione lavori, dalla prima verifica all&apos;agibilità.</p>
-          <a className="tl-link" href="#contatti">Richiedi una valutazione</a>
-          <Link className="tl-link" href="/lavori">Guarda i progetti</Link>
-        </div>
-      </section>
 
-      <section className="band" id="servizi" style={{ paddingTop: "clamp(72px,8vw,120px)" }}>
+      <section className="band" id="servizi">
         <div className="wrap">
           <div className="sh">
             <p className="lab">01 / Servizi</p>
             <div>
-              <h2>Competenze integrate, <em>un solo referente</em>.</h2>
-              <p>Quattro discipline che coprono l&apos;intero processo edilizio, dalla prima verifica all&apos;agibilità. Puoi affidarci tutto il percorso o una singola prestazione; le progettazioni specialistiche le coordiniamo noi con professionisti qualificati.</p>
+              <h2>I servizi <em>dello Studio</em></h2>
+              <p>Scegli un’area per vedere le prestazioni. Puoi affidare allo Studio un singolo incarico o l’intero intervento, con un unico referente.</p>
             </div>
           </div>
           <Discipline />
@@ -48,17 +31,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" id="lavori" style={{ paddingTop: 0 }}>
+      <section className="band" id="lavori">
         <div className="wrap">
           <div className="sh">
             <p className="lab">02 / Progetti</p>
             <div>
-              <h2>Dal disegno <em>al progetto reale</em>.</h2>
-              <p>Nuove costruzioni, ville, recuperi e ristrutturazioni. Per ogni progetto: l&apos;esigenza di partenza, il ruolo dello Studio e le immagini di progetto.</p>
+              <h2>Nuove costruzioni <em>e ristrutturazioni</em></h2>
+              <p>Scorri i render per vedere gli spazi interni e gli esterni. In ogni scheda trovi la richiesta del committente e il lavoro svolto dallo Studio.</p>
             </div>
           </div>
           <ProgettiHome />
-          <div className="more"><Link className="tl-link" href="/lavori">Tutti i progetti</Link></div>
+          <div className="more"><Link className="tl-link" href="/lavori">Confronta gli interventi</Link></div>
         </div>
       </section>
 
@@ -68,14 +51,17 @@ export default function Home() {
         <div className="wrap">
           <div className="sh">
             <p className="lab">04 / Rilievi 3D</p>
-            <div><h2>Misuriamo l&apos;esistente <em>prima di cambiarlo</em>.</h2></div>
+            <div>
+              <h2>Rilievi laser <em>e topografia</em></h2>
+              <p>Rileviamo edifici e terreni per privati, imprese e altri studi tecnici. Concordiamo con te gli elaborati e il livello di dettaglio in base all’intervento.</p>
+            </div>
           </div>
           <div className="rl">
             <div>
-              <p>Con lo scanner laser palmare CHCNAV RS7 acquisiamo interi edifici camminando e li inquadriamo con il GNSS RTK. Dalla nuvola di punti ricaviamo piante, sezioni e prospetti con il livello di dettaglio concordato per l&apos;incarico. Lavoriamo anche per altri studi tecnici, progettisti e imprese.</p>
+              <p>Con il laser scanner SLAM palmare CHCNAV RS7 acquisiamo la geometria degli ambienti mentre li percorriamo. Il rilievo GNSS RTK ci permette di georeferenziare la nuvola di punti.</p>
               <ul className="dl">
-                <li><b>Nuvola di punti</b>formati .LAS e .E57</li>
-                <li><b>Restituzione CAD</b>piante, sezioni, prospetti in DWG</li>
+                <li><b>Nuvola di punti</b>in formato LAS o E57</li>
+                <li><b>Restituzione CAD</b>piante, sezioni e prospetti in DWG e PDF</li>
                 <li><b>Topografia GNSS RTK</b>piani quotati, confini, picchettamenti</li>
                 <li><b>Catasto</b>tipi mappali e frazionamenti PREGEO</li>
               </ul>
@@ -90,11 +76,22 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="stats" aria-label="Lo Studio in numeri">
+        <div className="wrap">
+          <div>
+            <div><b>18 anni</b><span>di attività, iscritti all&apos;Albo dal 2008</span></div>
+            <div><b>100+</b><span>progetti tra cantieri, pratiche e consulenze</span></div>
+            <div><b>3D</b><span>rilievi laser SLAM e GNSS RTK con strumenti propri</span></div>
+            <div><b>1</b><span>referente per tutto l&apos;intervento</span></div>
+          </div>
+        </div>
+      </section>
+
       <section className="band" id="studio">
         <div className="wrap">
           <div className="sh">
             <p className="lab">05 / Lo Studio</p>
-            <div><h2>Persone reali, <em>responsabilità chiare</em>.</h2></div>
+            <div><h2>I geometri <em>dello Studio</em></h2></div>
           </div>
           <div className="sd">
             <figure className="rv">
